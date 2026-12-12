@@ -1,0 +1,39 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python caches & virtual environments
+__pycache__/
+*.pyc
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local SQLite databases & runtime data
+*.db
+data/*.db
+data/*.db-shm
+data/*.db-wal
+*.sqlite
+*.sqlite3
+
+# Archives & IDE files
+*.zip
+.vscode/
+.idea/
+.DS_Store
+
+# Assessment document must never be committed
+*Assessment*.pdf
+
+todo/
+*JOVEO_ASSESSMENT.pdf

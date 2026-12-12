@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HireStack — Talent market intelligence before the job ad.</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">HS</span>
+        <div class="brand-text">
+          <h1 class="brand-name">HireStack</h1>
+          <p class="brand-tagline">Talent market intelligence before the job ad.</p>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button type="button" class="nav-item is-active" data-nav="intake">
+          <span class="nav-step">01</span>
+          <span>New Research</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="clarification" disabled>
+          <span class="nav-step">02</span>
+          <span>Clarification</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="search-plan" disabled>
+          <span class="nav-step">03</span>
+          <span>Search Plan</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="status">
+          <span class="nav-step">04</span>
+          <span>Workflow &amp; Postings</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="results" disabled>
+          <span class="nav-step">05</span>
+          <span>Market Brief</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p class="meta-label">Active Thread</p>
+        <p id="sidebar-run-id" class="meta-value">No active run</p>
+        <button type="button" id="btn-new-run" class="btn-link hidden">Start another research run</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Pre-Launch Market Research</p>
+          <h2 id="page-title" class="page-title">New Hiring Request</h2>
+        </div>
+        <div id="status-pill" class="status-pill status-neutral">Idle</div>
+      </header>
+
+      <div id="error-banner" class="alert alert-error hidden" role="alert">
+        <strong class="alert-title">Request Error</strong>
+        <p id="error-message" class="alert-body"></p>
+      </div>
+
+      <div id="loading-banner" class="alert alert-loading hidden" role="status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="loading-text">Validating request...</span>
+      </div>
+
+      <!-- SCREEN 1: NEW RESEARCH -->
+      <section id="screen-intake" class="card screen-section" aria-labelledby="intake-heading">
+        <div class="card-header">
+          <h3 id="intake-heading" class="card-title">Hiring Requirement</h3>
+          <p class="card-subtitle">
+            Provide the target role and location. HireStack will assess clarity, ask targeted
+            questions only when needed, draft a search plan for your approval, collect real job
+            postings, and synthesize an evidence-backed market brief.
+          </p>
+        </div>
+
+        <form id="intake-form" class="form-grid" novalidate>
+          <div class="field">
+            <label for="input-role">Job Role <span class="required">*</span></label>
+            <input id="input-role" name="role" type="text" required placeholder="e.g., Data Analyst or Engineer">
+          </div>
+
+          <div class="field">
+            <label for="input-location">Location <span class="required">*</span></label>
+            <input id="input-location" name="location" type="text" required placeholder="e.g., Bangalore or Texas">
+          </div>
+
+          <div class="field">
+            <label for="input-seniority">Seniority</label>
+            <input id="input-seniority" name="seniority" type="text" placeholder="e.g., 2-4 years, Senior">
+          </div>
+
+          <div class="field">
+            <label for="input-work-mode">Work Arrangement</label>
+            <select id="input-work-mode" name="work_mode">
+              <option value="">Not specified</option>
+              <option value="on-site">On-site</option>
+              <option value="hybrid">Hybrid</option>
+              <option value="remote">Remote</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="input-currency">Reporting Currency</label>
+            <input id="input-currency" name="currency" type="text" maxlength="3" placeholder="e.g., INR, USD, EUR">
+          </div>
+
+          <div class="field">
+            <label for="input-employment-type">Employment Type</label>
+            <select id="input-employment-type" name="employment_type">
+              <option value="">Not specified</option>
+              <option value="full-time">Full-time</option>
+              <option value="contract">Contract</option>
+              <option value="part-time">Part-time</option>
+              <option value="internship">Internship</option>
+            </select>
+          </div>
+
+          <div class="field field-full">
+            <label for="input-additional">Additional Requirements</label>
+            <textarea id="input-additional" name="additional_requirements" rows="3" placeholder="Domain context, key tools, or hiring constraints (optional)"></textarea>
+          </div>
+
+          <div class="field field-full">
+            <details class="optional-disclosure">
+              <summary>Optional: Paste an existing draft job description (for market-gap audit)</summary>
+              <div class="disclosure-body">
+                <label for="input-existing-jd" class="sr-only">Existing Job Description</label>
+                <textarea id="input-existing-jd" name="existing_jd" rows="5" placeholder="Paste your current draft JD here (optional)..."></textarea>
+              </div>
+            </details>
+          </div>
+
+          <div class="form-actions field-full">
+            <button type="submit" id="btn-start-research" class="btn btn-primary">Start Research</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- SCREEN 2: CLARIFICATION -->
+      <section id="screen-clarification" class="card screen-section hidden" aria-labelledby="clarification-heading">
+        <div class="card-header">
+          <div class="card-header-row">
+            <h3 id="clarification-heading" class="card-title">Clarification Required</h3>
+            <span id="clarification-round-badge" class="badge">Round 1 of 2</span>
+          </div>
+          <p id="clarification-reason" class="card-subtitle"></p>
+        </div>
+
+        <form id="clarification-form" class="stack" novalidate>
+          <div id="clarification-questions-container" class="stack"></div>
+          <div class="form-actions">
+            <button type="submit" id="btn-submit-answers" class="btn btn-primary">Submit Answers</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- SCREEN 3: SEARCH PLAN REVIEW -->
+      <section id="screen-search-plan" class="card screen-section hidden" aria-labelledby="plan-heading">
+        <div class="card-header">
+          <h3 id="plan-heading" class="card-title">Review Search Plan</h3>
+          <p class="card-subtitle">
+            Confirm or edit the search parameters below before HireStack queries real job postings via Adzuna.
+          </p>
+        </div>
+
+        <form id="search-plan-form" class="form-grid" novalidate>
+          <div class="field">
+            <label for="plan-primary-title">Primary Title <span class="required">*</span></label>
+            <input id="plan-primary-title" type="text" required>
+          </div>
+
+          <div class="field">
+            <label for="plan-location">Location <span class="required">*</span></label>
+            <input id="plan-location" type="text" required>
+          </div>
+
+          <div class="field field-full">
+            <label for="plan-alt-titles">Alternative Titles (comma-separated)</label>
+            <input id="plan-alt-titles" type="text" placeholder="e.g., Business Data Analyst, Reporting Analyst">
+          </div>
+
+          <div class="field">
+            <label for="plan-seniority">Experience Level</label>
+            <input id="plan-seniority" type="text" placeholder="Not specified">
+          </div>
+
+          <div class="field">
+            <label for="plan-work-mode">Work Arrangement</label>
+            <input id="plan-work-mode" type="text" placeholder="Not specified">
+          </div>
+
+          <div class="field">
+            <label for="plan-date-range">Date Range (days) <span class="required">*</span></label>
+            <input id="plan-date-range" type="number" min="1" max="365" required>
+          </div>
+
+          <div class="field">
+            <label for="plan-target-postings">Target Postings <span class="required">*</span></label>
+            <input id="plan-target-postings" type="number" min="1" max="1000" required>
+          </div>
+
+          <div class="field field-full">
+            <label for="plan-keywords">Search Keywords (comma-separated)</label>
+            <input id="plan-keywords" type="text" placeholder="e.g., SQL, Python, Power BI">
+          </div>
+
+          <div class="field field-full">
+            <label for="plan-rationale">Search Rationale</label>
+            <textarea id="plan-rationale" rows="3"></textarea>
+          </div>
+
+          <div class="field field-full reject-box">
+            <label for="plan-reject-reason">Rejection Reason (only if rejecting)</label>
+            <input id="plan-reject-reason" type="text" placeholder="Optional explanation if you reject this plan">
+          </div>
+
+          <div class="form-actions field-full">
+            <button type="submit" id="btn-approve-plan" class="btn btn-primary">Approve &amp; Search Jobs</button>
+            <button type="button" id="btn-reject-plan" class="btn btn-secondary">Reject Plan</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- SCREEN 5: FULL MARKET BRIEF RESULTS DASHBOARD -->
+      <section id="screen-results" class="screen-section hidden" aria-labelledby="results-heading">
+        <div class="card brief-hero">
+          <div class="brief-hero-top">
+            <div>
+              <p class="eyebrow">Evidence-Backed Hiring Brief</p>
+              <h3 id="results-heading" class="card-title">Market Intelligence Brief</h3>
+              <p id="brief-meta-line" class="card-subtitle"></p>
+            </div>
+            <div class="export-actions">
+              <a id="btn-download-json" class="btn btn-secondary" href="#" download>Download JSON</a>
+              <a id="btn-download-markdown" class="btn btn-primary" href="#" download>Download Markdown</a>
+            </div>
+          </div>
+
+          <!-- A. Market Overview -->
+          <div id="brief-overview" class="brief-block">
+            <h4 class="section-heading">Market Overview</h4>
+            <p id="brief-summary-text" class="editorial-lead"></p>
+            <dl id="brief-kpi-grid" class="metrics-grid"></dl>
+          </div>
+
+          <!-- G. Hiring Outlook -->
+          <div id="brief-outlook" class="outlook-callout">
+            <div class="card-header-row">
+              <h4 class="section-heading">Hiring Outlook</h4>
+              <span id="brief-outlook-badge" class="badge">Moderate</span>
+            </div>
+            <p id="brief-outlook-reason" class="outlook-reason"></p>
+            <p class="outlook-caveat">
+              Note: This outlook reflects posting-side demand pressure observed in job advertisements,
+              not candidate supply or application volume.
+            </p>
+          </div>
+        </div>
+
+        <!-- B. Demand & Employers -->
+        <div id="brief-demand" class="card brief-card">
+          <h4 class="section-heading">Demand &amp; Hiring Employers</h4>
+          <dl id="brief-demand-dl" class="metrics-grid"></dl>
+          <p id="brief-employer-note" class="muted"></p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Employer</th>
+                  <th>Postings</th>
+                  <th>Share of Demand</th>
+                </tr>
+              </thead>
+              <tbody id="brief-employers-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- C. Compensation -->
+        <div id="brief-compensation" class="card brief-card">
+          <div class="card-header-row">
+            <h4 class="section-heading">Compensation Benchmarks</h4>
+            <span id="brief-comp-rate-badge" class="badge">0% non-predicted salary</span>
+          </div>
+          <p id="brief-comp-status" class="card-subtitle"></p>
+          <dl id="brief-comp-dl" class="metrics-grid"></dl>
+          <ul id="brief-comp-notes" class="editorial-list"></ul>
+        </div>
+
+        <!-- D. Skills Intelligence -->
+        <div id="brief-skills" class="card brief-card">
+          <div class="card-header-row">
+            <h4 class="section-heading">Skills Intelligence</h4>
+            <span id="brief-skills-coverage-badge" class="badge">0% coverage</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Skill</th>
+                  <th>Postings</th>
+                  <th>Share</th>
+                  <th>Demand Signal</th>
+                </tr>
+              </thead>
+              <tbody id="brief-skills-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- E. Market Insights -->
+        <div id="brief-insights" class="card brief-card">
+          <h4 class="section-heading">Market Insights &amp; Confidence</h4>
+          <p class="card-subtitle">
+            Each insight displays its own supporting posting count and clickable evidence references from this run.
+          </p>
+          <div id="brief-insights-list" class="insights-grid"></div>
+          <div id="evidence-inspector" class="evidence-inspector hidden" aria-live="polite">
+            <div class="card-header-row">
+              <h5 id="evidence-inspector-title" class="summary-title">Evidence Provenance</h5>
+              <button type="button" id="btn-close-evidence" class="btn-link">Close</button>
+            </div>
+            <p id="evidence-inspector-subtitle" class="muted"></p>
+            <dl id="evidence-inspector-dl" class="summary-grid"></dl>
+            <div id="evidence-inspector-list" class="evidence-cards"></div>
+          </div>
+        </div>
+
+        <!-- F. Hiring Recommendations -->
+        <div id="brief-recommendations" class="card brief-card">
+          <h4 class="section-heading">Hiring Recommendations</h4>
+          <dl id="brief-rec-dl" class="summary-grid"></dl>
+          <div class="rec-skills-block">
+            <p class="meta-label">Recommended Core Skills (Top 5)</p>
+            <div id="brief-rec-skills" class="chip-row"></div>
+          </div>
+          <div id="brief-rec-guidance" class="stack-sm"></div>
+        </div>
+
+        <!-- H. Title & Work-Mode Breakdown (Feature A) -->
+        <div id="brief-breakdown" class="card brief-card">
+          <div class="card-header-row">
+            <h4 class="section-heading">Title-Variant &amp; Work-Mode Breakdown</h4>
+            <span class="badge">Deterministic · 0 extra API calls</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th>Segment</th>
+                  <th>Postings</th>
+                  <th>Share</th>
+                  <th>Median Salary</th>
+                  <th>Salary Obs.</th>
+                </tr>
+              </thead>
+              <tbody id="brief-breakdown-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- I. Job Description Tool (Feature B) -->
+        <div id="brief-jd" class="card brief-card">
+          <div class="card-header-row">
+            <h4 id="brief-jd-heading" class="section-heading">Job Description Intelligence</h4>
+            <span id="brief-jd-mode-badge" class="badge">Job Ad Lead</span>
+          </div>
+          <div id="brief-jd-content" class="stack-sm"></div>
+        </div>
+
+        <!-- J. Run Notes -->
+        <div id="brief-run-notes" class="card brief-card">
+          <h4 class="section-heading">Run Notes, Assumptions &amp; Limitations</h4>
+          <div id="brief-run-notes-content" class="stack-sm"></div>
+        </div>
+
+        <!-- K. Glass-Box LangGraph Execution Trace (Feature C) -->
+        <div id="brief-trace-panel" class="card brief-card">
+          <details id="brief-trace-details" class="trace-collapsible">
+            <summary class="trace-summary-toggle">
+              <span class="section-heading">Agent Execution Trace (LangGraph)</span>
+              <span id="brief-trace-count-badge" class="badge">0 events</span>
+            </summary>
+            <p class="card-subtitle">
+              Real execution events captured from LangGraph stream updates, interrupts, resumptions, tool calls, and parallel Send workers.
+            </p>
+            <p id="brief-trace-empty" class="muted">No execution trace events recorded yet.</p>
+            <ol id="brief-trace-list" class="trace-timeline"></ol>
+          </details>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: WORKFLOW STATUS & COLLECTED POSTINGS -->
+      <section id="screen-status" class="card screen-section" aria-labelledby="status-heading">
+        <div class="card-header">
+          <h3 id="status-heading" class="card-title">Workflow Status</h3>
+          <p id="workflow-message" class="card-subtitle">
+            Submit a hiring request to start a LangGraph research run.
+          </p>
+        </div>
+
+        <ol id="workflow-steps" class="step-list">
+          <li data-step="validating">Validating request</li>
+          <li data-step="understanding">Understanding request</li>
+          <li data-step="clarification">Waiting for clarification</li>
+          <li data-step="planning">Preparing search plan</li>
+          <li data-step="approval">Waiting for search-plan approval</li>
+          <li data-step="searching">Searching job postings</li>
+          <li data-step="deduping">Deduplicating &amp; filtering</li>
+          <li data-step="analyzing">Analysing skills &amp; market metrics</li>
+          <li data-step="reporting">Synthesising &amp; persisting market brief</li>
+          <li data-step="terminal">Market brief ready</li>
+        </ol>
+
+        <div id="warnings-box" class="alert alert-warning hidden">
+          <strong class="alert-title">Workflow Notes &amp; Limitations</strong>
+          <ul id="warnings-list"></ul>
+        </div>
+
+        <div id="search-metrics-panel" class="summary-panel hidden">
+          <h4 class="summary-title">Search Summary</h4>
+          <dl id="search-metrics-dl" class="metrics-grid"></dl>
+          <p id="executed-queries-line" class="muted queries-line"></p>
+        </div>
+
+        <div id="analysis-progress-panel" class="summary-panel hidden">
+          <h4 class="summary-title">Parallel Analysis Progress</h4>
+          <dl id="analysis-metrics-dl" class="metrics-grid"></dl>
+          <p id="analysis-outlook-line" class="muted queries-line"></p>
+        </div>
+
+        <div id="approved-plan-summary" class="summary-panel hidden">
+          <h4 class="summary-title">Approved Search Plan</h4>
+          <dl id="approved-plan-dl" class="summary-grid"></dl>
+        </div>
+
+        <div id="collected-postings-panel" class="postings-section hidden">
+          <div class="card-header-row">
+            <h4 class="summary-title">Collected Job Postings</h4>
+            <span id="postings-count-badge" class="badge">0 postings</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Job Title</th>
+                  <th>Company</th>
+                  <th>Location</th>
+                  <th>Posted</th>
+                  <th>Salary (Raw)</th>
+                  <th>Source</th>
+                </tr>
+              </thead>
+              <tbody id="postings-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="trace-section">
+          <h4 class="summary-title">Execution Trace</h4>
+          <p id="trace-empty" class="muted">No graph events recorded yet.</p>
+          <ol id="trace-list" class="trace-list"></ol>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/js/app.js" defer></script>
+</body>
+</html>
