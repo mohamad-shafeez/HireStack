@@ -94,7 +94,7 @@ Every number in the brief links back to the exact job postings behind it, so any
 
 ## ✨ Key features
 
-### Core (everything the assessment asked for)
+### Core 
 
 | | Feature | What it means |
 | :-: | :--- | :--- |
