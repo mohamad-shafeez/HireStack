@@ -563,7 +563,6 @@ Durable checkpointing and preference storage (PostgresSaver and PostgresStore), 
 | [`docs/TECHNICAL_WRITEUP.md`](docs/TECHNICAL_WRITEUP.md) | One-page write-up: architecture, human-in-the-loop, failure modes, what's next. |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Full node-by-node graph and state schema. |
 | [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | Deploying to Render with a single worker. |
-| [`docs/DEMO_WALKTHROUGH.md`](docs/DEMO_WALKTHROUGH.md) | Script for the 2 to 3 minute demo video. |
 | [`samples/README.md`](samples/README.md) | About the two sample runs. |
 
 ---
