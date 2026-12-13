@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 
 from langchain_core.tools import BaseTool
+from langchain_core.utils.function_calling import convert_to_openai_tool
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.types import Command
 
@@ -70,6 +71,57 @@ def test_n_langchain_tool_registration_and_schema() -> None:
     assert parsed["query"] == "Data Analyst"
     assert len(parsed["postings"]) == 2
     assert len(fake_client.calls) == 1
+
+    # Generated tool schema exposes zero nullable/anyOf fields and does not expose country to LLM
+    json_schema = tool.args_schema.model_json_schema()
+    openai_schema = convert_to_openai_tool(tool)
+    params = openai_schema["function"]["parameters"]
+    assert "country" not in json_schema["properties"]
+    assert "country" not in params["properties"]
+    assert params["required"] == ["query", "location"]
+    for prop_name, prop_schema in params["properties"].items():
+        assert "anyOf" not in prop_schema, f"Unexpected nullable anyOf in {prop_name}: {prop_schema}"
+        assert prop_schema.get("type") in {"string", "integer"}
+
+    # Trusted default_country and explicit_country override resolve deterministically in Python
+    tool_gb = create_search_jobs_tool(fake_client, default_country="gb")
+    out_gb = json.loads(tool_gb.invoke({"query": "Data Analyst", "location": "Unknown City"}))
+    assert out_gb["country"] == "gb"
+    assert fake_client.calls[-1]["country"] == "gb"
+
+    tool_override = create_search_jobs_tool(fake_client, explicit_country="India")
+    out_override = json.loads(tool_override.invoke({"query": "Data Analyst", "location": "Austin, Texas"}))
+    assert out_override["country"] == "in"
+    assert fake_client.calls[-1]["country"] == "in"
+
+    tool_bad = create_search_jobs_tool(fake_client, explicit_country="Atlantis")
+    out_bad = json.loads(tool_bad.invoke({"query": "Data Analyst", "location": "Bangalore"}))
+    assert out_bad["status"] == "failed"
+    assert "Unsupported Adzuna country" in (out_bad["error_message"] or "")
+
+
+def test_search_agent_compacts_tool_messages_for_llm_while_preserving_state_postings() -> None:
+    """_compact_search_messages_for_llm strips bulky postings lists without mutating state ToolMessages."""
+    from langchain_core.messages import HumanMessage, ToolMessage
+
+    from app.graph.nodes.search_node import _compact_search_messages_for_llm
+
+    full_payload = {
+        "status": "succeeded",
+        "query": "Data Analyst",
+        "location": "Bangalore",
+        "country": "in",
+        "raw_count": 50,
+        "postings": [{"posting_id": f"p-{i}", "description": "x" * 500} for i in range(50)],
+    }
+    orig_msg = ToolMessage(content=json.dumps(full_payload), tool_call_id="call_1", name="search_jobs")
+    compacted = _compact_search_messages_for_llm([HumanMessage(content="hi"), orig_msg])
+
+    assert len(compacted) == 2
+    compact_payload = json.loads(compacted[1].content)
+    assert "postings" not in compact_payload
+    assert compact_payload["postings_returned_count"] == 50
+    assert len(json.loads(orig_msg.content)["postings"]) == 50
 
 
 def test_o_p_q_r_y_model_bound_tool_loop_multiple_titles_tracking_and_coverage_sufficient() -> None:

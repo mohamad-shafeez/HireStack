@@ -247,6 +247,97 @@ def test_m_tool_calling_capability_check_and_groq_fallback() -> None:
     assert "capability" in str(exc_info.value).lower()
     assert exc_info.value.details.get("error_category") == "capability"
 
+    # Case 3 (T017): Capability error on primary activates Groq fallback when configured
+    fallback_tool_ok = _FakeChatModel(
+        tool_handler=lambda _t, _m: AIMessage(content="Recovered via Groq tool call"),
+        structured_handler=lambda _s, _m: ClarityAssessment(
+            is_clear=True, reason="Groq structured recovery.", questions=[], missing_information=[]
+        ),
+    )
+    no_struct_primary = _FakeChatModel(supports_tools=False, supports_structured=False)
+    client_fb = UnifiedLLMClient(
+        settings=settings,
+        primary_model_override=no_struct_primary,
+        fallback_model_override=fallback_tool_ok,
+    )
+    msg_fb = client_fb.invoke_search_agent([HumanMessage(content="Search jobs")], tools=[])
+    assert isinstance(msg_fb, AIMessage)
+    assert client_fb.last_provider_used == "groq"
+    assert client_fb.last_fallback_reason == "primary_capability"
+
+    clarity_fb = client_fb.assess_clarity(HiringRequest(role="Data Analyst", location="Bangalore"), [])
+    assert clarity_fb.is_clear is True
+    assert client_fb.last_provider_used == "groq"
+    assert client_fb.last_fallback_reason == "primary_capability"
+
+
+def test_groq_bind_tools_schema_compatibility_and_tool_node_fallback() -> None:
+    """Verify ChatGroq bind_tools schema avoids nullable anyOf/country and executes fallback tool calls."""
+    import json
+
+    from langchain_groq import ChatGroq
+
+    from app.tools.job_search_tool import create_search_jobs_tool
+    from tests.fixtures.fake_jobs_client import FakeJobsAPIClient
+
+    fake_jobs = FakeJobsAPIClient(default_count_per_query=2)
+    tool = create_search_jobs_tool(fake_jobs, default_country="gb")
+
+    # Inspect actual Groq-bound tool schema without making network calls
+    groq_llm = ChatGroq(model="llama-3.3-70b-versatile", groq_api_key="gsk-offline-test")
+    bound_groq = groq_llm.bind_tools([tool])
+    groq_tools = bound_groq.kwargs["tools"]
+    assert len(groq_tools) == 1
+    params = groq_tools[0]["function"]["parameters"]
+    assert "country" not in params["properties"]
+    assert set(params["properties"].keys()) == {"query", "location", "date_range_days", "max_results"}
+    for prop_schema in params["properties"].values():
+        assert "anyOf" not in prop_schema
+
+    # Simulate Gemini 401 -> Groq tool call without 'country' -> tool execution
+    settings = Settings(
+        _env_file=None,
+        llm_provider="google",
+        llm_fallback_provider="groq",
+        llm_model="gemini-test",
+        llm_fallback_model="llama-3.3-70b-versatile",
+        gemini_api_key=SecretStr("bad-gem"),
+        groq_api_key=SecretStr("valid-groq"),
+    )
+    primary_auth_fail = _FakeChatModel(
+        tool_handler=lambda _t, _m: (_ for _ in ()).throw(RuntimeError("401 Unauthorized"))
+    )
+    groq_tool_call = _FakeChatModel(
+        tool_handler=lambda _t, _m: AIMessage(
+            content="",
+            tool_calls=[
+                {
+                    "name": "search_jobs",
+                    "args": {
+                        "query": "Data Analyst",
+                        "location": "Bangalore",
+                        "date_range_days": 30,
+                        "max_results": 20,
+                    },
+                    "id": "call_groq_1",
+                }
+            ],
+        )
+    )
+    client = UnifiedLLMClient(
+        settings=settings,
+        primary_model_override=primary_auth_fail,
+        fallback_model_override=groq_tool_call,
+    )
+    ai_msg = client.invoke_search_agent([HumanMessage(content="Search jobs")], tools=[tool])
+    assert client.last_provider_used == "groq"
+    assert client.last_fallback_reason == "primary_auth"
+
+    payload = json.loads(tool.invoke(ai_msg.tool_calls[0]["args"]))
+    assert payload["status"] == "succeeded"
+    assert payload["country"] == "in"
+    assert len(payload["postings"]) == 2
+
 
 def test_n_no_api_key_leakage_for_gemini_or_groq() -> None:
     """Test N: Gemini and Groq keys never appear in safe summaries or redacted logs."""

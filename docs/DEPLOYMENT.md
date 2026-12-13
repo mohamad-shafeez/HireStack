@@ -1,6 +1,6 @@
 # Deployment Guide — HireStack
 
-**Live Deployment Status:** `BLOCKED` (no external hosting account or live API credentials exist in this offline build environment; no live URL has been invented).
+**Deployment Readiness:** Containerized single-instance FastAPI deployment (`Dockerfile` + `render.yaml` configured with `plan: free`, `numInstances: 1`, and `healthCheckPath: /health`). Note that Render's free tier spins down (sleeps) after inactivity, resetting process-local `MemorySaver` checkpoints and `InMemoryStore` preferences.
 
 ## Architecture & Runtime Requirements
 
@@ -45,6 +45,6 @@ curl http://127.0.0.1:8000/health
 ## Deploying on Render (using `render.yaml`)
 
 1. Push the repository to GitHub (confirming `.env` and `*.db` are excluded via `.gitignore`).
-2. In Render, choose **New -> Blueprint** and select the repository (`render.yaml` is pre-configured with `numInstances: 1` and `healthCheckPath: /health`).
+2. In Render, choose **New -> Blueprint** and select the repository (`render.yaml` is pre-configured with `plan: free`, `numInstances: 1`, `healthCheckPath: /health`, and free-tier-safe defaults `LLM_PRIMARY_MAX_RETRIES=0`, `ANALYSIS_BATCH_SIZE=15`, `ANALYSIS_MAX_CONCURRENCY=2`).
 3. Fill in the `sync: false` environment variables (`GEMINI_API_KEY`, `LLM_MODEL`, `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, `CORS_ORIGINS`, and optional Groq fallback variables).
-4. Deploy and verify `GET https://<your-service>/health` returns HTTP `200` and the HireStack UI loads at `/`.
+4. Deploy and verify `GET https://<your-service>/health` returns HTTP `200` and the HireStack UI loads at `/`. Because Render's free tier sleeps after inactivity, in-memory `MemorySaver` runs should be completed in one active session.

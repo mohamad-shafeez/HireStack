@@ -376,6 +376,7 @@ class UnifiedLLMClient:
 
         if allow_cross_provider_fallback and self.fallback_available and last_category in {
             "auth",
+            "capability",
             "rate_limit",
             "timeout",
             "transient",
@@ -519,7 +520,13 @@ class UnifiedLLMClient:
                 if last_category in {"auth", "capability"}:
                     break
 
-        if self.fallback_available and last_category in {"auth", "rate_limit", "timeout", "transient"}:
+        if self.fallback_available and last_category in {
+            "auth",
+            "capability",
+            "rate_limit",
+            "timeout",
+            "transient",
+        }:
             fb_label = self.fallback_provider or "fallback"
             try:
                 fb_model = self._get_chat_model(use_fallback=True)
@@ -644,6 +651,15 @@ class UnifiedLLMClient:
         use_fallback: bool = False,
     ) -> BriefNarrativeDraft:
         """Generate structured 2-3 sentence summary wording grounded strictly in MarketMetrics."""
+        comp = metrics.compensation
+        obs_word = "observation" if comp.valid_comparable_count == 1 else "observations"
+        top_skill_pct = max((sf.percentage for sf in metrics.top_skills), default=0.0)
+        low_skill_signal = metrics.demand.total_relevant_postings > 0 and (
+            metrics.skill_extraction_coverage_pct < 80.0
+            or not metrics.top_skills
+            or top_skill_pct < 25.0
+        )
+
         system_prompt = (
             "You are a senior talent market analyst for HireStack writing a concise, factual "
             "2-3 sentence executive summary for a hiring brief.\n"
@@ -652,21 +668,36 @@ class UnifiedLLMClient:
             "salaries, percentages, employers, or confidence labels.\n"
             "2. Describe salary_is_predicted=False as 'non-predicted salary' rather than assuming employer disclosure.\n"
             "3. Note that the hiring outlook reflects posting-side demand pressure, not candidate supply.\n"
-            "4. Mention major data limitations when relevant."
+            "4. When fewer than 3 comparable non-predicted observations exist, state "
+            "'Insufficient comparable data (< 3 non-predicted observations)' and never headline a 1- or 2-posting salary figure.\n"
+            "5. Mention major data limitations when relevant, including low skill counts caused by "
+            "Adzuna snippet-length descriptions when applicable."
         )
         if corrective_error:
             system_prompt += f"\nPrevious output failed validation: {corrective_error}. Fix this strictly."
 
+        comp_status_line = (
+            "Compensation benchmark status: Insufficient comparable data (< 3 non-predicted observations)\n"
+            if comp.valid_comparable_count < 3
+            else ""
+        )
+        skill_note_line = (
+            "Skill coverage note: Skill coverage and counts are limited because Adzuna provides snippet-length descriptions rather than full job descriptions.\n"
+            if low_skill_signal
+            else ""
+        )
         human_prompt = (
             f"Role: {request.role}\n"
             f"Location: {request.location}\n"
             f"Total relevant postings: {metrics.demand.total_relevant_postings}\n"
             f"Unique employers: {metrics.demand.unique_employers_count}\n"
-            f"Non-predicted salary rate: {metrics.compensation.disclosure_rate_pct:.1f}% "
-            f"({metrics.compensation.valid_comparable_count} comparable observations)\n"
+            f"Non-predicted salary rate: {comp.disclosure_rate_pct:.1f}% "
+            f"({comp.valid_comparable_count} comparable {obs_word})\n"
+            f"{comp_status_line}"
             f"Suggested job title: {recommendations.suggested_job_title}\n"
             f"Suggested salary band: {recommendations.suggested_salary_band}\n"
             f"Top skills: {', '.join(recommendations.recommended_skills) or 'None'}\n"
+            f"{skill_note_line}"
             f"Hiring outlook: {metrics.hiring_outlook}\n"
             f"Limitations: {metrics.limitations}"
         )

@@ -82,17 +82,23 @@ def render_brief_markdown(brief: MarketBrief) -> str:
         )
         lines.append(f"- **Comparable Observations Used:** {comp.valid_comparable_count}")
         lines.append(f"- **Reporting Currency / Period:** {comp.reporting_currency or 'Unavailable'} / {comp.reporting_period}")
-        lines.append(f"- **Median Salary:** {_fmt_money(comp.median_salary, comp.reporting_currency)}")
-        if comp.middle_50_range and len(comp.middle_50_range) == 2:
-            low_s = _fmt_money(comp.middle_50_range[0], comp.reporting_currency)
-            high_s = _fmt_money(comp.middle_50_range[1], comp.reporting_currency)
-            lines.append(f"- **Middle 50% Range (p25–p75):** {low_s} – {high_s}")
+        if comp.valid_comparable_count < 3:
+            insufficient_msg = "Insufficient comparable data (< 3 non-predicted observations)"
+            lines.append(f"- **Median Salary:** {insufficient_msg}")
+            lines.append(f"- **Middle 50% Range (p25–p75):** {insufficient_msg}")
+            lines.append(f"- **Min / Max Comparable:** {insufficient_msg}")
         else:
-            lines.append("- **Middle 50% Range (p25–p75):** Unavailable")
-        lines.append(
-            f"- **Min / Max Comparable:** {_fmt_money(comp.min_salary, comp.reporting_currency)} – "
-            f"{_fmt_money(comp.max_salary, comp.reporting_currency)}"
-        )
+            lines.append(f"- **Median Salary:** {_fmt_money(comp.median_salary, comp.reporting_currency)}")
+            if comp.middle_50_range and len(comp.middle_50_range) == 2:
+                low_s = _fmt_money(comp.middle_50_range[0], comp.reporting_currency)
+                high_s = _fmt_money(comp.middle_50_range[1], comp.reporting_currency)
+                lines.append(f"- **Middle 50% Range (p25–p75):** {low_s} – {high_s}")
+            else:
+                lines.append("- **Middle 50% Range (p25–p75):** Unavailable")
+            lines.append(
+                f"- **Min / Max Comparable:** {_fmt_money(comp.min_salary, comp.reporting_currency)} – "
+                f"{_fmt_money(comp.max_salary, comp.reporting_currency)}"
+            )
         lines.append(
             f"- **Separated Provenance Counts:** {comp.predicted_salary_count} Adzuna-predicted, "
             f"{comp.unknown_provenance_count} unknown provenance, {comp.no_salary_count} no salary"
@@ -118,6 +124,17 @@ def render_brief_markdown(brief: MarketBrief) -> str:
             )
     else:
         lines.append("No skills were extracted from the collected postings.")
+    top_skill_pct = max((sf.percentage for sf in brief.skills), default=0.0)
+    if brief.run_notes.postings_analysed > 0 and (
+        brief.run_notes.analysis_coverage_pct < 80.0
+        or not brief.skills
+        or top_skill_pct < 25.0
+    ):
+        lines.append("")
+        lines.append(
+            "- *Limitation Note:* Skill coverage and extracted skill counts are limited because Adzuna "
+            "provides snippet-length descriptions rather than guaranteed full job descriptions."
+        )
     lines.append("")
 
     # 6. Insights & Confidence
@@ -125,8 +142,9 @@ def render_brief_markdown(brief: MarketBrief) -> str:
     lines.append("")
     if brief.insights:
         for ins in brief.insights:
+            posting_word = "posting" if ins.supporting_posting_count == 1 else "postings"
             lines.append(
-                f"- **[{ins.confidence.value} Confidence | {ins.supporting_posting_count} supporting postings]** "
+                f"- **[{ins.confidence.value} Confidence | {ins.supporting_posting_count} supporting {posting_word}]** "
                 f"{ins.finding}"
             )
             if ins.basis:
@@ -178,9 +196,14 @@ def render_brief_markdown(brief: MarketBrief) -> str:
             lines.append("| Title Variant | Postings | Share | Median Comparable Salary | Salary Obs. |")
             lines.append("| :--- | :---: | :---: | :---: | :---: |")
             for s in title_slices:
+                slice_salary = (
+                    "Insufficient (< 3 obs.)"
+                    if 0 < s.salary_disclosed_count < 3
+                    else _fmt_money(s.median_salary, s.reporting_currency)
+                )
                 lines.append(
                     f"| {s.label} | {s.posting_count} | {s.percentage:.1f}% | "
-                    f"{_fmt_money(s.median_salary, s.reporting_currency)} | {s.salary_disclosed_count} |"
+                    f"{slice_salary} | {s.salary_disclosed_count} |"
                 )
             lines.append("")
         if mode_slices:
@@ -189,9 +212,14 @@ def render_brief_markdown(brief: MarketBrief) -> str:
             lines.append("| Work Mode | Postings | Share | Median Comparable Salary | Salary Obs. |")
             lines.append("| :--- | :---: | :---: | :---: | :---: |")
             for s in mode_slices:
+                slice_salary = (
+                    "Insufficient (< 3 obs.)"
+                    if 0 < s.salary_disclosed_count < 3
+                    else _fmt_money(s.median_salary, s.reporting_currency)
+                )
                 lines.append(
                     f"| {s.label} | {s.posting_count} | {s.percentage:.1f}% | "
-                    f"{_fmt_money(s.median_salary, s.reporting_currency)} | {s.salary_disclosed_count} |"
+                    f"{slice_salary} | {s.salary_disclosed_count} |"
                 )
             lines.append("")
 

@@ -183,9 +183,9 @@ def make_aggregate_analysis_node(settings: Settings) -> Callable[[AgentState], d
             plan = SearchPlan.model_validate(state["search_plan"])
             date_range_days = plan.date_range_days
 
-        requested_currency = None
+        requested_currency = state.get("effective_currency")
         req_dict = state.get("normalized_request") or state.get("original_request") or {}
-        if isinstance(req_dict, dict):
+        if not requested_currency and isinstance(req_dict, dict):
             requested_currency = req_dict.get("currency")
 
         ref_str = state.get("analysis_reference_date")

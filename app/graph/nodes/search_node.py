@@ -86,6 +86,41 @@ def make_prepare_search_node(settings: Settings) -> Callable[[AgentState], dict[
     return prepare_search_node
 
 
+def _compact_search_messages_for_llm(messages: list[Any]) -> list[Any]:
+    """Strip bulky raw posting arrays from ToolMessages before re-sending to the search LLM.
+
+    Full posting payloads stay untouched inside AgentState['search_messages'] so
+    process_search_results_node still ingests every normalized posting.
+    """
+    compacted: list[Any] = []
+    for msg in messages:
+        if not isinstance(msg, ToolMessage) or not isinstance(msg.content, str):
+            compacted.append(msg)
+            continue
+        try:
+            payload = json.loads(msg.content)
+        except (TypeError, ValueError):
+            compacted.append(msg)
+            continue
+        if not isinstance(payload, dict) or "postings" not in payload:
+            compacted.append(msg)
+            continue
+
+        postings_list = payload.get("postings") or []
+        summary_payload = {k: v for k, v in payload.items() if k != "postings"}
+        summary_payload["postings_returned_count"] = (
+            len(postings_list) if isinstance(postings_list, list) else 0
+        )
+        compacted.append(
+            ToolMessage(
+                content=json.dumps(summary_payload),
+                tool_call_id=msg.tool_call_id,
+                name=msg.name,
+            )
+        )
+    return compacted
+
+
 def make_search_agent_node(
     llm_client: ScoutLLMClient,
     tools: list[Any],
@@ -132,7 +167,8 @@ def make_search_agent_node(
                 ],
             }
 
-        ai_response = llm_client.invoke_search_agent(messages=messages, tools=tools)
+        llm_messages = _compact_search_messages_for_llm(messages)
+        ai_response = llm_client.invoke_search_agent(messages=llm_messages, tools=tools)
 
         # Filter out duplicate queries already executed in prior passes or calls
         raw_tool_calls = list(getattr(ai_response, "tool_calls", None) or [])

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime
 from pathlib import Path
+import subprocess
 
 from app.services.trace.recorder import TraceRecorder, sanitize_trace_value
 from app.storage.database import DatabaseManager
@@ -84,6 +85,15 @@ def test_r_and_s_sqlite_trace_persistence_and_duplicate_prevention(tmp_path: Pat
     events = recorder.events
     assert len(events) == 3
 
+    # T017: Verify search-plan builder.py node names map cleanly
+    recorder.record_stream_chunk({"generate_search_plan": {"run_status": "plan_generated"}})
+    recorder.record_stream_chunk({"mark_search_ready": {"search_plan_approved": True}})
+    recorder.record_stream_chunk({"mark_plan_rejected": {"search_plan_approved": False}})
+    by_node = {e.node_name: e.event_type for e in recorder.events}
+    assert by_node["generate_search_plan"] == "search_plan_generated"
+    assert by_node["mark_search_ready"] == "search_plan_ready"
+    assert by_node["mark_plan_rejected"] == "search_plan_rejected"
+
     # Save twice -> idempotent, zero duplicates
     db.save_trace_events("run_persist_01", events)
     db.save_trace_events("run_persist_01", events)
@@ -97,17 +107,45 @@ def test_r_and_s_sqlite_trace_persistence_and_duplicate_prevention(tmp_path: Pat
 
 
 def test_al_security_audit_gitignore_env_example_and_no_secrets_in_repo() -> None:
-    """Test AL: Verify .gitignore hygiene, empty secrets in .env.example, no .env or Joveo PDF in repo."""
+    """Test AL: Verify .gitignore hygiene, empty secrets in .env.example, and Git-tracked cleanliness."""
     gitignore_text = (REPO_ROOT / ".gitignore").read_text(encoding="utf-8")
-    for required_pattern in (".env", ".venv/", "__pycache__/", "*.pyc", "*.db", "*.sqlite3", "*.zip"):
+    for required_pattern in (
+        ".env",
+        ".venv/",
+        "__pycache__/",
+        "*.pyc",
+        "*.db",
+        "*.sqlite3",
+        "*.zip",
+        "todo/",
+        "*Assessment*.pdf",
+        "*JOVEO_ASSESSMENT.pdf",
+    ):
         assert required_pattern in gitignore_text, f"Missing {required_pattern} in .gitignore"
 
-    # No real .env file committed/present in repo
-    assert not (REPO_ROOT / ".env").exists()
-
-    # No confidential Joveo assessment PDF inside repo
-    pdfs = list(REPO_ROOT.rglob("*.pdf"))
-    assert len(pdfs) == 0, f"Unexpected PDF files in repository: {pdfs}"
+    # Verify Git-tracked files contain no .env, databases, todo/, or assessment PDFs
+    # (while allowing .gitignore-excluded local .env and todo/01_JOVEO_ASSESSMENT.pdf on disk).
+    if (REPO_ROOT / ".git").exists():
+        ls_proc = subprocess.run(
+            ["git", "-C", str(REPO_ROOT), "ls-files"],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        tracked_files = [line.strip() for line in ls_proc.stdout.splitlines() if line.strip()]
+        assert not any(
+            Path(f).name == ".env" or (Path(f).name.startswith(".env.") and Path(f).name != ".env.example")
+            for f in tracked_files
+        ), f"Unexpected env file tracked by git: {tracked_files}"
+        assert not any(f.lower().endswith(".pdf") for f in tracked_files), (
+            f"Unexpected PDF tracked by git: {[f for f in tracked_files if f.lower().endswith('.pdf')]}"
+        )
+        assert not any(f.startswith("todo/") for f in tracked_files), (
+            "Confidential todo/ files must never be tracked by git."
+        )
+        assert not any(
+            f.lower().endswith((".db", ".sqlite", ".sqlite3", ".zip")) for f in tracked_files
+        ), "Local database or archive files must never be tracked by git."
 
     # .env.example must keep all secret values empty
     env_example = (REPO_ROOT / ".env.example").read_text(encoding="utf-8")

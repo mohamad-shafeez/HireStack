@@ -16,8 +16,13 @@ from app.services.analysis.aggregation import aggregate_market_analysis
 from app.services.analysis.compensation import calculate_compensation_metrics, linear_percentile
 from app.services.analysis.confidence import build_insight_candidates, evaluate_confidence
 from app.services.analysis.demand import calculate_demand_metrics, normalize_employer_name
-from app.services.analysis.hiring_outlook import determine_hiring_outlook
+from app.services.analysis.hiring_outlook import (
+    HiringOutlookThresholds,
+    determine_hiring_outlook,
+)
 from app.services.analysis.skills import aggregate_skills, normalize_skill_name
+from app.services.job_search.normalization import normalize_adzuna_job
+from tests.fixtures.fake_jobs_client import make_adzuna_raw_job
 
 REF_UTC = datetime(2026, 12, 12, 12, 0, 0, tzinfo=timezone.utc)
 
@@ -462,3 +467,118 @@ def test_ax_ay_az_hiring_outlook_classification_evidence_and_missing_data_limita
     assert low_metrics.hiring_outlook["classification"] == HiringOutlookLevel.FAVOURABLE.value
     assert any("missing publication dates" in lim.lower() for lim in low_metrics.limitations)
     assert any("employer-disclosed salary" in lim.lower() for lim in low_metrics.limitations)
+
+
+def test_us1_live_shaped_adzuna_normalization_feeds_compensation_percentiles() -> None:
+    """T006: Live-shaped Adzuna postings normalized via normalize_adzuna_job compute accurate percentiles."""
+    raw_items = [
+        make_adzuna_raw_job(
+            job_id="comp-1",
+            title="Data Analyst",
+            location="Austin, Texas",
+            description="Salary 80,000 - 100,000 per year.",
+            salary_min=80000.0,
+            salary_max=100000.0,
+            salary_is_predicted=0,
+        ),
+        make_adzuna_raw_job(
+            job_id="comp-2",
+            title="Senior Data Analyst",
+            location="Austin, Texas",
+            description="Pay: 9,000 - 11,000 per month.",
+            salary_min=9000.0,
+            salary_max=11000.0,
+            salary_is_predicted=0,
+        ),
+        make_adzuna_raw_job(
+            job_id="comp-3",
+            title="Contract Data Analyst",
+            location="Austin, Texas",
+            description="Hourly rate 50 - 70 per hour.",
+            salary_min=50.0,
+            salary_max=70.0,
+            salary_is_predicted=0,
+        ),
+        make_adzuna_raw_job(
+            job_id="comp-unstated",
+            title="Data Analyst",
+            location="Austin, Texas",
+            description="Analyze SQL metrics and KPIs.",
+            salary_min=95000.0,
+            salary_max=115000.0,
+            salary_is_predicted=0,
+        ),
+        make_adzuna_raw_job(
+            job_id="comp-predicted",
+            title="Data Analyst",
+            location="Austin, Texas",
+            description="100,000 per annum",
+            salary_min=100000.0,
+            salary_max=100000.0,
+            salary_is_predicted=1,
+        ),
+    ]
+    postings = [normalize_adzuna_job(raw, country="us")[0] for raw in raw_items]
+    postings = [p for p in postings if p is not None]
+
+    # Midpoints: 90,000 (annual), 120,000 (monthly * 12), 124,800 (60/hr * 2080)
+    comp = calculate_compensation_metrics(postings)
+    assert comp.reporting_currency == "USD"
+    assert comp.valid_comparable_count == 3
+    assert comp.excluded_unknown_period_count == 1
+    assert comp.excluded_predicted_count == 1
+    assert comp.p25_salary == 105000.0
+    assert comp.median_salary == 120000.0
+    assert comp.p75_salary == 122400.0
+
+
+def test_t018_hiring_outlook_thresholds_clean_without_unused_fields() -> None:
+    """T018: HiringOutlookThresholds has no unused low_disclosure_pct and keeps [0..5] demand scoring."""
+    thresholds = HiringOutlookThresholds()
+    assert not hasattr(thresholds, "low_disclosure_pct")
+    assert thresholds.min_evidence_postings == 10
+    assert thresholds.high_demand_postings == 40
+
+
+def test_skill_aliases_and_case_insensitive_merging() -> None:
+    """Fix 2: AI/Agile/Analytics/C/C++ aliases and case-insensitive merging in aggregate_skills."""
+    assert normalize_skill_name("ai") == "AI"
+    assert normalize_skill_name("Artificial Intelligence") == "AI"
+    assert normalize_skill_name("agile") == "Agile"
+    assert normalize_skill_name("analytics") == "Analytics"
+    assert normalize_skill_name("Analytics") == "Analytics"
+    assert normalize_skill_name("c/c++") == "C/C++"
+
+    postings = [_make_posting(1), _make_posting(2), _make_posting(3)]
+    batch = BatchAnalysisResult(
+        batch_id="b-case",
+        batch_index=0,
+        posting_ids=[p.posting_id for p in postings],
+        posting_count=3,
+        status="completed",
+        extracted_skills=[
+            PostingSkillExtraction(
+                posting_id="test-post-0001",
+                skills=["artificial intelligence", "analytics", "databricks", "c/c++"],
+            ),
+            PostingSkillExtraction(
+                posting_id="test-post-0002",
+                skills=["AI", "Analytics", "Databricks", "agile"],
+            ),
+            PostingSkillExtraction(
+                posting_id="test-post-0003",
+                skills=["databricks", "Databricks"],
+            ),
+        ],
+    )
+
+    skills, _, warnings = aggregate_skills(postings, [batch])
+    assert warnings == []
+    by_name = {s.skill: s for s in skills}
+    assert "databricks" not in by_name
+    assert "analytics" not in by_name
+    assert by_name["Databricks"].posting_count == 3
+    assert by_name["AI"].posting_count == 2
+    assert by_name["Analytics"].posting_count == 2
+    assert by_name["Agile"].posting_count == 1
+    assert by_name["C/C++"].posting_count == 1

@@ -1,6 +1,8 @@
 # Sample Runs — HireStack
 
-**Current Status:** `BLOCKED` (awaiting real local `.env` API credentials).
+**Current Status:** `GENERATED` — both required live sample runs have been generated from real Adzuna + Google Gemini (`gemini-3.5-flash-lite`) executions:
+- [`samples/clear_request/`](clear_request/) — **77** relevant postings (`report_status: generated`, `generation_mechanism: primary_llm`)
+- [`samples/ambiguous_request/`](ambiguous_request/) — **58** relevant postings (`report_status: generated`, `generation_mechanism: primary_llm`)
 
 Per the Joveo assessment and Batch 6 strict rules, sample runs **must** use real Adzuna job postings and a real LLM provider—synthetic test fixtures are never substituted as production sample outputs.
 

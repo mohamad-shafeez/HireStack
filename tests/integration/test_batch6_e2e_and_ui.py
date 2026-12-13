@@ -175,6 +175,11 @@ def test_z_aa_ab_ambiguous_request_same_thread_resumption_and_trace(tmp_path: Pa
     assert len(interrupt_events) == 2
     assert len(resume_events) == 2
 
+    # T047: RunNotes preserves asked clarification questions even after assess_clarity reassessment
+    brief_ambig = client.get(f"/api/runs/{run_id}/brief").json()
+    assert brief_ambig["run_notes"]["questions_asked"] == b1["clarification_questions"]
+    assert brief_ambig["run_notes"]["answers_received"] == answers
+
 
 def test_u_v_aj_ak_trace_ui_clickable_evidence_and_credential_free_startup(tmp_path: Path) -> None:
     """Tests U, V, AJ, AK: App starts cleanly with zero API credentials, /health returns 200,

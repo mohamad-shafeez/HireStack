@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+from pathlib import Path
 
 import pytest
 from langgraph.checkpoint.memory import MemorySaver
@@ -21,6 +22,7 @@ from app.models.postings import JobPosting
 from app.models.requests import HiringRequest
 from app.models.search import SearchPlan
 from app.services.analysis.breakdown import compute_title_and_work_mode_breakdown
+from app.services.job_search.normalization import normalize_adzuna_job
 from app.services.memory.store import (
     create_preference_store,
     get_user_preferences,
@@ -331,3 +333,176 @@ def test_aq_ar_as_at_au_av_aw_feature_b_mode2_existing_jd_audit() -> None:
     assert audit.salary_transparency.market_disclosure_rate_pct == 60.0
     assert "60.0%" in audit.salary_transparency.assessment
     assert len(audit.suggested_improvements) >= 2
+
+
+def test_us1_feature_a_breakdown_uses_real_adzuna_work_mode_cues_with_zero_extra_calls() -> None:
+    """T007: Feature A detects Remote/Hybrid/On-site/Unknown from normalized Adzuna postings cleanly."""
+    raw_items = [
+        make_adzuna_raw_job(
+            job_id="fa-1",
+            title="Data Analyst (Remote)",
+            location="Austin, Texas",
+            description="100% remote. Pay 90,000 - 110,000 per year.",
+            salary_min=90000.0,
+            salary_max=110000.0,
+            salary_is_predicted=0,
+        ),
+        make_adzuna_raw_job(
+            job_id="fa-2",
+            title="Business Data Analyst",
+            location="Austin, Texas",
+            description="Hybrid schedule (3 days in office). 110,000 - 130,000 per year.",
+            salary_min=110000.0,
+            salary_max=130000.0,
+            salary_is_predicted=0,
+        ),
+        make_adzuna_raw_job(
+            job_id="fa-3",
+            title="Data Analyst",
+            location="Austin, Texas",
+            description="Not remote; strictly in-office collaboration.",
+            salary_min=None,
+            salary_max=None,
+            salary_is_predicted=None,
+        ),
+        make_adzuna_raw_job(
+            job_id="fa-4",
+            title="Reporting Specialist",
+            location="Austin, Texas",
+            description="SQL and dashboard reporting.",
+            salary_min=None,
+            salary_max=None,
+            salary_is_predicted=None,
+        ),
+    ]
+    postings = [normalize_adzuna_job(raw, country="us")[0] for raw in raw_items]
+    postings = [p for p in postings if p is not None]
+
+    # Also verify classify_work_mode / Feature A inspects title/description even if posting.work_mode is None
+    postings_with_cleared_mode = [p.model_copy(update={"work_mode": None}) for p in postings]
+    plan = SearchPlan(
+        primary_title="Data Analyst",
+        alternative_titles=["Business Data Analyst"],
+        location="Austin, Texas",
+        date_range_days=30,
+        target_postings=50,
+    )
+    slices = compute_title_and_work_mode_breakdown(
+        postings_with_cleared_mode,
+        search_plan=plan,
+    )
+    mode_slices = {s.label: s for s in slices if s.dimension == "work_mode"}
+    assert mode_slices["Remote"].posting_count == 1
+    assert mode_slices["Remote"].median_salary == 100000.0
+    assert mode_slices["Remote"].reporting_currency == "USD"
+    assert mode_slices["Hybrid"].posting_count == 1
+    assert mode_slices["Hybrid"].median_salary == 120000.0
+    assert mode_slices["On-site"].posting_count == 1
+    assert mode_slices["Unknown / Not specified"].posting_count == 1
+
+
+def test_t048_store_effective_currency_propagates_to_compensation_metrics() -> None:
+    """T048: Omitted-currency follow-up run honors LangGraph Store currency in aggregate_analysis_node."""
+    store = create_preference_store()
+    save_user_preferences(store, {"preferred_currency": "USD"})
+
+    mixed_jobs = [
+        make_adzuna_raw_job(
+            job_id="inr-1",
+            title="Data Analyst",
+            company="Alpha Analytics",
+            location="Bangalore",
+            description="Salary 1,000,000 - 1,400,000 per year INR.",
+            salary_min=1000000.0,
+            salary_max=1400000.0,
+            salary_is_predicted=0,
+        ),
+        {
+            **make_adzuna_raw_job(
+                job_id="usd-1",
+                title="Data Analyst",
+                company="Beta Global Inc",
+                location="Bangalore",
+                description="Salary USD 100,000 - 120,000 per year.",
+                salary_min=100000.0,
+                salary_max=120000.0,
+                salary_is_predicted=0,
+            ),
+            "salary_currency": "USD",
+        },
+        {
+            **make_adzuna_raw_job(
+                job_id="inr-2",
+                title="Data Analyst",
+                company="Gamma Systems",
+                location="Bangalore",
+                description="Salary 1,200,000 - 1,600,000 per year INR.",
+                salary_min=1200000.0,
+                salary_max=1600000.0,
+                salary_is_predicted=0,
+            ),
+            "salary_currency": "INR",
+        },
+    ]
+    jobs = FakeJobsAPIClient(results_by_query={"data analyst": mixed_jobs}, default_count_per_query=0)
+    settings = Settings(_env_file=None, min_relevant_postings=1)
+    graph = build_graph(
+        checkpointer=MemorySaver(),
+        llm_client=StubScoutLLMClient(),
+        jobs_client=jobs,
+        settings=settings,
+        store=store,
+    )
+
+    cfg = build_thread_config("run-store-comp")
+    graph.invoke(
+        create_initial_state("run-store-comp", {"role": "Data Analyst", "location": "Bangalore"}),
+        config=cfg,
+    )
+    resumed = graph.invoke(Command(resume={"action": "approve"}), config=cfg)
+    comp = resumed["market_brief"]["compensation"]
+    assert resumed["currency_loaded_from_store"] is True
+    assert comp["reporting_currency"] == "USD"
+    assert comp["valid_comparable_count"] == 1
+    assert comp["median_salary"] == 110000.0
+
+
+def test_us4_documentation_matches_store_namespace_keys_and_sqlite_schema() -> None:
+    """T025: Reconciled docs match Store namespace, allowed keys, SQLite path/tables, and node names."""
+    repo_root = Path(__file__).resolve().parents[2]
+    arch_doc = (repo_root / "docs" / "ARCHITECTURE.md").read_text(encoding="utf-8")
+    readme_doc = (repo_root / "README.md").read_text(encoding="utf-8")
+
+    # Store namespace and keys match app/services/memory/store.py
+    assert '("hirestack", "preferences", clean_user)' in arch_doc
+    assert '("hirestack", "user_preferences",' not in arch_doc
+    assert "DEFAULT_USER_ID" in arch_doc
+
+    user_prefs_path = repo_root / "docs" / "USER_PREFERENCES.md"
+    if user_prefs_path.exists():
+        user_prefs_doc = user_prefs_path.read_text(encoding="utf-8")
+        assert '("hirestack", "preferences", clean_user)' in user_prefs_doc
+        assert '("hirestack", "user_preferences",' not in user_prefs_doc
+        assert "DEFAULT_USER_ID" in user_prefs_doc
+        assert "reporting_preferences" in user_prefs_doc
+        assert "preferred_seniority" not in user_prefs_doc
+        assert "preferred_country" not in user_prefs_doc
+        assert "data/talent_market_scout.db" in user_prefs_doc or "run_postings" in user_prefs_doc
+
+    # SQLite path, real table names, and real builder.py node names match source
+    for doc in (arch_doc, readme_doc):
+        assert "data/talent_market_scout.db" in doc or "run_postings" in doc
+    for real_table in ("run_postings", "run_search_attempts", "run_reports", "run_trace_events"):
+        assert real_table in arch_doc
+        assert real_table in readme_doc
+    assert "markdown_text" in arch_doc
+
+    reporting_path = repo_root / "docs" / "REPORTING.md"
+    if reporting_path.exists():
+        reporting_doc = reporting_path.read_text(encoding="utf-8")
+        assert "INSERT OR REPLACE INTO run_reports" in reporting_doc
+
+    for real_node in ("generate_search_plan", "mark_search_ready", "mark_plan_rejected"):
+        assert real_node in arch_doc
+    assert "build_search_plan" not in arch_doc
+    assert "reject_search_plan" not in arch_doc

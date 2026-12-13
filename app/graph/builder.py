@@ -76,7 +76,7 @@ def build_graph(
     db_manager: Optional[DatabaseManager] = None,
     store: Optional[BaseStore] = None,
 ) -> Any:
-    """Build and compile the HireStack LangGraph ``StateGraph`` (Batches 1–5).
+    """Build and compile the HireStack LangGraph ``StateGraph`` (Batches 1–6).
 
     Flow:
     START -> initialize_run -> resolve_preferences (LangGraph Store) -> assess_clarity
@@ -91,7 +91,10 @@ def build_graph(
     active_llm = llm_client if llm_client is not None else create_llm_client(active_settings)
     active_jobs_client = jobs_client if jobs_client is not None else AdzunaClient(active_settings)
 
-    search_jobs_tool = create_search_jobs_tool(active_jobs_client)
+    search_jobs_tool = create_search_jobs_tool(
+        active_jobs_client,
+        default_country=active_settings.adzuna_country,
+    )
     search_tools = [search_jobs_tool]
 
     graph_builder = StateGraph(AgentState)

@@ -37,3 +37,7 @@ data/*.db-wal
 
 todo/
 *JOVEO_ASSESSMENT.pdf
+
+# Spec Kit / internal planning artifacts
+.specify/
+specs/

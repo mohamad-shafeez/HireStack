@@ -17,7 +17,11 @@ from app.core.exceptions import (
     JobsAPIError,
     JobsAPIRateLimitError,
 )
-from app.services.job_search.adzuna_client import AdzunaClient, resolve_adzuna_country
+from app.services.job_search.adzuna_client import (
+    AdzunaClient,
+    normalize_adzuna_country_code,
+    resolve_adzuna_country,
+)
 from tests.fixtures.fake_jobs_client import make_adzuna_raw_job
 
 
@@ -338,3 +342,42 @@ def test_k_transient_5xx_recovers_and_partial_pagination_preserves_page_1() -> N
     assert partial_res.pages_fetched == 1
     assert [j["id"] for j in partial_res.raw_jobs] == ["keep-1", "keep-2"]
     assert len(partial_res.warnings) >= 1
+
+
+def test_country_alias_normalization_defaults_overrides_and_invalid_values() -> None:
+    """Country normalization maps aliases cleanly, uses configured defaults, and rejects invalid codes."""
+    from pydantic import ValidationError
+
+    # India & 'in' + non-India aliases
+    assert normalize_adzuna_country_code("India") == "in"
+    assert normalize_adzuna_country_code("IN") == "in"
+    assert normalize_adzuna_country_code("United States") == "us"
+    assert normalize_adzuna_country_code("U.S.A.") == "us"
+    assert normalize_adzuna_country_code("UK") == "gb"
+    assert normalize_adzuna_country_code("Deutschland") == "de"
+    assert normalize_adzuna_country_code("zz") is None
+    assert normalize_adzuna_country_code("Atlantis") is None
+
+    # Explicit overrides (aliases & ISO codes) win over location text
+    assert resolve_adzuna_country("Austin, Texas", explicit_country="India") == "in"
+    assert resolve_adzuna_country("Bangalore", explicit_country="Canada") == "ca"
+
+    # Word-boundary prevents "Indiana" from matching "India"
+    assert resolve_adzuna_country("Indianapolis, Indiana", default_country="us") == "us"
+
+    # Omitted country falls back to configured ADZUNA_COUNTRY default (not hardcoded to India)
+    assert resolve_adzuna_country("Unknown City", default_country="gb") == "gb"
+    client_gb = AdzunaClient(_make_settings(adzuna_country="gb"), sleep_fn=lambda _: None)
+    assert client_gb._settings.adzuna_country == "gb"
+
+    # Settings normalizes country aliases and rejects invalid ADZUNA_COUNTRY
+    assert _make_settings(adzuna_country="India").adzuna_country == "in"
+    assert _make_settings(adzuna_country="United Kingdom").adzuna_country == "gb"
+    with pytest.raises(ValidationError):
+        _make_settings(adzuna_country="zz")
+
+    # Invalid explicit or default country raises clear errors instead of calling Adzuna silently
+    with pytest.raises(JobsAPIError):
+        resolve_adzuna_country("Bangalore", explicit_country="zz")
+    with pytest.raises(ConfigurationError):
+        resolve_adzuna_country("Unknown City", default_country="zz")

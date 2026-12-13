@@ -13,6 +13,7 @@ Authentication:
 from __future__ import annotations
 
 import logging
+import re
 import time
 from typing import Any, Callable, Optional, Protocol, runtime_checkable
 
@@ -20,6 +21,11 @@ import httpx
 from pydantic import BaseModel, Field
 
 from app.core.config import Settings
+from app.core.countries import (
+    COUNTRY_ALIASES,
+    SUPPORTED_ADZUNA_COUNTRIES,
+    normalize_adzuna_country_code,
+)
 from app.core.exceptions import (
     ConfigurationError,
     JobsAPIError,
@@ -30,14 +36,8 @@ logger = logging.getLogger("talent_market_scout.services.job_search.adzuna")
 
 ADZUNA_BASE_URL = "https://api.adzuna.com/v1/api/jobs"
 
-# Subset of officially documented Adzuna country endpoints (ISO alpha-2)
-SUPPORTED_ADZUNA_COUNTRIES = {
-    "at", "au", "be", "br", "ca", "ch", "de", "es", "fr", "gb",
-    "in", "it", "mx", "nl", "nz", "pl", "sg", "us", "za",
-}
-
 _LOCATION_COUNTRY_HINTS: dict[str, str] = {
-    "india": "in",
+    **COUNTRY_ALIASES,
     "bangalore": "in",
     "bengaluru": "in",
     "mumbai": "in",
@@ -45,8 +45,7 @@ _LOCATION_COUNTRY_HINTS: dict[str, str] = {
     "hyderabad": "in",
     "pune": "in",
     "chennai": "in",
-    "usa": "us",
-    "united states": "us",
+    "kolkata": "in",
     "texas": "us",
     "austin": "us",
     "dallas": "us",
@@ -55,20 +54,41 @@ _LOCATION_COUNTRY_HINTS: dict[str, str] = {
     "san francisco": "us",
     "seattle": "us",
     "chicago": "us",
-    "uk": "gb",
-    "united kingdom": "gb",
+    "boston": "us",
     "london": "gb",
     "manchester": "gb",
-    "canada": "ca",
+    "birmingham": "gb",
+    "edinburgh": "gb",
     "toronto": "ca",
     "vancouver": "ca",
-    "australia": "au",
+    "montreal": "ca",
     "sydney": "au",
     "melbourne": "au",
-    "singapore": "sg",
-    "germany": "de",
     "berlin": "de",
+    "munich": "de",
+    "paris": "fr",
+    "madrid": "es",
+    "barcelona": "es",
+    "rome": "it",
+    "milan": "it",
+    "amsterdam": "nl",
+    "vienna": "at",
+    "brussels": "be",
+    "zurich": "ch",
+    "geneva": "ch",
+    "sao paulo": "br",
+    "mexico city": "mx",
+    "auckland": "nz",
+    "wellington": "nz",
+    "warsaw": "pl",
+    "cape town": "za",
+    "johannesburg": "za",
 }
+
+_HINT_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = tuple(
+    (re.compile(rf"\b{re.escape(hint)}\b", re.IGNORECASE), code)
+    for hint, code in sorted(_LOCATION_COUNTRY_HINTS.items(), key=lambda kv: -len(kv[0]))
+)
 
 
 def resolve_adzuna_country(
@@ -77,19 +97,29 @@ def resolve_adzuna_country(
     explicit_country: Optional[str] = None,
     default_country: str = "in",
 ) -> str:
-    """Resolve the Adzuna 2-letter country code without locking HireStack to one country."""
-    if explicit_country:
-        code = explicit_country.strip().lower()
-        if code in SUPPORTED_ADZUNA_COUNTRIES:
-            return code
+    """Resolve and validate the Adzuna 2-letter country code without hardcoding one region."""
+    if isinstance(explicit_country, str) and explicit_country.strip():
+        normalized = normalize_adzuna_country_code(explicit_country)
+        if normalized is None:
+            raise JobsAPIError(
+                f"Unsupported Adzuna country '{explicit_country}'. Supported codes: {', '.join(sorted(SUPPORTED_ADZUNA_COUNTRIES))}.",
+                details={"country": explicit_country},
+            )
+        return normalized
 
-    lower_loc = (location or "").lower()
-    for hint, code in _LOCATION_COUNTRY_HINTS.items():
-        if hint in lower_loc:
-            return code
+    cleaned_loc = re.sub(r"[._,-]+", " ", (location or "")).strip()
+    if cleaned_loc:
+        for pattern, code in _HINT_PATTERNS:
+            if pattern.search(cleaned_loc):
+                return code
 
-    fallback = default_country.strip().lower()
-    return fallback if fallback in SUPPORTED_ADZUNA_COUNTRIES else "in"
+    fallback = normalize_adzuna_country_code(default_country)
+    if fallback is None:
+        raise ConfigurationError(
+            f"Unsupported ADZUNA_COUNTRY '{default_country}'. Must be a supported 2-letter Adzuna country code or country name.",
+            details={"invalid_env_var": "ADZUNA_COUNTRY", "value": default_country},
+        )
+    return fallback
 
 
 class AdzunaFetchResult(BaseModel):

@@ -6,6 +6,8 @@ from functools import lru_cache
 from typing import Any, Literal, Optional
 
 from pydantic import AliasChoices, Field, SecretStr, field_validator
+
+from app.core.countries import normalize_adzuna_country_code
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -255,7 +257,12 @@ class Settings(BaseSettings):
     @classmethod
     def normalize_country(cls, value: Any) -> Any:
         if isinstance(value, str):
-            return value.strip().lower()
+            normalized = normalize_adzuna_country_code(value)
+            if normalized is None:
+                raise ValueError(
+                    f"Unsupported ADZUNA_COUNTRY '{value}'. Expected a valid 2-letter Adzuna country code or country name."
+                )
+            return normalized
         return value
 
     @field_validator("database_path")

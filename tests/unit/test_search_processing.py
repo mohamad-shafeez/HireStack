@@ -11,7 +11,12 @@ from pathlib import Path
 from app.models.postings import JobPosting
 from app.models.search import SearchAttempt, SearchPlan
 from app.services.job_search.deduplication import canonicalize_url, deduplicate_postings
-from app.services.job_search.normalization import normalize_adzuna_job
+from app.services.job_search.normalization import (
+    ADZUNA_COUNTRY_CURRENCY_MAP,
+    detect_work_mode,
+    extract_verified_salary_metadata,
+    normalize_adzuna_job,
+)
 from app.services.job_search.relevance import filter_relevant_postings
 from app.storage.database import DatabaseManager
 from tests.fixtures.fake_jobs_client import make_adzuna_raw_job
@@ -48,7 +53,7 @@ def test_c_and_d_normalization_maps_fields_honestly_and_handles_missing_fields()
         contract_type="permanent",
         contract_time="full_time",
     )
-    posting, warnings = normalize_adzuna_job(raw)
+    posting, warnings = normalize_adzuna_job(raw, country="in")
 
     assert posting is not None
     assert posting.source == "adzuna"
@@ -59,8 +64,8 @@ def test_c_and_d_normalization_maps_fields_honestly_and_handles_missing_fields()
     assert posting.salary_min == 1200000.0
     assert posting.salary_max == 1800000.0
     assert posting.salary_is_predicted is True
-    # Honest normalization: Adzuna does not explicitly declare currency/period/work_mode
-    assert posting.salary_currency is None
+    # Verified country maps currency; unstated period and missing work mode stay None
+    assert posting.salary_currency == "INR"
     assert posting.salary_period is None
     assert posting.work_mode is None
     assert posting.employment_type == "full-time, permanent"
@@ -262,3 +267,162 @@ def test_sqlite_persistence_stores_postings_and_attempts_idempotently(tmp_path: 
     assert len(loaded_attempts) == 1
     assert loaded_attempts[0].pages_fetched == 2
     assert loaded_attempts[0].http_retries_used == 1
+
+
+def test_us1_adzuna_currency_mapping_explicit_periods_and_conflicts() -> None:
+    """US1: Country maps verified local currency, period is explicit-only, conflicts stay None."""
+    assert ADZUNA_COUNTRY_CURRENCY_MAP["in"] == "INR"
+    assert ADZUNA_COUNTRY_CURRENCY_MAP["us"] == "USD"
+    assert ADZUNA_COUNTRY_CURRENCY_MAP["gb"] == "GBP"
+
+    # Explicit annual cue on US endpoint
+    raw_us = make_adzuna_raw_job(
+        job_id="us-1",
+        title="Data Analyst",
+        location="Austin, Texas",
+        description="Compensation: USD 95,000 - 115,000 per annum with SQL.",
+        salary_min=95000.0,
+        salary_max=115000.0,
+        salary_is_predicted=0,
+    )
+    p_us, _ = normalize_adzuna_job(raw_us, country="us")
+    assert p_us is not None
+    assert p_us.salary_currency == "USD"
+    assert p_us.salary_period is not None and p_us.salary_period.value == "annual"
+    assert p_us.salary_is_predicted is False
+
+    # Explicit hourly/monthly/LPA cues
+    curr_gb, per_hr = extract_verified_salary_metadata(
+        {}, country="gb", title="Contract Analyst", description="Rate: 45 per hour.", has_salary=True
+    )
+    assert (curr_gb, per_hr.value if per_hr else None) == ("GBP", "hourly")
+
+    curr_in, per_lpa = extract_verified_salary_metadata(
+        {}, country="in", title="Analyst", description="Package 12-16 LPA fixed.", has_salary=True
+    )
+    assert (curr_in, per_lpa.value if per_lpa else None) == ("INR", "annual")
+
+    curr_mo, per_mo = extract_verified_salary_metadata(
+        {}, country="de", title="Analyst", description="Salary 5000 per month.", has_salary=True
+    )
+    assert (curr_mo, per_mo.value if per_mo else None) == ("EUR", "monthly")
+
+    # Unknown country and missing salary stay None
+    assert extract_verified_salary_metadata({}, country="zz", description="100k per year", has_salary=True)[0] is None
+    assert extract_verified_salary_metadata({}, country="us", description="100k per year", has_salary=False) == (None, None)
+
+    # Conflicting currency cue (USD inside India endpoint) stays None
+    curr_conflict, _ = extract_verified_salary_metadata(
+        {}, country="in", title="Analyst", description="Budget USD 90000 per year.", has_salary=True
+    )
+    assert curr_conflict is None
+
+    # Unstated period NEVER defaults to annual; conflicting period cues stay None
+    curr_unstated, per_unstated = extract_verified_salary_metadata(
+        {}, country="us", title="Analyst", description="Competitive pay and SQL.", has_salary=True
+    )
+    assert (curr_unstated, per_unstated) == ("USD", None)
+
+    _, per_conflict = extract_verified_salary_metadata(
+        {}, country="us", title="Analyst", description="50 per hour or 100000 per year.", has_salary=True
+    )
+    assert per_conflict is None
+
+
+def test_us1_conservative_work_mode_detection() -> None:
+    """US1: Detects explicit Remote/Hybrid/On-site while respecting negations and conflicts."""
+    assert detect_work_mode("Hybrid") == "Hybrid"
+    assert detect_work_mode(None, title="Senior Data Analyst (Remote)", description="Work with SQL.") == "Remote"
+    assert detect_work_mode(None, title="Data Analyst", description="Hybrid model: 2 days remote, 3 days in office.") == "Hybrid"
+    assert detect_work_mode(None, title="Data Analyst", description="On-site role at our Austin office.") == "On-site"
+
+    # Negations must not produce Remote
+    assert detect_work_mode(None, title="Data Analyst", description="This is not remote work; local candidates only.") is None
+    assert detect_work_mode(None, title="Data Analyst", description="No remote option available. On-site daily.") == "On-site"
+
+    # Direct conflict without hybrid keyword stays None
+    assert detect_work_mode(None, title="Remote Data Analyst", description="Strictly in-office role every day.") is None
+
+    # Uninformative text stays None
+    assert detect_work_mode(None, title="Data Analyst", description="SQL, Python, Power BI.") is None
+
+
+def test_tool_country_resolution_forwards_verified_currency_into_normalized_postings() -> None:
+    """Trusted country resolution in create_search_jobs_tool forwards into JobPosting.salary_currency."""
+    import json
+
+    from app.tools.job_search_tool import create_search_jobs_tool
+    from tests.fixtures.fake_jobs_client import FakeJobsAPIClient
+
+    jobs = FakeJobsAPIClient(
+        results_by_query={
+            "data analyst": [
+                make_adzuna_raw_job(
+                    job_id="uk-1",
+                    title="Data Analyst",
+                    location="Unknown Town",
+                    description="Pay GBP 55,000 - 65,000 per annum.",
+                    salary_min=55000.0,
+                    salary_max=65000.0,
+                    salary_is_predicted=0,
+                )
+            ]
+        },
+        default_count_per_query=0,
+    )
+    tool = create_search_jobs_tool(jobs, default_country="United Kingdom")
+    res = json.loads(tool.invoke({"query": "Data Analyst", "location": "Unknown Town"}))
+    assert res["status"] == "succeeded"
+    assert res["country"] == "gb"
+    assert res["postings"][0]["salary_currency"] == "GBP"
+    assert res["postings"][0]["salary_period"] == "annual"
+
+
+def test_monthly_weekly_period_patterns_ignore_non_pay_phrases() -> None:
+    """Fix 1: 'monthly reporting' / 'weekly meetings' stay None; pay phrases match."""
+    # Non-salary contexts must not falsely set salary_period
+    _, per_reporting = extract_verified_salary_metadata(
+        {},
+        country="in",
+        title="Data Analyst",
+        description="Prepare monthly dashboards and weekly stakeholder reviews.",
+        has_salary=True,
+    )
+    assert per_reporting is None
+
+    # Explicit pay contexts and per-month/per-week forms still match
+    _, per_mo_sal = extract_verified_salary_metadata(
+        {},
+        country="in",
+        title="Data Analyst",
+        description="Monthly salary INR 80,000.",
+        has_salary=True,
+    )
+    assert per_mo_sal is not None and per_mo_sal.value == "monthly"
+
+    _, per_wk_pay = extract_verified_salary_metadata(
+        {},
+        country="us",
+        title="Data Analyst",
+        description="Weekly pay USD 1,500.",
+        has_salary=True,
+    )
+    assert per_wk_pay is not None and per_wk_pay.value == "weekly"
+
+    _, per_slash_mo = extract_verified_salary_metadata(
+        {},
+        country="de",
+        title="Analyst",
+        description="EUR 5,000 / mo",
+        has_salary=True,
+    )
+    assert per_slash_mo is not None and per_slash_mo.value == "monthly"
+
+    _, per_slash_wk = extract_verified_salary_metadata(
+        {},
+        country="gb",
+        title="Analyst",
+        description="GBP 900 / wk",
+        has_salary=True,
+    )
+    assert per_slash_wk is not None and per_slash_wk.value == "weekly"

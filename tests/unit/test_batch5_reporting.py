@@ -19,6 +19,7 @@ from app.models.analysis import (
     SkillFrequency,
 )
 from app.models.market_brief import (
+    BriefNarrativeDraft,
     ConfidenceLevel,
     HiringOutlook,
     HiringOutlookLevel,
@@ -34,7 +35,10 @@ from app.services.reporting.brief_generator import generate_validated_market_bri
 from app.services.reporting.json_renderer import parse_brief_json, render_brief_json
 from app.services.reporting.markdown_renderer import render_brief_markdown
 from app.services.reporting.recommendations import build_hiring_recommendations
-from app.services.reporting.validation import validate_market_brief
+from app.services.reporting.validation import (
+    validate_market_brief,
+    validate_narrative_numbers,
+)
 from app.storage.database import DatabaseManager
 from tests.fixtures.stub_llm import StubScoutLLMClient
 
@@ -414,3 +418,154 @@ def test_w_x_sqlite_report_persistence_and_idempotency(tmp_path: Path) -> None:
             ("run_persist_001",),
         ).fetchone()[0]
     assert count == 1
+
+
+class _HallucinatingNarrativeLLM(StubScoutLLMClient):
+    """Stub LLM injecting unsupported numeric figures into brief summary and insight wordings."""
+
+    def __init__(self, *, bad_summary: bool = True, bad_insights: bool = True) -> None:
+        super().__init__()
+        self.bad_summary = bad_summary
+        self.bad_insights = bad_insights
+
+    def generate_brief_narrative(
+        self,
+        *,
+        request: HiringRequest,
+        metrics: MarketMetrics,
+        recommendations: HiringRecommendations,
+        corrective_error: Optional[str] = None,
+        use_fallback: bool = False,
+    ) -> BriefNarrativeDraft:
+        if use_fallback:
+            self.brief_fallback_calls += 1
+        else:
+            self.brief_primary_calls += 1
+
+        summary = (
+            "Analysis of 999 postings across 88 employers indicates median salary INR 5,000,000."
+            if self.bad_summary
+            else super().generate_brief_narrative(
+                request=request,
+                metrics=metrics,
+                recommendations=recommendations,
+                corrective_error=corrective_error,
+                use_fallback=use_fallback,
+            ).summary
+        )
+        wordings = (
+            [
+                "Demand is surging with 999 relevant postings across 88 employers.",
+                "Pay median is INR 5,000,000 from 42 observations.",
+                "SQL appears in 47.5% of job ads.",
+            ]
+            if self.bad_insights
+            else []
+        )
+        return BriefNarrativeDraft(summary=summary, insight_wordings=wordings)
+
+
+def test_us3_narrative_numerical_validation_rejects_fabricated_numbers_and_recovers() -> None:
+    """T016: Unsupported numbers in LLM summary or insight_wordings are caught and replaced deterministically."""
+    postings = _sample_postings()
+    metrics = _sample_metrics(with_salary=True)
+    request = HiringRequest(role="Data Analyst", location="Bangalore", currency="INR")
+    rec = build_hiring_recommendations(primary_title="Data Analyst", metrics=metrics)
+
+    # Direct validator checks
+    assert validate_narrative_numbers(
+        "Across 6 relevant postings from 3 employers, median salary is INR 1,075,000 (middle 50% band).",
+        metrics=metrics,
+        recommendations=rec,
+    ) == []
+    bad_errs = validate_narrative_numbers(
+        "Across 999 relevant postings, salary median is INR 5,000,000.",
+        metrics=metrics,
+        recommendations=rec,
+    )
+    assert len(bad_errs) >= 1
+
+    # End-to-end brief synthesis retries boundedly on bad summary and falls back deterministically
+    bad_llm = _HallucinatingNarrativeLLM(bad_summary=True, bad_insights=True)
+    brief, warnings = generate_validated_market_brief(
+        run_id="run_num_guard",
+        request=request,
+        metrics=metrics,
+        postings=postings,
+        llm_client=bad_llm,
+        settings=Settings(_env_file=None, brief_generation_max_retries=1),
+    )
+    assert "999" not in brief.summary
+    assert "5,000,000" not in brief.summary
+    assert brief.generation_mechanism == "deterministic_fallback"
+    assert all("999" not in ins.finding and "47.5%" not in ins.finding for ins in brief.insights)
+    assert "999" not in render_brief_markdown(brief)
+    assert len(warnings) >= 1
+
+    # Manual tampering after generation fails validate_market_brief
+    tampered = brief.model_copy(update={"summary": "Market shows 777 postings across 123 companies."})
+    assert validate_market_brief(tampered, metrics=metrics, postings=postings) != []
+
+
+def test_low_sample_salary_display_grammar_and_snippet_limitation() -> None:
+    """Fix 3: Singular '1 comparable observation', suppressed <3 salary headlines, and snippet skill limitation."""
+    postings = _sample_postings()
+    low_comp_metrics = _sample_metrics(with_salary=True).model_copy(
+        update={
+            "compensation": CompensationMetrics(
+                total_postings=6,
+                disclosed_count=1,
+                employer_disclosed_count=1,
+                predicted_salary_count=0,
+                valid_comparable_count=1,
+                disclosure_rate_pct=16.7,
+                reporting_currency="INR",
+                min_salary=1200000.0,
+                p25_salary=1200000.0,
+                median_salary=1200000.0,
+                p75_salary=1200000.0,
+                max_salary=1200000.0,
+                middle_50_range=[1200000.0, 1200000.0],
+            ),
+            "top_skills": [
+                SkillFrequency(
+                    skill="SQL",
+                    posting_count=1,
+                    total_postings=6,
+                    percentage=16.7,
+                    evidence_ids=["post_1"],
+                )
+            ],
+            "insight_candidates": [
+                InsightCandidate(
+                    category="compensation",
+                    finding="Annual employer-disclosed median salary is INR 1,200,000 (middle 50%: INR 1,200,000–1,200,000), based on 1 comparable postings.",
+                    confidence="Low",
+                    supporting_posting_count=1,
+                    evidence_ids=["post_1"],
+                    basis="1 comparable observation.",
+                )
+            ],
+        }
+    )
+
+    brief, _ = generate_validated_market_brief(
+        run_id="run_low_sample_salary",
+        request=HiringRequest(role="Data Analyst", location="Bangalore", currency="INR"),
+        metrics=low_comp_metrics,
+        postings=postings,
+        llm_client=None,
+    )
+    md_text = render_brief_markdown(brief)
+
+    assert "1 comparable observation" in brief.summary
+    assert "1 comparable observations" not in brief.summary
+    assert "Insufficient comparable data (< 3 non-predicted observations)" in brief.summary
+    assert "Insufficient comparable data (< 3 non-predicted observations)" in md_text
+    assert "- **Median Salary:** Insufficient comparable data (< 3 non-predicted observations)" in md_text
+    assert "- **Middle 50% Range (p25–p75):** Insufficient comparable data (< 3 non-predicted observations)" in md_text
+    assert "INR 1,200,000" not in brief.insights[0].finding
+    assert "1 supporting posting]" in md_text
+    assert "1 supporting postings" not in md_text
+    assert any("snippet-length" in lim.lower() for lim in brief.run_notes.limitations)
+    assert "snippet-length descriptions" in md_text

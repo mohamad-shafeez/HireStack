@@ -1,0 +1,35 @@
+# Git and local environments
+.git/
+.gitignore
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secrets, local databases, logs & confidential files
+.env
+.env.*
+!.env.example
+*.db
+data/*.db*
+*.sqlite
+*.sqlite3
+*.log
+*.zip
+todo/
+*Assessment*.pdf
+*JOVEO_ASSESSMENT.pdf
+
+# Spec & IDE tooling
+.specify/
+specs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -14,7 +14,7 @@ from app.core.exceptions import (
     JobsAPIError,
     JobsAPIRateLimitError,
 )
-from app.services.job_search.adzuna_client import JobsAPIClient
+from app.services.job_search.adzuna_client import JobsAPIClient, resolve_adzuna_country
 from app.services.job_search.normalization import normalize_adzuna_job
 
 logger = logging.getLogger("talent_market_scout.tools.job_search_tool")
@@ -47,20 +47,21 @@ class SearchJobsInput(BaseModel):
         le=200,
         description="Maximum number of postings to retrieve for this query.",
     )
-    country: Optional[str] = Field(
-        default=None,
-        min_length=2,
-        max_length=2,
-        description="Optional two-letter Adzuna country code override (e.g., 'in', 'us', 'gb').",
-    )
 
 
-def create_search_jobs_tool(jobs_client: JobsAPIClient) -> BaseTool:
+def create_search_jobs_tool(
+    jobs_client: JobsAPIClient,
+    *,
+    explicit_country: Optional[str] = None,
+    default_country: Optional[str] = None,
+) -> BaseTool:
     """Create a real LangChain ``@tool`` backed by the injected ``JobsAPIClient``.
 
-    Credentials are never passed through tool arguments or returned in tool
-    responses. Errors are returned in structured JSON so the LangGraph search
-    loop can record them honestly without fabricating postings.
+    Adzuna country selection is resolved deterministically inside the application
+    from ``explicit_country``, approved ``location``, and configured
+    ``default_country`` (``ADZUNA_COUNTRY``) rather than exposed as a nullable
+    schema field for the LLM to invent. Credentials are never passed through tool
+    arguments or returned in tool responses.
     """
 
     @tool("search_jobs", args_schema=SearchJobsInput)
@@ -69,16 +70,25 @@ def create_search_jobs_tool(jobs_client: JobsAPIClient) -> BaseTool:
         location: str,
         date_range_days: int = 30,
         max_results: int = 50,
-        country: Optional[str] = None,
     ) -> str:
         """Search real job advertisements via Adzuna and return normalized postings as JSON."""
+        fallback_country = (
+            default_country
+            or getattr(getattr(jobs_client, "_settings", None), "adzuna_country", None)
+            or "in"
+        )
         try:
+            resolved_country = resolve_adzuna_country(
+                location,
+                explicit_country=explicit_country,
+                default_country=fallback_country,
+            )
             fetch_result = jobs_client.search_jobs(
                 query=query,
                 location=location,
                 date_range_days=date_range_days,
                 max_results=max_results,
-                country=country,
+                country=resolved_country,
             )
         except (ConfigurationError, JobsAPIRateLimitError, JobsAPIError) as exc:
             logger.warning("search_jobs tool encountered %s: %s", exc.error_code, exc.message)
@@ -103,7 +113,10 @@ def create_search_jobs_tool(jobs_client: JobsAPIClient) -> BaseTool:
         seen_warnings = set(warnings)
 
         for raw_job in fetch_result.raw_jobs:
-            posting, item_warnings = normalize_adzuna_job(raw_job)
+            posting, item_warnings = normalize_adzuna_job(
+                raw_job,
+                country=fetch_result.country,
+            )
             if posting is not None:
                 normalized_postings.append(posting.model_dump(mode="json"))
             for warning in item_warnings:

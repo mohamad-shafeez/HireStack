@@ -15,6 +15,7 @@ from app.models.analysis import TitleWorkModeSlice
 from app.models.postings import JobPosting
 from app.models.search import SearchPlan
 from app.services.analysis.compensation import calculate_compensation_metrics
+from app.services.job_search.normalization import detect_work_mode
 
 _WORK_MODE_LABELS = ("On-site", "Hybrid", "Remote", "Unknown / Not specified")
 
@@ -57,16 +58,13 @@ def classify_title_variant(
 
 
 def classify_work_mode(posting: JobPosting) -> str:
-    """Classify a posting's work arrangement without guessing missing data."""
-    raw = (posting.work_mode or "").strip().lower()
-    if raw:
-        if "hybrid" in raw:
-            return "Hybrid"
-        if "remote" in raw or "work from home" in raw or "wfh" in raw:
-            return "Remote"
-        if "on-site" in raw or "onsite" in raw or "in-office" in raw or "office" in raw:
-            return "On-site"
-    return "Unknown / Not specified"
+    """Classify a posting's work arrangement from explicit fields or conservative text cues."""
+    detected = detect_work_mode(
+        posting.work_mode,
+        title=posting.title,
+        description=posting.description,
+    )
+    return detected or "Unknown / Not specified"
 
 
 def _build_slices_for_groups(

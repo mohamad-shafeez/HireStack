@@ -26,7 +26,6 @@ class HiringOutlookThresholds:
     moderate_employer_competition: int = 6
     high_specialization_skill_count: int = 5
     core_skill_prevalence_pct: float = 40.0
-    low_disclosure_pct: float = 25.0
 
 
 def determine_hiring_outlook(

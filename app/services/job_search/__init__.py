@@ -4,6 +4,7 @@ from app.services.job_search.adzuna_client import (
     AdzunaClient,
     AdzunaFetchResult,
     JobsAPIClient,
+    normalize_adzuna_country_code,
     resolve_adzuna_country,
 )
 from app.services.job_search.deduplication import (
@@ -26,6 +27,7 @@ __all__ = [
     "canonicalize_url",
     "deduplicate_postings",
     "filter_relevant_postings",
+    "normalize_adzuna_country_code",
     "normalize_adzuna_job",
     "resolve_adzuna_country",
 ]

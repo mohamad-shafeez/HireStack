@@ -56,6 +56,17 @@ def make_resolve_preferences_node(
         if effective_currency and not updated_request.get("currency"):
             updated_request["currency"] = effective_currency
 
+        updates: dict[str, Any] = {
+            "original_request": updated_request,
+            "effective_currency": effective_currency,
+            "currency_loaded_from_store": loaded_from_store,
+        }
+        raw_norm = state.get("normalized_request")
+        if isinstance(raw_norm, dict) and effective_currency and not raw_norm.get("currency"):
+            updated_norm = dict(raw_norm)
+            updated_norm["currency"] = effective_currency
+            updates["normalized_request"] = updated_norm
+
         detail = (
             f"Loaded preferred currency '{effective_currency}' from LangGraph Store."
             if loaded_from_store
@@ -65,12 +76,8 @@ def make_resolve_preferences_node(
                 else "No explicit or stored reporting currency preference."
             )
         )
-        return {
-            "original_request": updated_request,
-            "effective_currency": effective_currency,
-            "currency_loaded_from_store": loaded_from_store,
-            "execution_trace": [_trace_event("resolve_preferences", "completed", detail)],
-        }
+        updates["execution_trace"] = [_trace_event("resolve_preferences", "completed", detail)]
+        return updates
 
     return resolve_preferences_node
 
@@ -181,6 +188,16 @@ def make_synthesize_brief_node(
         raw_jd = state.get("job_description")
         jd_output = JobDescriptionOutput.model_validate(raw_jd) if raw_jd else None
 
+        asked_questions: list[str] = []
+        for entry in state.get("clarification_history") or []:
+            if isinstance(entry, dict):
+                for q in entry.get("questions") or []:
+                    if isinstance(q, str) and q.strip() and q not in asked_questions:
+                        asked_questions.append(q)
+        for q in state.get("clarification_questions") or []:
+            if isinstance(q, str) and q.strip() and q not in asked_questions:
+                asked_questions.append(q)
+
         brief, gen_warnings = generate_validated_market_brief(
             run_id=run_id,
             request=request,
@@ -189,7 +206,7 @@ def make_synthesize_brief_node(
             search_plan=search_plan,
             breakdown=slices,
             job_description=jd_output,
-            clarification_questions=list(state.get("clarification_questions") or []),
+            clarification_questions=asked_questions,
             clarification_answers=list(state.get("clarification_answers") or []),
             search_limitations=list(state.get("search_limitations") or []),
             failed_batch_ids=list(state.get("failed_batch_ids") or []),

@@ -98,6 +98,11 @@ SKILL_ALIAS_MAP: dict[str, str] = {
     "c#": "C#",
     "csharp": "C#",
     "c++": "C++",
+    "c/c++": "C/C++",
+    "ai": "AI",
+    "artificial intelligence": "AI",
+    "agile": "Agile",
+    "analytics": "Analytics",
     "golang": "Go",
     "looker": "Looker",
     "etl": "ETL",
@@ -129,6 +134,14 @@ def normalize_skill_name(raw_skill: str) -> Optional[str]:
     return cleaned
 
 
+def _skill_display_rank(label: str) -> tuple[int, int, int, str]:
+    """Rank skill display strings so capitalized/canonical casing wins over lowercase."""
+    has_upper = 1 if any(ch.isupper() for ch in label) else 0
+    starts_upper = 1 if label[:1].isupper() else 0
+    mixed_or_short_acronym = 1 if (not label.isupper() or len(label) <= 4) else 0
+    return (has_upper, starts_upper, mixed_or_short_acronym, label)
+
+
 def aggregate_skills(
     valid_postings: list[JobPosting],
     batch_results: list[BatchAnalysisResult],
@@ -151,9 +164,10 @@ def aggregate_skills(
     if total_postings == 0:
         return [], 0.0, warnings
 
-    # Track unique posting_ids covered by successful batches & per-posting skill sets
+    # Track unique posting_ids covered by successful batches & per-posting case-folded skill keys
     analyzed_posting_ids: set[str] = set()
-    posting_to_skills: dict[str, set[str]] = {}
+    posting_to_skill_keys: dict[str, set[str]] = {}
+    key_to_display: dict[str, str] = {}
     rejected_unknown_ids: set[str] = set()
 
     # Sort deterministically by batch_index then batch_id
@@ -173,11 +187,15 @@ def aggregate_skills(
                 continue
 
             analyzed_posting_ids.add(pid)
-            skill_set = posting_to_skills.setdefault(pid, set())
+            skill_set = posting_to_skill_keys.setdefault(pid, set())
             for raw_skill in extraction.skills:
                 canonical = normalize_skill_name(raw_skill)
                 if canonical:
-                    skill_set.add(canonical)
+                    skill_key = canonical.lower()
+                    skill_set.add(skill_key)
+                    existing_display = key_to_display.get(skill_key)
+                    if existing_display is None or _skill_display_rank(canonical) > _skill_display_rank(existing_display):
+                        key_to_display[skill_key] = canonical
 
     if rejected_unknown_ids:
         warnings.append(
@@ -188,11 +206,11 @@ def aggregate_skills(
     analyzed_count = len(analyzed_posting_ids)
     coverage_pct = round((analyzed_count / total_postings) * 100.0, 2) if total_postings > 0 else 0.0
 
-    # Invert posting_to_skills -> canonical_skill -> sorted unique posting_ids
+    # Invert posting_to_skill_keys -> canonical_skill -> sorted unique posting_ids
     skill_to_evidence: dict[str, list[str]] = {}
-    for pid in sorted(posting_to_skills.keys()):
-        for skill in sorted(posting_to_skills[pid]):
-            skill_to_evidence.setdefault(skill, []).append(pid)
+    for pid in sorted(posting_to_skill_keys.keys()):
+        for skill_key in sorted(posting_to_skill_keys[pid]):
+            skill_to_evidence.setdefault(key_to_display[skill_key], []).append(pid)
 
     frequencies: list[SkillFrequency] = []
     for skill, evidence_ids in sorted(

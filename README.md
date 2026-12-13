@@ -1,224 +1,577 @@
-# HireStack — Talent Market Scout Agent
+<div align="center">
 
-*Talent market intelligence before the job ad.*
+# 🧭 HireStack
+
+### Talent Market Scout Agent
+
+**Know the job market _before_ you write the job ad.**
+
+Give it a role and a location. It asks you what it needs, searches real job postings,
+and hands back an evidence-backed market brief: how many jobs are open, what they pay,
+which skills employers want, and how hard the role will be to hire.
+
+<br/>
+
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-StateGraph-1C3C3C)
+![LangChain](https://img.shields.io/badge/LangChain-Tool%20Calling-1C3C3C)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)
+![Pydantic](https://img.shields.io/badge/Pydantic-v2-E92063?logo=pydantic&logoColor=white)
+![Gemini](https://img.shields.io/badge/LLM-Gemini%20%2B%20Groq%20fallback-4285F4?logo=googlegemini&logoColor=white)
+![Adzuna](https://img.shields.io/badge/Jobs%20Data-Adzuna%20API-F26B21)
+![Tests](https://img.shields.io/badge/tests-116%20passing-2EA44F)
+
+<!-- After deploying, add your live link here, e.g.: **[🌐 Live demo](https://your-app.onrender.com)** -->
+<!-- Add a screenshot of the Market Brief dashboard here: ![HireStack dashboard](docs/screenshot.png) -->
+
+</div>
 
 ---
 
-## 1. What HireStack Does
+## 📑 Table of contents
 
-HireStack is an AI-assisted talent market research agent built with **LangGraph**, **FastAPI**, **Pydantic v2**, **Adzuna Jobs API v1**, and **Google Gemini** (with optional **Groq Cloud** fallback). Given a hiring request (target role, location, optional seniority, work mode, currency, and an optional existing job description), HireStack clarifies ambiguous inputs, lets the recruiter review and edit the search plan, searches live job postings, extracts skills in parallel, computes deterministic market benchmarks, and delivers a grounded **MarketBrief** in both JSON and Markdown.
+- [What is HireStack? (plain English)](#-what-is-hirestack-plain-english)
+- [Key features](#-key-features)
+- [How it works](#-how-it-works)
+- [The LangGraph agent](#-the-langgraph-agent)
+- [Human-in-the-loop](#-human-in-the-loop-the-agent-asks-you)
+- [Where the numbers come from](#-where-the-numbers-come-from-no-ai-guesswork)
+- [What's in a market brief](#-whats-in-a-market-brief)
+- [Reliability and edge cases](#-reliability-and-edge-cases)
+- [Quick start](#-quick-start)
+- [Configuration](#-configuration)
+- [API reference](#-api-reference)
+- [Testing](#-testing)
+- [Sample runs](#-sample-runs)
+- [Deployment](#-deployment)
+- [Project structure](#-project-structure)
+- [Assessment checklist](#-assessment-checklist)
+- [Known limitations (honest list)](#-known-limitations-honest-list)
+- [Documentation](#-documentation)
 
-Every number in a HireStack report is calculated in deterministic Python from collected postings—never invented by an LLM. Every claim carries a confidence level (`High`, `Medium`, `Low`) and clickable evidence IDs pointing back to the exact job postings stored for that run.
+---
 
-## 2. Intended Users
+## 💡 What is HireStack? (plain English)
 
-- **Recruiters & Talent Acquisition Partners** calibrating salary expectations, must-have skills, and hiring difficulty before launching a search.
-- **Hiring Managers** deciding whether an existing job description is missing high-demand skills or priced below the current market median.
-- **Agency Account Leads** preparing a structured, evidence-backed client briefing before opening a role.
+Before a company publishes a job ad, someone usually has to answer three questions:
 
-## 3. Full Application Workflow
+1. **How competitive is this role in this city?**
+2. **What should we pay?**
+3. **Which skills should the job description lead with?**
 
-1. **Intake (Screen 1):** User submits target role, location, optional seniority, work mode, currency, `user_id`, and optional existing JD via `POST /api/runs`.
-2. **Preference Recall:** `resolve_preferences` checks LangGraph `InMemoryStore` for saved non-sensitive user preferences (explicit current-run inputs always win).
-3. **Clarity Assessment & HITL Pause 1 (Screen 2):** If role or location is ambiguous (e.g., `"Engineer"` in `"Texas"`), the graph pauses with `interrupt()` and returns targeted clarifying questions. The user replies via `POST /api/runs/{run_id}/clarification` to resume the exact same `thread_id`.
-4. **Search Plan Approval & HITL Pause 2 (Screen 3):** The agent proposes primary and expanded search titles, location, date window, and target posting count, then pauses with `interrupt()`. The user approves, edits, or rejects via `POST /api/runs/{run_id}/search-plan`.
-5. **Tool-Calling Job Search & Coverage Expansion (Screen 4):** The model-bound `search_jobs` LangChain `@tool` fetches Adzuna postings in a LangGraph `ToolNode` loop, normalizes fields, deduplicates conservatively across 3 tiers, filters off-target titles, and broadens up to **2 times** if relevant postings fall below threshold.
-6. **Parallel Skill Analysis:** Retained postings are chunked (default batch size `50`, concurrency cap `4`) and fanned out via LangGraph's `Send` API for parallel snippet skill extraction, followed by deterministic Python aggregation (demand, recency, top employers, non-predicted compensation percentiles, skill alias normalization, confidence scoring, and hiring outlook).
-7. **Standout Features & Report Synthesis (Screen 5):** HireStack generates Feature A (Title-Variant & Work-Mode Breakdown), Feature B (Client-Ready JD Lead or Existing-JD Market-Gap Audit), and the validated `MarketBrief` (JSON + Markdown), while recording Feature C (Glass-Box Execution Trace) into SQLite.
+Doing that by hand takes hours, and the answers rarely come with proof.
 
-## 4. Architecture
+**HireStack does it in minutes, with proof.** You type something like _"Data Analyst, Bangalore"_.
+HireStack:
 
-HireStack cleanly separates orchestration, LLM reasoning, deterministic math, storage, API transport, and UI:
+1. checks if your request is clear, and **asks you questions** if it is not (for example, "Engineer" could mean software, civil or mechanical),
+2. **shows you its search plan** and lets you approve or edit it,
+3. **fetches real job postings** from the Adzuna jobs API,
+4. removes duplicates and unrelated jobs,
+5. reads the postings to find the **skills** employers ask for,
+6. calculates **demand, salary and skill statistics**,
+7. writes a **market brief** you can hand to a client, as JSON and as Markdown.
+
+Every number in the brief links back to the exact job postings behind it, so anyone can click and verify.
+
+<details>
+<summary><b>📖 Mini glossary for non-technical readers</b></summary>
+
+| Term | Meaning |
+| :--- | :--- |
+| **Agent** | A program that decides its own next step instead of following one fixed script. |
+| **LangGraph** | A library that lets us draw the agent's steps as a map (a "graph") with decision points. |
+| **Human-in-the-loop** | The agent pauses and waits for a person's answer before continuing. |
+| **Tool calling** | The AI model chooses to run a tool (here: the job search) and reads the result. |
+| **Checkpointer** | A save point. It lets a paused run continue exactly where it stopped. |
+| **Pydantic** | A library that checks data has the right shape, so the report cannot contain garbage. |
+| **Adzuna** | A public jobs API. It is our source of real job postings. |
+| **Confidence tag** | A High / Medium / Low label showing how much evidence backs a finding. |
+
+</details>
+
+---
+
+## ✨ Key features
+
+### Core (everything the assessment asked for)
+
+| | Feature | What it means |
+| :-: | :--- | :--- |
+| 🗺️ | **Explicit LangGraph `StateGraph`** | A typed state, named nodes and routing decisions made inside the graph. |
+| ⏸️ | **Two human-in-the-loop pauses** | Clarifying questions, then search-plan approval. Both use `interrupt()` and resume with `Command(resume=...)`. |
+| 💾 | **Checkpointer** | `MemorySaver` keyed by `thread_id`, so a paused run resumes on the same thread. |
+| 🔧 | **Real tool calling** | `search_jobs` is a LangChain `@tool` bound to the model. The model decides when and how to call it. |
+| 🔁 | **Search broadening (max 2 retries)** | Too few postings? It widens the search, at most twice, then continues and says so in the brief. |
+| ⚡ | **Parallel batch analysis** | Large result sets are split into batches and analysed in parallel with LangGraph's `Send` API. |
+| 📊 | **Demand, pay and skills analysis** | Volume, recency, top employers, salary median and middle 50%, and skill counts. |
+| 🏷️ | **Confidence tags and hiring outlook** | Every insight is tagged. Each brief has exactly one of Favourable, Competitive or Hard to fill. |
+| 🧾 | **Structured output** | The brief is a validated Pydantic model, never parsed from free text. |
+| 🛡️ | **Fallbacks** | Gemini, then retry, then Groq, then a pure-Python brief. A run never crashes. |
+| 🧠 | **Long-term memory** | A LangGraph Store remembers preferences such as reporting currency across runs. |
+| 🖥️ | **Web UI** | A five-screen dashboard that handles both pauses, with JSON and Markdown downloads. |
+
+### Standout extras
+
+| | Feature | What it does |
+| :-: | :--- | :--- |
+| 🔬 | **Glass-Box execution trace** | Every node run, pause and resume is logged to SQLite and shown as a numbered timeline in the UI. |
+| 🔗 | **Clickable evidence drawer** | Click any count (for example "9 postings") to see the exact job ads behind it. |
+| 🧮 | **Deterministic math lock** | Python computes every number. A validator rejects AI-written text that contains numbers we did not calculate. |
+| 📈 | **Title-variant and work-mode breakdown** | Compares title variants (Data Analyst vs Business Analyst) and Remote, Hybrid and On-site roles: counts and pay per slice. |
+| 📝 | **Job description support** | Paste an existing JD to get a market-gap audit (missing in-demand skills, title and pay gaps). With no JD, it drafts a ready-to-edit job-ad lead from the data. |
+
+---
+
+## 🔄 How it works
+
+```mermaid
+flowchart LR
+    A["👤 Hiring request<br/>role + location"] --> B["❓ Clarify<br/>if unclear"]
+    B --> C["📋 Search plan<br/>you approve or edit"]
+    C --> D["🔎 Fetch real jobs<br/>Adzuna via tool calling"]
+    D --> E["🧹 Dedupe + filter<br/>broaden if too few"]
+    E --> F["⚡ Parallel analysis<br/>skills, pay, demand"]
+    F --> G["📄 Market brief<br/>JSON + Markdown"]
+    G --> H["🔍 Evidence<br/>click to verify"]
+```
+
+**Architecture at a glance**
 
 ```text
-Frontend (HTML/CSS/JS)
-   |
-   v
-FastAPI Routes (/health, /api/runs/*)
-   |
-   v
-RunManager (streams LangGraph updates + records Glass-Box trace)
-   |
-   v
+Frontend (HTML / CSS / JS)
+        │
+        ▼
+FastAPI routes (/health, /api/runs/*)
+        │
+        ▼
+RunManager ── streams LangGraph updates and records the Glass-Box trace
+        │
+        ▼
 LangGraph StateGraph (MemorySaver checkpointer + InMemoryStore)
-   |-- UnifiedLLMClient (Google Gemini primary + Groq Cloud fallback)
-   |-- AdzunaClient (@tool search_jobs via ToolNode)
-   |-- Deterministic Analysis & Reporting Services (pure Python)
-   v
-SQLite (runs, job_postings, run_reports, run_trace_events)
+        ├── UnifiedLLMClient   Gemini (primary) + Groq (fallback)
+        ├── AdzunaClient       exposed as @tool search_jobs via ToolNode
+        └── Analysis + Reporting services (pure Python)
+        │
+        ▼
+SQLite  runs · postings · search attempts · reports · trace events
 ```
 
-See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the full node-by-node graph diagram and state schema.
+**Design rule:** the AI does the _language_ work (understanding requests, reading job text,
+writing a short summary). Plain Python does all the _math_.
 
-## 5. Technology Stack
+---
 
-| Layer | Technology |
+## 🗺️ The LangGraph agent
+
+Every box below is a real node in `app/graph/builder.py`. Diamonds are routing decisions made by conditional edges.
+
+```mermaid
+flowchart TD
+    S(["▶ START"]) --> I["initialize_run"]
+    I --> P["resolve_preferences<br/>(LangGraph Store)"]
+    P --> CL{"assess_clarity<br/>request clear?"}
+
+    CL -- "unclear" --> Q["clarify_with_user<br/>⏸ interrupt() #1"]
+    Q -- "Command(resume=answers)" --> CL
+    CL -- "still vague after max rounds" --> U(["⛔ ask for a more specific request"])
+
+    CL -- "clear" --> SP["generate_search_plan"]
+    SP --> AP["approve_search_plan<br/>⏸ interrupt() #2"]
+    AP -- "rejected" --> RJ(["⛔ run cancelled"])
+    AP -- "approved or edited" --> PS["prepare_search"]
+
+    PS --> SA["search_agent<br/>LLM with bound search_jobs tool"]
+    SA -- "model requests a tool call" --> ET["execute_search_tools<br/>(ToolNode)"]
+    ET --> SA
+    SA -- "done searching" --> PR["process_search_results<br/>normalize + dedupe + relevance filter"]
+    PR --> CC{"check_coverage<br/>enough postings?"}
+    CC -- "too few and retries left (max 2)" --> BR["broaden_search"]
+    BR --> SA
+    CC -- "enough, or retries used up" --> FS["finalize_search"]
+    FS -- "search failed" --> F1(["⛔ end with honest failure"])
+    FS --> PA["prepare_analysis"]
+
+    PA -- "Send: one worker per batch" --> W["analyze_skill_batch<br/>(runs in parallel)"]
+    W --> AG["aggregate_analysis"]
+    PA -- "no postings" --> AG
+    AG --> FA["finalize_analysis<br/>metrics, confidence, outlook"]
+    FA --> BD["build_breakdown"]
+    BD --> JD["build_job_description"]
+    JD --> SY["synthesize_brief"]
+    SY --> RP["render_and_persist_report<br/>JSON + Markdown + SQLite"]
+    RP --> E(["🏁 END"])
+```
+
+### State (`AgentState`, `app/graph/state.py`)
+
+The state is a typed dictionary that every node reads from and writes to. Grouped by purpose:
+
+| Group | Example fields | Purpose |
+| :--- | :--- | :--- |
+| **Intake** | `run_id`, `original_request`, `normalized_request`, `effective_currency` | The request as submitted and as validated. |
+| **Clarification** | `clarification_questions`, `clarification_answers`, `clarification_round`, `is_request_clear` | Drives the first pause and the loop limit. |
+| **Search plan** | `search_plan`, `search_plan_status` | The plan the user approves, edits or rejects. |
+| **Search** | `search_messages`, `search_attempts`, `expansion_attempt_count`, `postings`, `duplicate_count`, `irrelevant_count`, `coverage_decision` | Tool-calling loop, coverage checks and the 2-retry cap. |
+| **Analysis** | `analysis_batches`, `batch_results`, `failed_batch_ids`, `skill_extraction_coverage` | Parallel batch results, merged safely. |
+| **Metrics** | `demand_metrics`, `compensation_metrics`, `skill_frequencies`, `insight_candidates`, `hiring_outlook` | Numbers computed in Python. |
+| **Output** | `market_brief`, `report_status`, `generation_mechanism` | The validated brief and how it was produced. |
+| **Diagnostics** | `search_limitations`, `analysis_warnings`, `api_error_details` | Honest notes carried into the brief. |
+
+Parallel workers write to `batch_results` through a **reducer** (`_merge_batch_results`), so they never overwrite or duplicate each other. A separate `BatchWorkerState` is passed to each `Send` worker.
+
+---
+
+## ⏸️ Human-in-the-loop: the agent asks you
+
+HireStack pauses **twice**, using LangGraph's real `interrupt()`. Each pause resumes with `Command(resume=...)` on the **same `thread_id`**, backed by the `MemorySaver` checkpointer.
+
+| Pause | When | What you can do | Endpoint |
+| :-: | :--- | :--- | :--- |
+| **#1 Clarification** | Only if the role or location is ambiguous | Answer 1 to 3 targeted questions. | `POST /api/runs/{run_id}/clarification` |
+| **#2 Plan approval** | Always, before any job search | Approve, edit titles, location or date window, or reject. | `POST /api/runs/{run_id}/search-plan` |
+
+**Examples**
+
+- `"Data Analyst, Bangalore"` is clear, so pause #1 is **skipped** and you go straight to the plan.
+- `"Engineer, Texas"` is ambiguous, so the agent asks which kind of engineer and which part of Texas, then **resumes from the exact same point** with your answers.
+
+**Vague answers never trap you.** Clarification is capped by `MAX_CLARIFICATION_ROUNDS` (default 2). After that, the run stops gracefully and asks for a more specific request.
+
+---
+
+## 🧮 Where the numbers come from (no AI guesswork)
+
+| Dimension | How it is calculated |
 | :--- | :--- |
-| Orchestration | LangGraph `StateGraph`, `interrupt()`, `Command(resume=...)`, `Send`, `ToolNode`, `MemorySaver`, `InMemoryStore` |
-| LLM Integration | `langchain-google-genai` (Google Gemini primary) + `langchain-groq` (Groq Cloud optional fallback) |
-| Backend API | FastAPI + Uvicorn + Pydantic v2 + `pydantic-settings` |
-| Jobs Data Source | Adzuna Jobs API v1 via `httpx` |
-| Persistence | SQLite (`sqlite3`) for durable runs, postings, reports, and traces |
-| Frontend | Standalone HTML5, CSS3 (Warm Editorial Intelligence palette), Vanilla JS (zero inline code) |
-| Testing | `pytest`, FastAPI `TestClient`, `httpx.MockTransport` (101 offline tests) |
+| **Demand and volume** | Relevant postings, recency buckets (≤7 days, 8–14, 15–30, older, unknown), unique employers, top hiring employers and employer concentration. |
+| **Compensation** | Share of postings that disclose pay, then median and middle 50% (P25 to P75) in **one currency and one period**. Employer-stated salaries are kept separate from Adzuna-**predicted** ones (predicted ones are excluded). Pay periods are never guessed. Monthly and hourly figures are converted with the stated assumptions, which are printed in the brief. Mixed currencies are excluded, not silently blended. |
+| **Skills** | The AI reads each posting and lists skills. Python then merges spelling variants (for example `Postgres` and `PostgreSQL`) and counts each skill **once per posting**, with a known denominator such as `65/100 postings`. Hallucinated posting IDs are discarded. |
 
-## 6. LangGraph Design
+### Confidence tags (High / Medium / Low)
 
-- **Typed State (`app/graph/state.py`):** `AgentState` and `BatchWorkerState` with parallel-safe reducers (`_merge_batch_results`, `_merge_unique_strings`, `operator.add`).
-- **Conditional Routing (`app/graph/routing.py`):** Routes clarity checks (clarify vs. unresolved vs. plan), plan approval (approve/edit vs. reject), tool loop continuation, coverage expansion (max 2 expansions), and `Send` fan-out (skipping workers when 0 postings exist).
-- **Streaming Execution (`app/services/runs/manager.py`):** Runs `graph.stream(..., stream_mode="updates")` to capture authentic node execution timestamps and sanitized state diffs for the Glass-Box Execution Trace.
-- **Checkpointer & Store:** Uses `MemorySaver` (per-run `thread_id`) and `InMemoryStore` (cross-run `user_id` preferences). Installed `langgraph==1.3.3` only bundles in-memory variants (see [`docs/USER_PREFERENCES.md`](docs/USER_PREFERENCES.md)).
+Thresholds are set in one place (`.env` / config), not buried in prompts.
 
-## 7. Human-in-the-Loop (HITL)
+| Tag | Rule (defaults) | Meaning |
+| :-: | :--- | :--- |
+| 🟢 **High** | ≥ 30 supporting postings and ≥ 80% data coverage | Strong evidence. Safe to share. |
+| 🟡 **Medium** | 10 to 29 supporting postings | Share with a caveat. |
+| 🔴 **Low** | < 10 supporting postings or poor coverage | Directional only. |
 
-HireStack implements **two** real LangGraph `interrupt()` checkpoints, both resumed via `Command(resume=...)` on the exact same `thread_id`:
+### Hiring outlook (exactly one per brief)
 
-1. **Clarification Interrupt (`POST /api/runs/{run_id}/clarification`):** Triggered only when role or location is ambiguous; bounded by `MAX_CLARIFICATION_ROUNDS` so vague replies never loop forever.
-2. **Search Plan Approval Interrupt (`POST /api/runs/{run_id}/search-plan`):** Always pauses before calling Adzuna so the user can approve, edit search titles/location/date window, or reject the run cleanly.
+A transparent score from posting-side evidence:
 
-## 8. Adzuna Integration
+| Signal | Points |
+| :--- | :-: |
+| 40+ relevant postings (or 15+) | +2 (or +1) |
+| 15+ unique employers (or 6+) | +2 (or +1) |
+| 5+ skills appearing in 40%+ of postings | +1 |
 
-`app/services/job_search/adzuna_client.py` integrates Adzuna Jobs API v1:
-- Exposed to the LLM as `@tool("search_jobs")` in `app/tools/job_search_tool.py`.
-- Supports multi-page fetching, country inference (`in`, `us`, `gb`, etc.), configurable timeouts, and bounded retries on `429` (honoring `Retry-After`), `5xx`, and network timeouts—with zero retries on `401`/`403`/`400`.
-- Preserves partial results if a later page fails and never fabricates postings when Adzuna returns 0 results or errors.
+**Score ≥ 4 → Hard to fill · 2 to 3 → Competitive · 0 to 1 → Favourable.**
 
-## 9. Gemini and Groq Configuration
+> ⚠️ Job ads show **employer demand**, not how many candidates exist. The outlook is a _directional estimate based on postings_, and every brief says so.
 
-`app/services/llm/factory.py` (`UnifiedLLMClient`) supports dual LLM providers:
+---
 
-- **Primary (Google Gemini):** Set `LLM_PROVIDER=google` (or `gemini`), `GEMINI_API_KEY`, and `LLM_MODEL` (e.g., `gemini-2.5-flash`).
-- **Optional Fallback (Groq Cloud):** Set `LLM_FALLBACK_PROVIDER=groq`, `GROQ_API_KEY` (from [https://console.groq.com/keys](https://console.groq.com/keys)), and `LLM_FALLBACK_MODEL` (e.g., `llama-3.3-70b-versatile`).
-- **Fallback Behaviour:** Transient/rate-limit (`429`/`5xx`/timeout) errors retry up to `LLM_PRIMARY_MAX_RETRIES` on Gemini before falling back to Groq. Auth (`401`/`403`) and capability errors skip redundant primary retries and fall back immediately. If both LLM providers fail during report synthesis, HireStack falls back to a deterministic Python report generator so numeric benchmarks are still delivered honestly.
-- **Zero Hardcoded Model Names:** `LLM_MODEL` and `LLM_FALLBACK_MODEL` are configured strictly via environment variables.
+## 📄 What's in a market brief
 
-## 10. Data Analysis
+Delivered as validated **JSON** and readable **Markdown** (one-click download in the UI).
 
-All quantitative analysis runs in deterministic Python (`app/services/analysis/`):
-- **Demand (`demand.py`):** Total retained postings, recency buckets (`<=7d`, `8-14d`, `15-30d`, `>30d`, unknown), conservative employer normalization, and top hiring employers.
-- **Compensation (`compensation.py`):** Separates explicit employer-disclosed salaries (`salary_is_predicted=False`), predicted salaries (`True`), and unknown provenance (`None`). Computes disclosure %, median, and middle 50% (P25–P75) in a single dominant currency and annualized period—never inventing FX conversion rates or guessing missing periods.
-- **Skills (`skills.py`):** Rejects any hallucinated `posting_id`, normalizes aliases (e.g., `Postgres` -> `PostgreSQL`, while keeping `React` != `React Native`), and counts each skill at most once per posting.
-- **Confidence & Hiring Outlook (`confidence.py`, `hiring_outlook.py`):** Assigns `High`/`Medium`/`Low` confidence based on per-insight support counts, and classifies `Favourable`/`Competitive`/`Hard to fill` from posting-side demand pressure with an explicit candidate-supply caveat.
+1. **Summary**: 2 to 3 sentences on the market for this role and place.
+2. **Demand and volume**: postings, recency, employers.
+3. **Compensation**: disclosure rate, median and middle 50% (when enough comparable data exists).
+4. **Skills**: top skills with `count/total` and a confidence tag.
+5. **Insights**: each with a confidence tag, the number of postings behind it and clickable evidence IDs.
+6. **Recommendations**: suggested job title, salary band (only when there are at least 3 comparable salaries) and top skills to lead the job ad with.
+7. **Hiring outlook**: one of the three levels, with a one-line reason.
+8. **Title-variant and work-mode breakdown**.
+9. **Job description support**: market-gap audit or a ready-to-edit job-ad lead.
+10. **Run notes**: questions asked, answers given, postings analysed, assumptions and limitations.
+11. **Evidence references**: every supporting posting with its original Adzuna link.
 
-## 11. MarketBrief Output
+---
 
-`MarketBrief` (`app/models/market_brief.py`) is validated against deterministic `MarketMetrics` (`app/services/reporting/validation.py`) and persisted in SQLite `run_reports`. Available formats and API routes:
+## 🛡️ Reliability and edge cases
+
+| Situation | What HireStack does |
+| :--- | :--- |
+| **More than 200 postings** | Splits them into batches (default 50), analyses in parallel with a concurrency cap, then merges. |
+| **Few results (niche role, small town)** | Broadens the search up to 2 times, then continues with what it has and **says so in the brief**. |
+| **Vague request or vague answer** | Asks targeted questions. Stops cleanly after the round limit. |
+| **Missing or messy salaries** | No salary, predicted salary, unknown period or mixed currency are each handled and **disclosed**. Nothing is invented. |
+| **Adzuna rate limits, timeouts, errors** | Retries `429` (respecting `Retry-After`), `5xx` and timeouts with a bound. Never retries `400`, `401` or `403`. Keeps partial pages. **Never fabricates postings.** |
+| **LLM fails or returns bad output** | Gemini → bounded retry → Groq fallback → pure-Python deterministic brief. |
+| **AI writes a number we did not compute** | `validate_narrative_numbers()` rejects it and triggers a retry or a Python-written sentence. |
+| **A skill-analysis batch fails** | That batch is recorded as failed. The rest of the run continues and the brief reports the lower coverage. |
+| **Secrets** | Held as `SecretStr`, scrubbed from logs, never written to SQLite, the Store or traces. |
+
+---
+
+## 🚀 Quick start
+
+**You need:** Python 3.11+, a free [Adzuna API key](https://developer.adzuna.com/), and a [Gemini API key](https://aistudio.google.com/). A [Groq key](https://console.groq.com/keys) is optional (fallback).
+
+```bash
+# 1. Clone
+git clone https://github.com/mohamad-shafeez/HireStack.git
+cd HireStack
+
+# 2. Create a virtual environment
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+
+# 3. Install dependencies
+pip install -r requirements.txt
+
+# 4. Add your keys
+cp .env.example .env               # Windows: copy .env.example .env
+#    then open .env and fill in the values (see Configuration)
+
+# 5. Run
+uvicorn app.main:app --reload --port 8000   # Windows: python -m uvicorn app.main:app --reload --port 8000
+```
+
+Open **http://localhost:8000** and start a research run. Health check: **http://localhost:8000/health**.
+
+> The app starts even with no keys (the health check works), but real research runs need the Gemini and Adzuna credentials.
+
+---
+
+## ⚙️ Configuration
+
+Copy `.env.example` to `.env`. **Never commit `.env`.**
+
+### Required for live runs
+
+| Variable | Description |
+| :--- | :--- |
+| `GEMINI_API_KEY` | Google Gemini API key (primary LLM). |
+| `LLM_MODEL` | Gemini model ID. There is no hardcoded model name, so you must set it. |
+| `ADZUNA_APP_ID` | Adzuna application ID. |
+| `ADZUNA_APP_KEY` | Adzuna application key. |
+
+### Optional fallback LLM
+
+| Variable | Default | Description |
+| :--- | :--- | :--- |
+| `LLM_PROVIDER` | `google` | Primary provider (`google` / `gemini` / `groq`). |
+| `LLM_FALLBACK_PROVIDER` | `groq` | Fallback provider. |
+| `GROQ_API_KEY` | | Groq API key. |
+| `LLM_FALLBACK_MODEL` | | Groq model ID. |
+| `LLM_TIMEOUT_SECONDS` | `45.0` | Per-call timeout. |
+| `LLM_PRIMARY_MAX_RETRIES` | `1` | Retries on the primary before falling back. |
+| `BRIEF_GENERATION_MAX_RETRIES` | `2` | Retries for malformed brief output. |
+
+### Search behaviour
+
+| Variable | Default | Description |
+| :--- | :--- | :--- |
+| `ADZUNA_COUNTRY` | `in` | Country endpoint (`in`, `us`, `gb`, …). |
+| `ADZUNA_RESULTS_PER_PAGE` | `50` | Results per page. |
+| `ADZUNA_MAX_PAGES_PER_QUERY` | `3` | Pagination depth. |
+| `ADZUNA_TIMEOUT_SECONDS` | `15.0` | HTTP timeout. |
+| `ADZUNA_MAX_HTTP_RETRIES` | `2` | Network retries (these do not count as search expansions). |
+| `TARGET_POSTINGS` | `100` | Postings the plan aims for. |
+| `MIN_RELEVANT_POSTINGS` | `25` | Below this, the agent broadens the search. |
+| `SEARCH_DATE_RANGE_DAYS` | `30` | Default look-back window. |
+| `MAX_SEARCH_EXPANSIONS` | `2` | Maximum broaden-and-retry rounds. |
+| `MAX_CLARIFICATION_ROUNDS` | `2` | Maximum clarification rounds. |
+| `MAX_SEARCH_TOOL_ROUNDS` / `MAX_SEARCH_TOOL_CALLS` | `4` / `8` | Caps on the model's tool loop. |
+
+### Analysis and confidence
+
+| Variable | Default | Description |
+| :--- | :--- | :--- |
+| `ANALYSIS_BATCH_SIZE` | `50` | Postings per parallel batch. |
+| `ANALYSIS_MAX_CONCURRENCY` | `4` | Parallel workers at once. |
+| `ANALYSIS_BATCH_MAX_RETRIES` | `1` | Retries for a failed batch. |
+| `HOURS_PER_WORK_WEEK` / `WORK_WEEKS_PER_YEAR` | `40` / `52` | Assumptions for converting pay to annual. |
+| `CONFIDENCE_HIGH_MIN_POSTINGS` | `30` | Minimum postings for High. |
+| `CONFIDENCE_MEDIUM_MIN_POSTINGS` | `10` | Minimum postings for Medium. |
+| `CONFIDENCE_MIN_COVERAGE_PCT` | `80.0` | Minimum data coverage for High. |
+
+### App
+
+`APP_NAME`, `APP_ENV`, `LOG_LEVEL`, `CORS_ORIGINS`, `DATABASE_PATH` (default `data/talent_market_scout.db`).
+
+---
+
+## 🔌 API reference
 
 | Method | Endpoint | Purpose |
-| :--- | :--- | :--- |
-| `GET` | `/health` | Health check (starts cleanly with zero credentials) |
-| `POST` | `/api/runs` | Start a new research run |
-| `GET` | `/api/runs/{run_id}` | Fetch current run status, plan, progress, and trace summary |
-| `POST` | `/api/runs/{run_id}/clarification` | Submit clarification answers (resumes HITL Pause 1) |
-| `POST` | `/api/runs/{run_id}/search-plan` | Approve, edit, or reject search plan (resumes HITL Pause 2) |
-| `GET` | `/api/runs/{run_id}/brief` | Fetch structured `MarketBrief` JSON |
-| `GET` | `/api/runs/{run_id}/brief/markdown` | Fetch rendered Markdown report |
-| `GET` | `/api/runs/{run_id}/brief/download?format=json\|markdown` | Download JSON or Markdown file attachment |
-| `GET` | `/api/runs/{run_id}/evidence?posting_ids=id1,id2` | Batch lookup of run-scoped supporting postings |
-| `GET` | `/api/runs/{run_id}/evidence/{posting_id}` | Single run-scoped posting inspection |
-| `GET` | `/api/runs/{run_id}/trace` | Full chronological Glass-Box `TraceEvent` timeline |
-| `GET` | `/api/runs/{run_id}/market-breakdown` | Feature A title-variant & work-mode breakdown |
-| `GET` | `/api/runs/{run_id}/job-description` | Feature B JD lead or existing-JD market-gap audit |
+| :-: | :--- | :--- |
+| `GET` | `/health` | Health check (starts with zero credentials). |
+| `POST` | `/api/runs` | Start a research run. |
+| `GET` | `/api/runs/{run_id}` | Status, plan, progress and trace summary. |
+| `POST` | `/api/runs/{run_id}/clarification` | Answer questions and **resume pause #1**. |
+| `POST` | `/api/runs/{run_id}/search-plan` | Approve, edit or reject and **resume pause #2**. |
+| `GET` | `/api/runs/{run_id}/brief` | Market brief as JSON. |
+| `GET` | `/api/runs/{run_id}/brief/markdown` | Market brief as Markdown. |
+| `GET` | `/api/runs/{run_id}/brief/download?format=json\|markdown` | Download as a file. |
+| `GET` | `/api/runs/{run_id}/evidence?posting_ids=id1,id2` | Look up supporting postings (batch). |
+| `GET` | `/api/runs/{run_id}/evidence/{posting_id}` | Inspect a single posting. |
+| `GET` | `/api/runs/{run_id}/trace` | Glass-Box execution timeline. |
+| `GET` | `/api/runs/{run_id}/market-breakdown` | Title-variant and work-mode breakdown. |
+| `GET` | `/api/runs/{run_id}/job-description` | JD lead or market-gap audit. |
 
-## 12. Bonus Features (Standout Capabilities)
-
-- **Feature A — Title-Variant & Work-Mode Breakdown:** Pure-Python grouping of retained postings by title variant and work mode (Remote / Hybrid / Onsite / Unspecified) with zero extra Adzuna or LLM calls.
-- **Feature B — Client-Ready JD Lead & Market-Gap Audit:** Generates a grounded job-ad lead when no JD is supplied (`generated_lead`), or audits an uploaded `existing_jd` against live market skill frequencies and median compensation (`existing_jd_audit`).
-- **Feature C — Glass-Box Execution Trace & Clickable Evidence Provenance:** Streams real LangGraph node updates and interrupt events into SQLite (`run_trace_events`), renders a collapsible execution timeline in Screen 5, and makes every confidence badge and supporting-posting count clickable to inspect the exact backing job postings in an Evidence Drawer.
-
-## 13. Installation
-
-Requires **Python 3.11+**:
+**Try the pause and resume from the command line**
 
 ```bash
-git clone <your-repo-url>
-cd talent-market-scout
-python3 -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+# 1. Start an ambiguous run
+curl -X POST http://localhost:8000/api/runs \
+  -H "Content-Type: application/json" \
+  -d '{"role": "Engineer", "location": "Texas", "currency": "USD"}'
+
+# 2. The response shows the agent's questions. Answer them on the same run_id:
+curl -X POST http://localhost:8000/api/runs/<run_id>/clarification \
+  -H "Content-Type: application/json" \
+  -d '{"answers": ["Backend Software Engineer", "Austin, Texas"]}'
 ```
 
-## 14. Environment Setup
+> The exact request shapes are defined by the Pydantic models in `app/models/`. The interactive docs at **http://localhost:8000/docs** show them.
 
-Copy `.env.example` to `.env` and fill in your own API keys (never commit `.env`):
+---
 
-```bash
-cp .env.example .env
-```
-
-Key environment variables:
-- `LLM_PROVIDER=google` (or `groq`)
-- `GEMINI_API_KEY=<your-gemini-key>`
-- `LLM_MODEL=<your-gemini-model-id>` (e.g., `gemini-2.5-flash`)
-- `LLM_FALLBACK_PROVIDER=groq` *(optional)*
-- `GROQ_API_KEY=<your-groq-key>` *(optional)*
-- `LLM_FALLBACK_MODEL=<your-groq-model-id>` *(optional, e.g., `llama-3.3-70b-versatile`)*
-- `ADZUNA_APP_ID=<your-adzuna-app-id>`
-- `ADZUNA_APP_KEY=<your-adzuna-app-key>`
-
-## 15. Running Locally
-
-```bash
-uvicorn app.main:app --reload --port 8000
-```
-
-Open `http://localhost:8000` in your browser. Health check: `http://localhost:8000/health`.
-
-## 16. Running Tests
+## 🧪 Testing
 
 ```bash
 python3 -m pytest -v
 ```
 
-All **101 automated tests** run completely offline with zero external API calls. See [`docs/TESTING.md`](docs/TESTING.md) for the full test breakdown.
+**116 automated tests** run fully offline (stubs and mocks, **no API calls, no keys needed**) across unit and integration suites. They cover:
 
-## 17. Deployment
+- the graph, its routing and both pauses
+- Adzuna client retries and error handling
+- normalization, deduplication and relevance filtering
+- the search-expansion cap
+- parallel batch analysis, including more than 200 postings
+- salary edge cases, skill merging, confidence and outlook
+- brief validation and the fallback chain
+- the REST API, the frontend and secret-safety checks
 
-Deployment artifacts (`Dockerfile`, `render.yaml`, and [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)) are included for single-worker container hosting (e.g., Render Web Service) so in-memory `MemorySaver` checkpoints remain reachable across pause/resume requests.
+---
 
-*Honest status:* Live public deployment is currently **BLOCKED** in this offline build environment because no hosting credentials or live API keys are configured here. Follow [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) to deploy with your own Render account and API keys.
+## 📂 Sample runs
 
-## 18. Known Limitations
+Two real runs (real Adzuna postings and a real LLM) live in [`samples/`](samples/):
 
-- **Process-local checkpoints & Store:** Installed `langgraph==1.3.3` only bundles `MemorySaver` and `InMemoryStore`. Paused HITL threads and saved cross-run preferences reset if the server restarts, and multi-worker deployments require sticky routing or a durable checkpointer/store upgrade (e.g., `langgraph-checkpoint-sqlite` / Postgres). Completed reports, postings, and traces are stored durably in local SQLite.
-- **Posting-side hiring outlook:** Adzuna provides job postings (demand side), not applicant volumes (supply side); hiring outlook reflects posting-side demand pressure and explicitly notes this caveat.
-- **No currency FX conversion:** Mixed-currency postings are excluded from single-currency compensation percentiles rather than converted with stale or invented exchange rates.
-- **Offline verification scope:** All 101 automated tests run offline against stubs/mocks. Live Gemini, Groq, Adzuna calls, and manual browser visual click-throughs require local credentials and a running server.
+| Folder | Request | What it shows |
+| :--- | :--- | :--- |
+| [`samples/clear_request/`](samples/clear_request/) | **Data Analyst, Bangalore** | A clear request: skips clarification and goes straight to plan approval. |
+| [`samples/ambiguous_request/`](samples/ambiguous_request/) | **Engineer, Texas** | An ambiguous request: pauses, asks questions, then resumes on the same thread. |
 
-## 19. Sample Runs
+Each folder contains `brief.json`, `brief.md`, `run_input.json`, `questions_and_answers.json` and `run_notes.json`.
 
-See [`samples/README.md`](samples/README.md) and [`scripts/generate_samples.py`](scripts/generate_samples.py).
-
-*Honest status:* Because live `GEMINI_API_KEY`, `GROQ_API_KEY`, `ADZUNA_APP_ID`, and `ADZUNA_APP_KEY` are not present in this offline environment, no fabricated sample JSON/Markdown files were generated. Once you configure `.env` locally, run:
+Regenerate both with your own keys:
 
 ```bash
 python3 scripts/generate_samples.py
 ```
 
-This generates both required real sample runs (clear request: Data Analyst in Bangalore; ambiguous request with clarification pause: Engineer in Texas) into `samples/`.
+---
 
-## 20. Project Structure
+## ☁️ Deployment
+
+A `Dockerfile` and `render.yaml` are included for a single-instance container host such as Render. See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for the step-by-step guide.
+
+**Important: run exactly one worker.** The checkpointer (`MemorySaver`) lives in the process's memory, so a paused run must be resumed by the same process.
+
+> ℹ️ On Render's **free tier** the service sleeps when idle and restarts clear in-memory state. A run paused before a restart cannot be resumed. Finished reports, postings and traces are stored in SQLite, but on free-tier hosting the disk is also reset on redeploy. For a demo, wake the service before you start.
+
+---
+
+## 🗂️ Project structure
 
 ```text
-talent-market-scout/
+HireStack/
 ├── app/
 │   ├── api/routes/         # FastAPI endpoints (health.py, runs.py)
 │   ├── core/               # Settings, exceptions, secret-redacting logging
-│   ├── graph/              # StateGraph builder, state schema, routing, nodes/
-│   ├── models/             # Pydantic v2 domain models (requests, postings, brief, trace)
-│   ├── services/           # LLM factory, Adzuna client, analysis, reporting, memory, trace, runs
-│   ├── storage/            # SQLite persistence (runs, job_postings, run_reports, run_trace_events)
-│   ├── tools/              # LangChain @tool wrapper for Adzuna search_jobs
-│   └── main.py             # FastAPI app factory & static UI mount
-├── docs/                   # ARCHITECTURE, TECHNICAL_WRITEUP, DEMO_WALKTHROUGH, DEPLOYMENT, FINAL_AUDIT, TESTING, USER_PREFERENCES, IMPLEMENTATION_TRACKER
-├── frontend/               # Standalone HTML, CSS, and JS (Screens 1–5 + Trace + Evidence Drawer)
-├── samples/                # Sample runs README & target output folder
-├── scripts/                # Live sample generator (generate_samples.py)
-├── tests/                  # 101 offline unit & integration tests + deterministic fixtures
-├── .env.example            # Safe credential template (no real keys)
-├── .gitignore              # Excludes .env, .venv, __pycache__, *.pyc, *.db, .pytest_cache, *.pdf
-├── Dockerfile              # Single-worker container build
-├── render.yaml             # Render Web Service blueprint
-├── requirements.txt        # Pinned core dependencies including langchain-groq
-└── README.md               # This file
+│   ├── graph/              # StateGraph builder, typed state, routing, nodes/
+│   ├── models/             # Pydantic v2 models (requests, postings, brief, trace)
+│   ├── services/
+│   │   ├── job_search/     # Adzuna client, normalization, dedupe, relevance
+│   │   ├── analysis/       # demand, compensation, skills, confidence, outlook
+│   │   ├── reporting/      # brief generator, validation, JSON + Markdown renderers, JD audit
+│   │   ├── llm/            # Unified Gemini + Groq client with fallback chain
+│   │   ├── memory/         # LangGraph Store for user preferences
+│   │   ├── runs/           # RunManager (graph streaming, pause/resume)
+│   │   └── trace/          # Glass-Box trace recorder
+│   ├── storage/            # SQLite persistence
+│   ├── tools/              # LangChain @tool search_jobs
+│   └── main.py             # FastAPI app + static UI mount
+├── frontend/               # HTML, CSS and JS (5 screens, trace, evidence drawer)
+├── samples/                # clear_request/ and ambiguous_request/ outputs
+├── scripts/                # generate_samples.py
+├── tests/                  # 116 offline unit and integration tests
+├── docs/                   # ARCHITECTURE, DEPLOYMENT, DEMO_WALKTHROUGH, TECHNICAL_WRITEUP
+├── .env.example            # Safe credential template
+├── Dockerfile · render.yaml · requirements.txt · run.py
+└── README.md
 ```
+
+---
+
+## ✅ Assessment checklist
+
+How HireStack maps to the Talent Market Scout assessment:
+
+| Requirement | Status | Where |
+| :--- | :-: | :--- |
+| LangGraph `StateGraph` with typed state | ✅ | `app/graph/state.py`, `builder.py` |
+| `interrupt()` and `Command(resume=...)` clarification pause | ✅ | `nodes/clarity_node.py`, `services/runs/manager.py` |
+| Checkpointer, same-thread resume | ✅ | `MemorySaver`, `thread_id == run_id` |
+| Conditional edges: clarify or skip, enough postings or broaden (max 2) | ✅ | `app/graph/routing.py` |
+| `@tool` jobs API bound to the model | ✅ | `app/tools/job_search_tool.py`, `nodes/search_node.py` |
+| Pydantic structured output | ✅ | `app/models/market_brief.py` |
+| Demand, compensation and skills analysis | ✅ | `app/services/analysis/` |
+| Confidence tags and hiring outlook | ✅ | `confidence.py`, `hiring_outlook.py` |
+| JSON and Markdown brief with run notes | ✅ | `app/services/reporting/` |
+| Edge cases (200+ postings, niche roles, vague input, bad salaries, API errors) | ✅ | covered by tests |
+| Web UI that handles the pause | ✅ | `frontend/` |
+| Second pause (plan approval) | ✅ | `nodes/search_plan_node.py` |
+| Parallel analysis with `Send` | ✅ | `routing.py`, `analyze_skill_batch` |
+| Retry or fallback model | ✅ | `services/llm/factory.py` |
+| Long-term memory with a LangGraph Store | ✅ | `services/memory/store.py` |
+| Two sample runs | ✅ | `samples/` |
+| README, `.env.example`, write-up, demo walkthrough | ✅ | this file, `docs/` |
+| Deployed link | ⏳ | see [Deployment](#-deployment) |
+
+---
+
+## ⚠️ Known limitations (honest list)
+
+- **Process-local checkpoints and Store.** `MemorySaver` and `InMemoryStore` reset when the server restarts. Paused runs and saved preferences do not survive a restart, and multiple workers need sticky routing or a durable backend (such as Postgres). Reports, postings and traces are saved in SQLite.
+- **Adzuna descriptions are short snippets.** Skills mentioned only deeper in a full posting are missed, so skill percentages are often low and many skills end up tagged Low confidence. Full-page descriptions or a second jobs source would help.
+- **The hiring outlook is a heuristic.** It scores posting volume, employer count and skill prevalence. It does not measure candidate supply, applicants or time-to-hire, and a busy large-city search can land on "Hard to fill" for common roles.
+- **Salary data is thin.** Many postings have no pay, predicted pay (excluded) or no pay period (never guessed). Small samples are tagged Low confidence, and a salary band is only recommended with at least 3 comparable observations.
+- **No currency conversion.** Mixed-currency postings are excluded instead of being converted with invented exchange rates.
+- **Search quality depends on Adzuna.** Coverage varies by country and city, and job ads are only a proxy for the real market.
+- **Offline tests.** The 116 tests use stubs. Live Gemini, Groq and Adzuna behaviour was verified through the sample runs, not through automated tests.
+
+### 🔭 What's next
+
+Durable checkpointing and preference storage (PostgresSaver and PostgresStore), full-description fetching and a second job-board adapter, supply-side signals for a true hiring-difficulty estimate, and a richer outlook model.
+
+---
+
+## 📚 Documentation
+
+| Doc | Contents |
+| :--- | :--- |
+| [`docs/TECHNICAL_WRITEUP.md`](docs/TECHNICAL_WRITEUP.md) | One-page write-up: architecture, human-in-the-loop, failure modes, what's next. |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Full node-by-node graph and state schema. |
+| [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | Deploying to Render with a single worker. |
+| [`docs/DEMO_WALKTHROUGH.md`](docs/DEMO_WALKTHROUGH.md) | Script for the 2 to 3 minute demo video. |
+| [`samples/README.md`](samples/README.md) | About the two sample runs. |
+
+---
+
+<div align="center">
+
+**HireStack** · _Talent market intelligence before the job ad._
+
+Built with LangGraph, LangChain, FastAPI, Pydantic, Gemini and Adzuna.
+
+</div>

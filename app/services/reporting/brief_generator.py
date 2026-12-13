@@ -24,9 +24,29 @@ from app.models.requests import HiringRequest
 from app.models.search import SearchPlan
 from app.services.llm.factory import ScoutLLMClient
 from app.services.reporting.recommendations import build_hiring_recommendations
-from app.services.reporting.validation import validate_market_brief
+from app.services.reporting.validation import (
+    validate_market_brief,
+    validate_narrative_numbers,
+)
 
 logger = logging.getLogger("talent_market_scout.services.reporting.brief_generator")
+
+
+_LOW_SKILL_SNIPPET_LIMITATION = (
+    "Skill coverage and counts are limited because Adzuna payloads contain "
+    "snippet-length descriptions rather than full job descriptions."
+)
+
+
+def _has_low_skill_signal(metrics: MarketMetrics) -> bool:
+    if metrics.demand.total_relevant_postings <= 0:
+        return False
+    top_skill_pct = max((sf.percentage for sf in metrics.top_skills), default=0.0)
+    return (
+        metrics.skill_extraction_coverage_pct < 80.0
+        or not metrics.top_skills
+        or top_skill_pct < 25.0
+    )
 
 
 def _build_deterministic_summary(
@@ -54,25 +74,37 @@ def _build_deterministic_summary(
         f"Across {total} relevant job postings from {employers} unique employer(s) for "
         f"{role} in {location}, the posting-side hiring outlook is {outlook.classification.value}."
     )
-    if recommendations.salary_band_available:
+    obs_count = metrics.compensation.valid_comparable_count
+    obs_word = "observation" if obs_count == 1 else "observations"
+    if recommendations.salary_band_available and obs_count >= 3:
         s2 = (
-            f"Comparable non-predicted pay data ({metrics.compensation.valid_comparable_count} "
-            f"observations, {metrics.compensation.disclosure_rate_pct:.1f}% non-predicted rate) "
+            f"Comparable non-predicted pay data ({obs_count} "
+            f"{obs_word}, {metrics.compensation.disclosure_rate_pct:.1f}% non-predicted rate) "
             f"points to a middle-50% band of {recommendations.suggested_salary_band}."
         )
     else:
         s2 = (
-            f"Comparable non-predicted salary data was insufficient "
-            f"({metrics.compensation.valid_comparable_count} comparable observation(s); "
-            f"{metrics.compensation.disclosure_rate_pct:.1f}% non-predicted rate), so no salary "
-            f"band is recommended."
+            f"Insufficient comparable data (< 3 non-predicted observations): "
+            f"{obs_count} comparable {obs_word} found "
+            f"({metrics.compensation.disclosure_rate_pct:.1f}% non-predicted rate), so median "
+            f"and salary band benchmarks are withheld."
         )
     if recommendations.recommended_skills:
         s3 = (
             f"The most frequently requested skills are "
             f"{', '.join(recommendations.recommended_skills[:5])}."
         )
+        if _has_low_skill_signal(metrics):
+            s3 += (
+                " Note that skill counts reflect Adzuna snippet-length descriptions rather than "
+                "full job descriptions."
+            )
         return f"{s1} {s2} {s3}"
+    if _has_low_skill_signal(metrics):
+        return (
+            f"{s1} {s2} Skill extraction yielded no recurring skills from the available "
+            f"Adzuna snippet-length descriptions."
+        )
     return f"{s1} {s2}"
 
 
@@ -109,6 +141,10 @@ def _build_insights(
     metrics: MarketMetrics,
     valid_posting_ids: set[str],
     narrative_draft: Optional[BriefNarrativeDraft] = None,
+    *,
+    recommendations: Optional[HiringRecommendations] = None,
+    search_plan: Optional[SearchPlan] = None,
+    warnings: Optional[list[str]] = None,
 ) -> list[MarketInsight]:
     """Convert InsightCandidates into validated MarketInsights with strict evidence filtering."""
     insights: list[MarketInsight] = []
@@ -120,10 +156,34 @@ def _build_insights(
             conf = ConfidenceLevel.LOW
 
         filtered_ids = [eid for eid in cand.evidence_ids if eid in valid_posting_ids]
-        # Only use polished LLM wording if it is non-empty and reasonable; numbers stay grounded
-        finding_text = cand.finding
-        if idx < len(wordings) and isinstance(wordings[idx], str) and len(wordings[idx].strip()) >= 10:
-            finding_text = wordings[idx].strip()
+        # Never present a <3 posting salary median as a headline market insight
+        if cand.category == "compensation" and metrics.compensation.valid_comparable_count < 3:
+            comp_count = metrics.compensation.valid_comparable_count
+            obs_word = "observation" if comp_count == 1 else "observations"
+            finding_text = (
+                f"Insufficient comparable data (< 3 non-predicted observations): "
+                f"{comp_count} comparable {obs_word} found "
+                f"({metrics.compensation.disclosure_rate_pct:.1f}% non-predicted rate); "
+                f"median and middle-50% salary benchmarks are withheld."
+            )
+        else:
+            # Accept polished LLM wording only if non-empty AND all numbers trace cleanly to MarketMetrics
+            finding_text = cand.finding
+            if idx < len(wordings) and isinstance(wordings[idx], str) and len(wordings[idx].strip()) >= 10:
+                candidate_wording = wordings[idx].strip()
+                num_errors = validate_narrative_numbers(
+                    candidate_wording,
+                    metrics=metrics,
+                    recommendations=recommendations,
+                    search_plan=search_plan,
+                    extra_allowed_numbers={float(cand.supporting_posting_count)},
+                )
+                if not num_errors:
+                    finding_text = candidate_wording
+                elif warnings is not None:
+                    warnings.append(
+                        f"Retained deterministic insight #{idx + 1} wording because LLM wording introduced unverified numbers."
+                    )
 
         insights.append(
             MarketInsight(
@@ -176,6 +236,8 @@ def _build_run_notes(
     for note in metrics.compensation.normalization_notes:
         if note not in limitations:
             limitations.append(note)
+    if _has_low_skill_signal(metrics) and _LOW_SKILL_SNIPPET_LIMITATION not in limitations:
+        limitations.append(_LOW_SKILL_SNIPPET_LIMITATION)
 
     return RunNotes(
         original_request_summary=f"{request.role} — {request.location}",
@@ -263,7 +325,16 @@ def generate_validated_market_brief(
                     corrective_error=last_error,
                     use_fallback=False,
                 )
-                narrative = BriefNarrativeDraft.model_validate(draft)
+                validated_draft = BriefNarrativeDraft.model_validate(draft)
+                summary_errors = validate_narrative_numbers(
+                    validated_draft.summary,
+                    metrics=metrics,
+                    recommendations=recommendations,
+                    search_plan=search_plan,
+                )
+                if summary_errors:
+                    raise ValueError("; ".join(summary_errors))
+                narrative = validated_draft
                 generation_mechanism = (
                     "primary_llm" if attempt == 0 else "primary_llm_after_retry"
                 )
@@ -290,7 +361,16 @@ def generate_validated_market_brief(
                     corrective_error=last_error,
                     use_fallback=True,
                 )
-                narrative = BriefNarrativeDraft.model_validate(draft)
+                validated_fb = BriefNarrativeDraft.model_validate(draft)
+                fb_errors = validate_narrative_numbers(
+                    validated_fb.summary,
+                    metrics=metrics,
+                    recommendations=recommendations,
+                    search_plan=search_plan,
+                )
+                if fb_errors:
+                    raise ValueError("; ".join(fb_errors))
+                narrative = validated_fb
                 generation_mechanism = "fallback_llm"
                 warnings.append(
                     "Primary LLM failed structured brief generation; succeeded using configured fallback model."
@@ -318,7 +398,14 @@ def generate_validated_market_brief(
         )
     )
 
-    insights = _build_insights(metrics, valid_posting_ids, narrative_draft=narrative)
+    insights = _build_insights(
+        metrics,
+        valid_posting_ids,
+        narrative_draft=narrative,
+        recommendations=recommendations,
+        search_plan=search_plan,
+        warnings=warnings,
+    )
     all_referenced_ids: set[str] = set()
     for ins in insights:
         all_referenced_ids.update(ins.evidence_ids)
@@ -356,7 +443,12 @@ def generate_validated_market_brief(
         evidence_references=evidence_refs,
     )
 
-    validation_errors = validate_market_brief(brief, metrics=metrics, postings=postings)
+    validation_errors = validate_market_brief(
+        brief,
+        metrics=metrics,
+        postings=postings,
+        search_plan=search_plan,
+    )
     if validation_errors:
         logger.error("MarketBrief consistency validation failed: %s", validation_errors)
         warnings.extend(validation_errors)

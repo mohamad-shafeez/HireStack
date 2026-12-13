@@ -11,10 +11,10 @@ START
   -> assess_clarity
        |-- (unclear & round < max)  -> clarify_with_user [interrupt()] -> assess_clarity
        |-- (unclear & round >= max) -> mark_unresolved -> END
-       |-- (clear)                  -> build_search_plan
+       |-- (clear)                  -> generate_search_plan
                                          -> approve_search_plan [interrupt()]
-                                              |-- (rejected) -> reject_search_plan -> END
-                                              |-- (approved/edited) -> prepare_search
+                                              |-- (rejected) -> mark_plan_rejected -> END
+                                              |-- (approved/edited) -> mark_search_ready -> prepare_search
                                                    -> search_agent <--> execute_search_tools (ToolNode)
                                                    -> process_search_results
                                                    -> check_coverage
@@ -51,12 +51,12 @@ START
 | :--- | :--- | :--- |
 | Clarity check & search planning | **LLM (Gemini / Groq fallback)** (structured Pydantic output) | Decide if role/location need clarification; propose search titles & expansion variants. |
 | Job search tool calls | **LLM (`bind_tools`)** + **LangGraph `ToolNode`** | Invoke `search_jobs` (`@tool`) against Adzuna Jobs API v1. |
-| Normalization, deduplication, relevance | **Deterministic Python** | Parse fields honestly (`None` when missing), 3-tier dedupe, filter off-target roles. |
+| Normalization, deduplication, relevance | **Deterministic Python** | Parse verified country currency, explicit-only pay periods, and conservative work modes (`None` when unstated), 3-tier dedupe, and filter off-target roles. |
 | Skill extraction from snippets | **LLM** (parallel `Send` workers) | Extract only explicitly mentioned skills per posting snippet into `BatchSkillExtractionOutput`. |
 | Demand, compensation, skills, confidence, outlook | **Deterministic Python** | Reject hallucinated `posting_id`s, merge aliases, compute counts, non-predicted salary stats, confidence tags, and hiring outlook. |
 | Feature A title/work-mode breakdown | **Deterministic Python** (`breakdown.py`) | Group retained postings by title variant and work mode with zero extra Adzuna or LLM calls. |
 | Feature B JD extraction / lead | **LLM** (with deterministic Python fallback) | Extract skills/salary from `existing_jd` or write a grounded job-ad lead without inventing company claims. |
-| Final `MarketBrief` narrative | **LLM** (primary -> retry -> fallback provider/model -> Python fallback) | Write executive summary and narrative framing; Python overwrites/validates every numeric metric and evidence ID. |
+| Final `MarketBrief` narrative | **LLM** (primary -> retry -> fallback provider/model -> Python fallback) | Write executive summary and narrative framing; Python validates all narrative numbers (`validate_narrative_numbers`) and overwrites/validates every numeric metric and evidence ID. |
 | Validation, JSON & Markdown rendering, Trace recording | **Deterministic Python** | Verify `MarketBrief` against `MarketMetrics`, serialize JSON/Markdown, capture sanitized Glass-Box trace events, and persist to SQLite. |
 
 ## 4. Parallel Analysis with LangGraph `Send`
@@ -81,18 +81,18 @@ START
 HireStack compiles the LangGraph `StateGraph` with **both** `MemorySaver` and `InMemoryStore`:
 
 1. **Checkpointer (`MemorySaver`):** Scoped to a single run (`thread_id == run_id`). Keeps paused HITL state alive between `interrupt()` and `Command(resume=...)`. Process-local (`langgraph==1.3.3` does not bundle `SqliteSaver`).
-2. **Long-Term Store (`InMemoryStore`):** Scoped by `user_id` across separate runs (`namespace=("hirestack", "user_preferences", user_id)`). Process-local (`langgraph==1.3.3` does not bundle `SqliteStore`).
+2. **Long-Term Store (`InMemoryStore`):** Scoped by `clean_user` across separate runs (`namespace=("hirestack", "preferences", clean_user)`, currently resolved via `DEFAULT_USER_ID = "default_user"`). Process-local (`langgraph==1.3.3` does not bundle `SqliteStore`).
 3. **SQLite (`data/talent_market_scout.db`):** Durable local disk storage across four tables:
-   - `runs` — run metadata, status, request payload, clarification state, search plan, timestamps.
-   - `job_postings` — deduplicated and filtered `JobPosting` records indexed by `(run_id, posting_id)`.
-   - `run_reports` — validated `brief_json`, `brief_markdown`, `report_status`, `generation_mechanism`.
+   - `run_postings` — deduplicated and filtered `JobPosting` records indexed by `(run_id, posting_id)`.
+   - `run_search_attempts` — search query attempt telemetry and coverage audit records indexed by `(run_id, attempt_number)`.
+   - `run_reports` — validated `brief_json`, `markdown_text`, `report_status`, `generation_mechanism` indexed by `run_id`.
    - `run_trace_events` — ordered, sanitized Glass-Box `TraceEvent` records per `run_id`.
 
 ## 7. Frontend Architecture (`frontend/`)
 
 The standalone web UI (`index.html`, `css/styles.css`, `js/app.js`) uses HireStack's Warm Editorial Intelligence palette (`#F5F3EB`, `#FFFEFA`, `#315B4B`, `#DCE7DB`, `#BD7959`, `#29352F`, `#777E76`, `#E5E1D7`) with zero inline CSS or JavaScript:
 
-- **Screen 1:** Intake form (with optional `user_id`, currency, work mode, seniority, and collapsible `existing_jd`).
+- **Screen 1:** Intake form (`role`, `location`, optional `seniority`, `work_mode`, `currency`, `employment_type`, `additional_requirements`, and collapsible `existing_jd`; store preferences resolve via `DEFAULT_USER_ID`).
 - **Screen 2:** Clarification Q&A (HITL pause 1).
 - **Screen 3:** Search Plan Review & Editing (HITL pause 2).
 - **Screen 4:** Search Progress, Collected Postings Table, and Parallel Analysis Progress.
