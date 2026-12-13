@@ -19,7 +19,7 @@ which skills employers want, and how hard the role will be to hire.
 ![Pydantic](https://img.shields.io/badge/Pydantic-v2-E92063?logo=pydantic&logoColor=white)
 ![Gemini](https://img.shields.io/badge/LLM-Gemini%20%2B%20Groq%20fallback-4285F4?logo=googlegemini&logoColor=white)
 ![Adzuna](https://img.shields.io/badge/Jobs%20Data-Adzuna%20API-F26B21)
-![Tests](https://img.shields.io/badge/tests-116%20passing-2EA44F)
+![Tests](https://img.shields.io/badge/tests-120%20passing-2EA44F)
 
 <!-- After deploying, add your live link here, e.g.: **[🌐 Live demo](https://your-app.onrender.com)** -->
 <!-- Add a screenshot of the Market Brief dashboard here: ![HireStack dashboard](docs/screenshot.png) -->
@@ -154,7 +154,7 @@ LangGraph StateGraph (MemorySaver checkpointer + InMemoryStore)
         └── Analysis + Reporting services (pure Python)
         │
         ▼
-SQLite  runs · postings · search attempts · reports · trace events
+SQLite  run_postings · run_search_attempts · run_reports · run_trace_events
 ```
 
 **Design rule:** the AI does the _language_ work (understanding requests, reading job text,
@@ -439,7 +439,7 @@ curl -X POST http://localhost:8000/api/runs/<run_id>/clarification \
 python3 -m pytest -v
 ```
 
-**116 automated tests** run fully offline (stubs and mocks, **no API calls, no keys needed**) across unit and integration suites. They cover:
+**120 automated tests** run fully offline (stubs and mocks, **no API calls, no keys needed**) across unit and integration suites. They cover:
 
 - the graph, its routing and both pauses
 - Adzuna client retries and error handling
@@ -504,7 +504,7 @@ HireStack/
 ├── frontend/               # HTML, CSS and JS (5 screens, trace, evidence drawer)
 ├── samples/                # clear_request/ and ambiguous_request/ outputs
 ├── scripts/                # generate_samples.py
-├── tests/                  # 116 offline unit and integration tests
+├── tests/                  # 120 offline unit and integration tests
 ├── docs/                   # ARCHITECTURE, DEPLOYMENT, TECHNICAL_WRITEUP
 ├── .env.example            # Safe credential template
 ├── Dockerfile · render.yaml · requirements.txt · run.py
@@ -548,7 +548,7 @@ How HireStack maps to the Talent Market Scout assessment:
 - **Salary data is thin.** Many postings have no pay, predicted pay (excluded) or no pay period (never guessed). Small samples are tagged Low confidence, and a salary band is only recommended with at least 3 comparable observations.
 - **No currency conversion.** Mixed-currency postings are excluded instead of being converted with invented exchange rates.
 - **Search quality depends on Adzuna.** Coverage varies by country and city, and job ads are only a proxy for the real market.
-- **Offline tests.** The 116 tests use stubs. Live Gemini, Groq and Adzuna behaviour was verified through the sample runs, not through automated tests.
+- **Offline tests.** The 120 tests use stubs. Live Gemini, Groq and Adzuna behaviour was verified through the sample runs, not through automated tests.
 
 ### 🔭 What's next
 

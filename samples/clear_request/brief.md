@@ -2,44 +2,44 @@
 
 > *Talent market intelligence before the job ad.*
 
-- **Run ID:** `run_1b360f7ff44f`  - **Report Status:** `generated_with_limitations`  - **Generated (UTC):** `2026-12-13T18:48:33.718844+00:00`
+- **Run ID:** `run_159df97770d0`  - **Report Status:** `generated_with_limitations`  - **Generated (UTC):** `2026-12-13T18:58:53.875639+00:00`
 
 ## 1. Summary
 
-For the Business Analyst role in Bangalore, HireStack tracked 94 total relevant postings across 76 unique employers, yielding a Hard to fill hiring outlook that reflects posting-side demand pressure, not candidate supply. The compensation benchmark status shows insufficient comparable data (< 3 non-predicted observations) based on a non-predicted salary rate of 6.4% (0 comparable observations). Additionally, skill coverage and counts are limited because Adzuna provides snippet-length descriptions rather than full job descriptions.
+The Bangalore Data Analyst market features 60 postings across 50 employers with a hiring outlook classified as Hard to fill, reflecting posting-side demand pressure rather than candidate supply. Compensation metrics show insufficient comparable data (< 3 non-predicted observations) due to a non-predicted salary rate of 10.0% (0 comparable observations). Additionally, skill coverage and counts are limited because Adzuna provides snippet-length descriptions rather than full job descriptions.
 
 ## 2. Market Demand & Volume
 
-- **Total Relevant Postings:** 94
-- **Recent Postings (Last 7 Days):** 28
-- **Dated Postings:** 94 (100.0% date coverage; 0 missing)
-- **Unique Employers:** 76
-- **Top-3 Employer Concentration:** 10.6%
+- **Total Relevant Postings:** 60
+- **Recent Postings (Last 7 Days):** 20
+- **Dated Postings:** 60 (100.0% date coverage; 0 missing)
+- **Unique Employers:** 50
+- **Top-3 Employer Concentration:** 16.7%
 
 ### Top Hiring Employers
 
 | Employer | Postings |
 | :--- | :---: |
+| Amazon | 4 |
 | Eurofins GSC IT DC | 4 |
-| Kroger Capability Center | 3 |
-| Smiths Detection | 3 |
-| Zimmer Biomet | 3 |
-| Cisco | 2 |
-| eBay | 2 |
-| Euromonitor | 2 |
-| Finastra Technology | 2 |
-| India’s first online school | 2 |
-| NetApp | 2 |
+| Smiths Detection | 2 |
+| Target | 2 |
+| TE Connectivity | 2 |
+| ThermoFisher Scientific | 2 |
+| 7-Eleven Global Solution Center – India | 1 |
+| ADCI - Karnataka | 1 |
+| Aditi Tech Consulting Private Limited | 1 |
+| ADM | 1 |
 
 ## 3. Compensation
 
-- **Non-Predicted Salary Rate:** 6.4% (6 of 94 postings)
+- **Non-Predicted Salary Rate:** 10.0% (6 of 60 postings)
 - **Comparable Observations Used:** 0
 - **Reporting Currency / Period:** INR / annual
 - **Median Salary:** Insufficient comparable data (< 3 non-predicted observations)
 - **Middle 50% Range (p25–p75):** Insufficient comparable data (< 3 non-predicted observations)
 - **Min / Max Comparable:** Insufficient comparable data (< 3 non-predicted observations)
-- **Separated Provenance Counts:** 0 Adzuna-predicted, 0 unknown provenance, 88 no salary
+- **Separated Provenance Counts:** 0 Adzuna-predicted, 0 unknown provenance, 54 no salary
 
 - *Note:* Excluded 6 disclosed salary posting(s) because salary period (annual/monthly/weekly/hourly) was unknown.
 - *Note:* No comparable employer-disclosed salary observations with known currency, known salary period, and complete min/max range were available; salary statistics were intentionally left empty rather than guessed.
@@ -48,59 +48,59 @@ For the Business Analyst role in Bangalore, HireStack tracked 94 total relevant 
 
 | Skill | Postings | % of Market | Confidence |
 | :--- | :---: | :---: | :---: |
-| AI | 7/94 | 7.5% | Low |
-| Data Analytics | 5/94 | 5.3% | Low |
-| SQL | 5/94 | 5.3% | Low |
-| Agile | 3/94 | 3.2% | Low |
-| Analytics | 3/94 | 3.2% | Low |
-| Business Intelligence | 3/94 | 3.2% | Low |
-| Data Engineering | 3/94 | 3.2% | Low |
-| Python | 3/94 | 3.2% | Low |
-| Salesforce | 3/94 | 3.2% | Low |
-| Application Development | 2/94 | 2.1% | Low |
-| data management | 2/94 | 2.1% | Low |
-| Data Science | 2/94 | 2.1% | Low |
-| Intelligent Automation | 2/94 | 2.1% | Low |
-| Power BI | 2/94 | 2.1% | Low |
-| Power Query | 2/94 | 2.1% | Low |
+| Data Engineering | 7/60 | 11.7% | Low |
+| Business Intelligence | 6/60 | 10.0% | Low |
+| Data Analytics | 6/60 | 10.0% | Low |
+| ETL | 5/60 | 8.3% | Low |
+| SQL | 5/60 | 8.3% | Low |
+| AI | 3/60 | 5.0% | Low |
+| Analytics | 3/60 | 5.0% | Low |
+| Application Development | 3/60 | 5.0% | Low |
+| Business Analysis | 3/60 | 5.0% | Low |
+| ELT | 3/60 | 5.0% | Low |
+| Power BI | 3/60 | 5.0% | Low |
+| Automation | 2/60 | 3.3% | Low |
+| dashboards | 2/60 | 3.3% | Low |
+| Data Analysis | 2/60 | 3.3% | Low |
+| Data Modelling | 2/60 | 3.3% | Low |
 
 - *Limitation Note:* Skill coverage and extracted skill counts are limited because Adzuna provides snippet-length descriptions rather than guaranteed full job descriptions.
 
 ## 5. Market Insights & Confidence
 
-- **[High Confidence | 94 supporting postings]** Collected 94 relevant postings across 76 unique employers (28 posted within the last 7 days). Top hiring employer: Eurofins GSC IT DC (4 postings).
+- **[High Confidence | 60 supporting postings]** Hiring outlook reflects posting-side demand pressure, not candidate supply.
   - *Basis:* Deterministic count over deduplicated, relevance-filtered postings.
-  - *Evidence IDs:* `adzuna_5983734064`, `adzuna_5969568911`, `adzuna_5989783492`, `adzuna_5987239980`, `adzuna_5972370915` (+89 more)
-- **[Low Confidence | 0 supporting postings]** Insufficient comparable data (< 3 non-predicted observations): 0 comparable observations found (6.4% non-predicted rate); median and middle-50% salary benchmarks are withheld.
+  - *Evidence IDs:* `adzuna_5983734064`, `adzuna_5969568911`, `adzuna_5989783492`, `adzuna_5987239980`, `adzuna_5972370915` (+55 more)
+- **[Low Confidence | 0 supporting postings]** Insufficient comparable data (< 3 non-predicted observations): 0 comparable observations found (10.0% non-predicted rate); median and middle-50% salary benchmarks are withheld.
   - *Basis:* Employer-disclosed, single-currency, known-period complete salary ranges normalized to annual midpoints.
-- **[Low Confidence | 7 supporting postings]** AI appears in 7 of 94 relevant postings (7.5%).
+- **[Low Confidence | 7 supporting postings]** Data Engineering appears in 7 of 60 relevant postings (11.7%).
   - *Basis:* LLM structured extraction per batch with centralized alias normalization and once-per-posting counting.
-  - *Evidence IDs:* `adzuna_5965395340`, `adzuna_5966625143`, `adzuna_5987436947`, `adzuna_5988869388`, `adzuna_5988869391` (+2 more)
-- **[Low Confidence | 5 supporting postings]** Data Analytics appears in 5 of 94 relevant postings (5.3%).
+  - *Evidence IDs:* `adzuna_5981945263`, `adzuna_5989225523`, `adzuna_5990729081`, `adzuna_5992088765`, `adzuna_5996474925` (+2 more)
+- **[Low Confidence | 6 supporting postings]** Business Intelligence appears in 6 of 60 relevant postings (10.0%).
   - *Basis:* LLM structured extraction per batch with centralized alias normalization and once-per-posting counting.
-  - *Evidence IDs:* `adzuna_5986177203`, `adzuna_5988869391`, `adzuna_5988869393`, `adzuna_5995666742`, `adzuna_6000805227`
-- **[Low Confidence | 5 supporting postings]** SQL appears in 5 of 94 relevant postings (5.3%).
+  - *Evidence IDs:* `adzuna_5974797440`, `adzuna_5988869388`, `adzuna_5988869391`, `adzuna_5988869393`, `adzuna_5989225523` (+1 more)
+- **[Low Confidence | 6 supporting postings]** Data Analytics appears in 6 of 60 relevant postings (10.0%).
   - *Basis:* LLM structured extraction per batch with centralized alias normalization and once-per-posting counting.
-  - *Evidence IDs:* `adzuna_5983333856`, `adzuna_5983734064`, `adzuna_5993596793`, `adzuna_5996767200`, `adzuna_6000805227`
-- **[Low Confidence | 3 supporting postings]** Agile appears in 3 of 94 relevant postings (3.2%).
+  - *Evidence IDs:* `adzuna_5986177203`, `adzuna_5988869388`, `adzuna_5988869391`, `adzuna_5988869393`, `adzuna_5995666742` (+1 more)
+- **[Low Confidence | 5 supporting postings]** ETL appears in 5 of 60 relevant postings (8.3%).
   - *Basis:* LLM structured extraction per batch with centralized alias normalization and once-per-posting counting.
-  - *Evidence IDs:* `adzuna_5964779501`, `adzuna_5982438452`, `adzuna_5987436947`
-- **[Low Confidence | 3 supporting postings]** Analytics appears in 3 of 94 relevant postings (3.2%).
+  - *Evidence IDs:* `adzuna_5980745145`, `adzuna_5981944934`, `adzuna_5981945263`, `adzuna_5998125029`, `adzuna_6000607373`
+- **[Low Confidence | 5 supporting postings]** SQL appears in 5 of 60 relevant postings (8.3%).
   - *Basis:* LLM structured extraction per batch with centralized alias normalization and once-per-posting counting.
-  - *Evidence IDs:* `adzuna_5989213908`, `adzuna_5994826359`, `adzuna_5996767200`
+  - *Evidence IDs:* `adzuna_5980745145`, `adzuna_5983734064`, `adzuna_5996767200`, `adzuna_5998125029`, `adzuna_6000805227`
 
 ## 6. Recommendations
 
-- **Suggested Job Title:** Business Analyst
-  - *'Business Analyst' appeared in 44 of 94 relevant postings (46.8%).*
+- **Suggested Job Title:** Data Analyst
+  - *'Data Analyst' appeared in 35 of 60 relevant postings (58.3%).*
 - **Suggested Salary Band:** Unavailable — insufficient comparable non-predicted salary data
   - *No comparable non-predicted salary observations with known currency and period were present in the collected postings; salary band cannot be recommended.*
-- **Top Skills to Lead With:** AI, Data Analytics, SQL, Agile, Analytics
+- **Top Skills to Lead With:** Data Engineering, Business Intelligence, Data Analytics, ETL, SQL
 
 ## 7. Hiring Outlook
 
 - **Classification:** **Hard to fill**
-- **Reason:** Directional posting-side estimate (heavy competing demand: 94 postings across 76 employers, 0 high-prevalence skills). Job ads reflect employer demand, not candidate supply.
+- **Reason:** Directional posting-side estimate (heavy competing demand: 60 postings across 50 employers, 0 high-prevalence skills). Job ads reflect employer demand, not candidate supply.
 - *Methodology Note:* This classification reflects **posting-side employer demand pressure** only — job advertisements do not measure candidate supply, applicant volume, or actual time-to-hire.
 
 ## 8. Title-Variant & Work-Mode Breakdown
@@ -109,35 +109,33 @@ For the Business Analyst role in Bangalore, HireStack tracked 94 total relevant 
 
 | Title Variant | Postings | Share | Median Comparable Salary | Salary Obs. |
 | :--- | :---: | :---: | :---: | :---: |
-| Business Analyst | 44 | 46.8% | Unavailable | 0 |
-| Data Analyst | 39 | 41.5% | Unavailable | 0 |
-| Other / Unclassified | 11 | 11.7% | Unavailable | 0 |
+| Data Analyst | 35 | 58.3% | Unavailable | 0 |
+| Other / Unclassified | 25 | 41.7% | Unavailable | 0 |
 
 ### Work Modes
 
 | Work Mode | Postings | Share | Median Comparable Salary | Salary Obs. |
 | :--- | :---: | :---: | :---: | :---: |
-| On-site | 5 | 5.3% | Unavailable | 0 |
-| Hybrid | 1 | 1.1% | Unavailable | 0 |
-| Remote | 1 | 1.1% | Unavailable | 0 |
-| Unknown / Not specified | 87 | 92.5% | Unavailable | 0 |
+| On-site | 2 | 3.3% | Unavailable | 0 |
+| Hybrid | 2 | 3.3% | Unavailable | 0 |
+| Unknown / Not specified | 56 | 93.3% | Unavailable | 0 |
 
 ## 9. Job Description Support
 
-### Client-Ready Job Ad Lead (Business Analyst)
+### Client-Ready Job Ad Lead (Data Analyst)
 
 > Market-informed draft generated from collected job postings; requires client review to add company-specific details, responsibilities, and benefits.
 
-[Company Name] is hiring a Business Analyst in Bangalore. Based on 94 relevant market postings analysed, strong candidates typically bring hands-on experience with AI, Data Analytics, SQL, Agile, Analytics.
+[Company Name] is hiring a Data Analyst in Bangalore. Based on 60 relevant market postings analysed, strong candidates typically bring hands-on experience with Data Engineering, Business Intelligence, Data Analytics, ETL, SQL.
 
-- **Market Positioning:** Market analysis across 94 postings from 76 unique employer(s) indicates a 'Hard to fill' posting-side market.
+- **Market Positioning:** Market analysis across 60 postings from 50 unique employer(s) indicates a 'Hard to fill' posting-side market.
 - **Compensation Statement:** Reliable market salary information was unavailable from the collected sample. [Insert approved compensation band and bonus/equity structure before publishing.]
-- **Work Arrangement:** Observed work arrangements in collected postings: On-site (5%), Hybrid (1%), Remote (1%). [Confirm employer's actual work mode: On-site / Hybrid / Remote.]
-- **Priority Skills:** AI, Data Analytics, SQL, Agile, Analytics
+- **Work Arrangement:** Observed work arrangements in collected postings: On-site (3%), Hybrid (3%). [Confirm employer's actual work mode: On-site / Hybrid / Remote.]
+- **Priority Skills:** Data Engineering, Business Intelligence, Data Analytics, ETL, SQL
 
 ## 10. Run Notes, Assumptions & Limitations
 
-- **Postings Analysed:** 94
+- **Postings Analysed:** 60
 - **Skill Extraction Coverage:** 100.0%
 - **Assumptions:**
   - Percentile method: linear interpolation (Type 7) over posting-level annual midpoints (min + max) / 2.
@@ -171,5 +169,5 @@ For the Business Analyst role in Bangalore, HireStack tracked 94 total relevant 
 - `adzuna_5997996462`: **Senior Data Analyst** (Scripbox, Richmond Town, Bangalore) — https://www.adzuna.in/details/5997996462?utm_medium=api&utm_source=3fb7a95f
 - `adzuna_5991319463`: **Data Analyst- Finance** (Paytm, Bangalore, Karnataka) — https://www.adzuna.in/details/5991319463?utm_medium=api&utm_source=3fb7a95f
 
-(Showing first 20 of 94 references; all 94 are listed in brief.json)
+(Showing first 20 of 60 references; all 60 are listed in brief.json)
 

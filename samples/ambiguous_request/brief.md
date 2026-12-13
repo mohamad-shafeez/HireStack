@@ -2,11 +2,11 @@
 
 > *Talent market intelligence before the job ad.*
 
-- **Run ID:** `run_eb997e28b8e9`  - **Report Status:** `generated`  - **Generated (UTC):** `2026-12-13T18:49:22.375173+00:00`
+- **Run ID:** `run_3d789696a4c8`  - **Report Status:** `generated`  - **Generated (UTC):** `2026-12-13T18:59:37.700586+00:00`
 
 ## 1. Summary
 
-Analysis of 57 postings across 48 employers indicates a Hard to fill hiring outlook, driven by posting-side demand pressure rather than candidate supply. The compensation benchmark status shows insufficient comparable data (< 3 non-predicted observations) with a non-predicted salary rate of 24.6% (2 comparable observations). Top skills identified include Python, C++, Java, 4G LTE, and 5G NR.
+This hiring brief for an Engineer in Texas analyzes 57 postings across 48 unique employers, with a non-predicted salary rate of 24.6% based on 2 comparable observations. Insufficient comparable data (< 3 non-predicted observations) prevents establishing a benchmark salary band. The hiring outlook is classified as Hard to fill, reflecting posting-side demand pressure rather than candidate supply.
 
 ## 2. Market Demand & Volume
 
@@ -48,45 +48,45 @@ Analysis of 57 postings across 48 employers indicates a Hard to fill hiring outl
 
 | Skill | Postings | % of Market | Confidence |
 | :--- | :---: | :---: | :---: |
-| Python | 23/57 | 40.4% | Medium |
-| C++ | 7/57 | 12.3% | Low |
+| Python | 22/57 | 38.6% | Medium |
+| C/C++ | 7/57 | 12.3% | Low |
+| Linux | 7/57 | 12.3% | Low |
+| 4G LTE | 6/57 | 10.5% | Low |
+| 5G NR | 6/57 | 10.5% | Low |
 | Java | 6/57 | 10.5% | Low |
-| 4G LTE | 4/57 | 7.0% | Low |
-| 5G NR | 4/57 | 7.0% | Low |
 | Angular | 4/57 | 7.0% | Low |
-| C | 4/57 | 7.0% | Low |
-| C/C++ | 3/57 | 5.3% | Low |
+| 5G-Advanced | 3/57 | 5.3% | Low |
+| C++ | 3/57 | 5.3% | Low |
 | Kubernetes | 3/57 | 5.3% | Low |
-| Linux | 3/57 | 5.3% | Low |
 | Agentic AI | 2/57 | 3.5% | Low |
-| AI | 2/57 | 3.5% | Low |
 | AWS | 2/57 | 3.5% | Low |
-| Cloud Computing | 2/57 | 3.5% | Low |
-| Electronic Data Interchange (EDI) | 2/57 | 3.5% | Low |
+| FastAPI | 2/57 | 3.5% | Low |
+| GCP | 2/57 | 3.5% | Low |
+| GenAI | 2/57 | 3.5% | Low |
 
 ## 5. Market Insights & Confidence
 
-- **[High Confidence | 57 supporting postings]** Collected 57 relevant postings across 48 unique employers (14 posted within the last 7 days). Top hiring employer: Deloitte (3 postings).
+- **[High Confidence | 57 supporting postings]** Directional posting-side estimate (heavy competing demand: 57 postings across 48 employers, 0 high-prevalence skills). Job ads reflect employer demand, not candidate supply.
   - *Basis:* Deterministic count over deduplicated, relevance-filtered postings.
   - *Evidence IDs:* `adzuna_5997015107`, `adzuna_5978026926`, `adzuna_5971847751`, `adzuna_5999247465`, `adzuna_5999906419` (+52 more)
 - **[Low Confidence | 2 supporting postings]** Insufficient comparable data (< 3 non-predicted observations): 2 comparable observations found (24.6% non-predicted rate); median and middle-50% salary benchmarks are withheld.
   - *Basis:* Employer-disclosed, single-currency, known-period complete salary ranges normalized to annual midpoints.
   - *Evidence IDs:* `adzuna_6000450672`, `adzuna_5991794359`
-- **[Medium Confidence | 23 supporting postings]** Python appears in 23 of 57 relevant postings (40.4%).
+- **[Medium Confidence | 22 supporting postings]** Python appears in 22 of 57 relevant postings (38.6%).
   - *Basis:* LLM structured extraction per batch with centralized alias normalization and once-per-posting counting.
-  - *Evidence IDs:* `adzuna_5964887967`, `adzuna_5969148398`, `adzuna_5970617214`, `adzuna_5970711974`, `adzuna_5977499659` (+18 more)
-- **[Low Confidence | 7 supporting postings]** C++ appears in 7 of 57 relevant postings (12.3%).
+  - *Evidence IDs:* `adzuna_5964887967`, `adzuna_5969148398`, `adzuna_5970617214`, `adzuna_5970711974`, `adzuna_5977499659` (+17 more)
+- **[Low Confidence | 7 supporting postings]** C/C++ appears in 7 of 57 relevant postings (12.3%).
   - *Basis:* LLM structured extraction per batch with centralized alias normalization and once-per-posting counting.
-  - *Evidence IDs:* `adzuna_5970617214`, `adzuna_5977499659`, `adzuna_5989975507`, `adzuna_5989978241`, `adzuna_5989980421` (+2 more)
-- **[Low Confidence | 6 supporting postings]** Java appears in 6 of 57 relevant postings (10.5%).
+  - *Evidence IDs:* `adzuna_5970617214`, `adzuna_5977499659`, `adzuna_5989968737`, `adzuna_5989969975`, `adzuna_5989975507` (+2 more)
+- **[Low Confidence | 7 supporting postings]** Linux appears in 7 of 57 relevant postings (12.3%).
   - *Basis:* LLM structured extraction per batch with centralized alias normalization and once-per-posting counting.
-  - *Evidence IDs:* `adzuna_5974342091`, `adzuna_5974342092`, `adzuna_5974342096`, `adzuna_5989977512`, `adzuna_5999247465` (+1 more)
-- **[Low Confidence | 4 supporting postings]** 4G LTE appears in 4 of 57 relevant postings (7.0%).
+  - *Evidence IDs:* `adzuna_5970617214`, `adzuna_5977499659`, `adzuna_5989968737`, `adzuna_5989969975`, `adzuna_5989978241` (+2 more)
+- **[Low Confidence | 6 supporting postings]** 4G LTE appears in 6 of 57 relevant postings (10.5%).
   - *Basis:* LLM structured extraction per batch with centralized alias normalization and once-per-posting counting.
-  - *Evidence IDs:* `adzuna_5989968737`, `adzuna_5989969975`, `adzuna_5993735106`, `adzuna_6000394809`
-- **[Low Confidence | 4 supporting postings]** 5G NR appears in 4 of 57 relevant postings (7.0%).
+  - *Evidence IDs:* `adzuna_5989969975`, `adzuna_5989975507`, `adzuna_5989980421`, `adzuna_5993735106`, `adzuna_5995393640` (+1 more)
+- **[Low Confidence | 6 supporting postings]** 5G NR appears in 6 of 57 relevant postings (10.5%).
   - *Basis:* LLM structured extraction per batch with centralized alias normalization and once-per-posting counting.
-  - *Evidence IDs:* `adzuna_5989968737`, `adzuna_5989969975`, `adzuna_5993735106`, `adzuna_6000394809`
+  - *Evidence IDs:* `adzuna_5989969975`, `adzuna_5989975507`, `adzuna_5989980421`, `adzuna_5993735106`, `adzuna_5995393640` (+1 more)
 
 ## 6. Recommendations
 
@@ -94,12 +94,12 @@ Analysis of 57 postings across 48 employers indicates a Hard to fill hiring outl
   - *'Python Developer' appeared in 4 of 57 relevant postings (7.0%).*
 - **Suggested Salary Band:** Unavailable — insufficient comparable non-predicted salary data
   - *Only 2 comparable non-predicted salary observation(s) found (minimum 3 required to recommend a market band).*
-- **Top Skills to Lead With:** Python, C++, Java, 4G LTE, 5G NR
+- **Top Skills to Lead With:** Python, C/C++, Linux, 4G LTE, 5G NR
 
 ## 7. Hiring Outlook
 
 - **Classification:** **Hard to fill**
-- **Reason:** Directional posting-side estimate (heavy competing demand: 57 postings across 48 employers, 1 high-prevalence skills). Job ads reflect employer demand, not candidate supply.
+- **Reason:** Directional posting-side estimate (heavy competing demand: 57 postings across 48 employers, 0 high-prevalence skills). Job ads reflect employer demand, not candidate supply.
 - *Methodology Note:* This classification reflects **posting-side employer demand pressure** only — job advertisements do not measure candidate supply, applicant volume, or actual time-to-hire.
 
 ## 8. Title-Variant & Work-Mode Breakdown
@@ -127,20 +127,20 @@ Analysis of 57 postings across 48 employers indicates a Hard to fill hiring outl
 
 > Market-informed draft generated from collected job postings; requires client review to add company-specific details, responsibilities, and benefits.
 
-[Company Name] is hiring a Python Developer in Texas. Based on 57 relevant market postings analysed, strong candidates typically bring hands-on experience with Python, C++, Java, 4G LTE, 5G NR.
+[Company Name] is hiring a Python Developer in Texas. Based on 57 relevant market postings analysed, strong candidates typically bring hands-on experience with Python, C/C++, Linux, 4G LTE, 5G NR.
 
 - **Market Positioning:** Market analysis across 57 postings from 48 unique employer(s) indicates a 'Hard to fill' posting-side market.
 - **Compensation Statement:** Reliable market salary information was unavailable from the collected sample. [Insert approved compensation band and bonus/equity structure before publishing.]
 - **Work Arrangement:** Observed work arrangements in collected postings: On-site (12%), Hybrid (9%), Remote (9%). [Confirm employer's actual work mode: On-site / Hybrid / Remote.]
-- **Priority Skills:** Python, C++, Java, 4G LTE, 5G NR
+- **Priority Skills:** Python, C/C++, Linux, 4G LTE, 5G NR
 
 ## 10. Run Notes, Assumptions & Limitations
 
 - **Postings Analysed:** 57
 - **Skill Extraction Coverage:** 100.0%
 - **Clarification Q&A:**
-  - Q: What specific engineering discipline are you hiring for (e.g., Software Engineer, Mechanical Engineer, Data Engineer)? -> A: Backend Software Engineer (Python / Go)
-  - Q: Which city or metropolitan area in Texas should the search focus on? -> A: Austin, Texas
+  - Q: What specific type of engineer are you looking to hire (e.g., Software Engineer, Civil Engineer)? -> A: Backend Software Engineer (Python / Go)
+  - Q: Which specific city or metro area in Texas should the search focus on? -> A: Austin, Texas
 - **Assumptions:**
   - Percentile method: linear interpolation (Type 7) over posting-level annual midpoints (min + max) / 2.
   - Hiring outlook uses a deterministic posting-side pressure score (volume, unique employers, and skills appearing in >= 40% of postings); it does not measure candidate supply.
@@ -164,8 +164,8 @@ Analysis of 57 postings across 48 employers indicates a Hard to fill hiring outl
 - `adzuna_5991794359`: **Senior Systems Engineer – Angular / Node.js Full-Stack Developer** (Fathom Management LLC, Travis Heights, Travis County) — https://www.adzuna.com/details/5991794359?utm_medium=api&utm_source=3fb7a95f
 - `adzuna_5967006976`: **Lead Principal Platform Software Engineer** (Oracle, Tarrytown, Travis County) — https://www.adzuna.com/details/5967006976?utm_medium=api&utm_source=3fb7a95f
 - `adzuna_5991332221`: **Principal Platform Software Engineer- Oracle Health- US citizenship Required** (Oracle, Tarrytown, Travis County) — https://www.adzuna.com/details/5991332221?utm_medium=api&utm_source=3fb7a95f
-- `adzuna_5970711974`: **Python Developer** (Info Way Solutions, Bee Cave, Travis County) — https://www.adzuna.com/land/ad/5970711974?se=Dttx2iX38RGSCe0hnxOY1A&utm_medium=api&utm_source=3fb7a95f&v=23FE9F33B113CA589E4CAC160AF1FAF11830DACF
-- `adzuna_5998420932`: **Python Developer – FastAPI / Kubernetes / Agentic AI** (ASCII Group LLC, Bee Cave, Travis County) — https://www.adzuna.com/land/ad/5998420932?se=Dttx2iX38RGSCe0hnxOY1A&utm_medium=api&utm_source=3fb7a95f&v=D0C7F3DC245B5566070347DE955898882B9D2CB8
+- `adzuna_5970711974`: **Python Developer** (Info Way Solutions, Bee Cave, Travis County) — https://www.adzuna.com/land/ad/5970711974?se=vh9PQyf38RGj6o5JssM-ew&utm_medium=api&utm_source=3fb7a95f&v=23FE9F33B113CA589E4CAC160AF1FAF11830DACF
+- `adzuna_5998420932`: **Python Developer – FastAPI / Kubernetes / Agentic AI** (ASCII Group LLC, Bee Cave, Travis County) — https://www.adzuna.com/land/ad/5998420932?se=vh9PQyf38RGj6o5JssM-ew&utm_medium=api&utm_source=3fb7a95f&v=D0C7F3DC245B5566070347DE955898882B9D2CB8
 - `adzuna_5987965875`: **Python Developer** (Tap Growth ai, Austin, Travis County) — https://www.adzuna.com/details/5987965875?utm_medium=api&utm_source=3fb7a95f
 - `adzuna_5996877837`: **Senior Python Developer with Snowflake** (Petadata, West Lake Hills, Travis County) — https://www.adzuna.com/details/5996877837?utm_medium=api&utm_source=3fb7a95f
 - `adzuna_5988267217`: **DevOps Engineer with Python Development and AI Skills** (Deloitte, Tarrytown, Travis County) — https://www.adzuna.com/details/5988267217?utm_medium=api&utm_source=3fb7a95f

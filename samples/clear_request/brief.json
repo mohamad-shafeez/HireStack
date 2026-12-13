@@ -1,6 +1,6 @@
 {
-  "run_id": "run_1b360f7ff44f",
-  "generated_at_utc": "2026-12-13T18:48:33.718844+00:00",
+  "run_id": "run_159df97770d0",
+  "generated_at_utc": "2026-12-13T18:58:53.875639+00:00",
   "report_status": "generated_with_limitations",
   "generation_mechanism": "primary_llm",
   "request": {
@@ -13,66 +13,66 @@
     "additional_requirements": null,
     "existing_jd": null
   },
-  "summary": "For the Business Analyst role in Bangalore, HireStack tracked 94 total relevant postings across 76 unique employers, yielding a Hard to fill hiring outlook that reflects posting-side demand pressure, not candidate supply. The compensation benchmark status shows insufficient comparable data (< 3 non-predicted observations) based on a non-predicted salary rate of 6.4% (0 comparable observations). Additionally, skill coverage and counts are limited because Adzuna provides snippet-length descriptions rather than full job descriptions.",
+  "summary": "The Bangalore Data Analyst market features 60 postings across 50 employers with a hiring outlook classified as Hard to fill, reflecting posting-side demand pressure rather than candidate supply. Compensation metrics show insufficient comparable data (< 3 non-predicted observations) due to a non-predicted salary rate of 10.0% (0 comparable observations). Additionally, skill coverage and counts are limited because Adzuna provides snippet-length descriptions rather than full job descriptions.",
   "demand_and_volume": {
-    "total_relevant_postings": 94,
-    "dated_postings_count": 94,
+    "total_relevant_postings": 60,
+    "dated_postings_count": 60,
     "missing_date_count": 0,
     "date_coverage_pct": 100.0,
-    "recent_postings_count": 28,
+    "recent_postings_count": 20,
     "date_range_days": 30,
     "recency_breakdown": {
-      "last_7_days": 28,
-      "8_to_14_days": 36,
-      "15_to_30_days": 29,
+      "last_7_days": 20,
+      "8_to_14_days": 23,
+      "15_to_30_days": 16,
       "older_than_30_days": 1,
       "missing_date": 0
     },
-    "unique_employers_count": 76,
+    "unique_employers_count": 50,
     "top_employers": [
+      {
+        "company": "Amazon",
+        "posting_count": 4
+      },
       {
         "company": "Eurofins GSC IT DC",
         "posting_count": 4
       },
       {
-        "company": "Kroger Capability Center",
-        "posting_count": 3
-      },
-      {
         "company": "Smiths Detection",
-        "posting_count": 3
-      },
-      {
-        "company": "Zimmer Biomet",
-        "posting_count": 3
-      },
-      {
-        "company": "Cisco",
         "posting_count": 2
       },
       {
-        "company": "eBay",
+        "company": "Target",
         "posting_count": 2
       },
       {
-        "company": "Euromonitor",
+        "company": "TE Connectivity",
         "posting_count": 2
       },
       {
-        "company": "Finastra Technology",
+        "company": "ThermoFisher Scientific",
         "posting_count": 2
       },
       {
-        "company": "India’s first online school",
-        "posting_count": 2
+        "company": "7-Eleven Global Solution Center – India",
+        "posting_count": 1
       },
       {
-        "company": "NetApp",
-        "posting_count": 2
+        "company": "ADCI - Karnataka",
+        "posting_count": 1
+      },
+      {
+        "company": "Aditi Tech Consulting Private Limited",
+        "posting_count": 1
+      },
+      {
+        "company": "ADM",
+        "posting_count": 1
       }
     ],
-    "employer_concentration_top3_pct": 10.64,
-    "reference_date_utc": "2026-12-13T18:48:23.964281+00:00"
+    "employer_concentration_top3_pct": 16.67,
+    "reference_date_utc": "2026-12-13T18:58:46.977287+00:00"
   },
   "compensation": {
     "reporting_currency": "INR",
@@ -81,9 +81,9 @@
     "employer_disclosed_count": 6,
     "predicted_salary_count": 0,
     "unknown_provenance_count": 0,
-    "no_salary_count": 88,
-    "total_postings": 94,
-    "disclosure_rate_pct": 6.38,
+    "no_salary_count": 54,
+    "total_postings": 60,
+    "disclosure_rate_pct": 10.0,
     "valid_comparable_count": 0,
     "incomplete_range_count": 0,
     "min_salary": null,
@@ -110,31 +110,48 @@
   },
   "skills": [
     {
-      "skill": "AI",
+      "skill": "Data Engineering",
       "posting_count": 7,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 7.45,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 11.67,
       "confidence": "Low",
       "evidence_ids": [
-        "adzuna_5965395340",
-        "adzuna_5966625143",
-        "adzuna_5987436947",
+        "adzuna_5981945263",
+        "adzuna_5989225523",
+        "adzuna_5990729081",
+        "adzuna_5992088765",
+        "adzuna_5996474925",
+        "adzuna_5996767200",
+        "adzuna_5998125029"
+      ]
+    },
+    {
+      "skill": "Business Intelligence",
+      "posting_count": 6,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 10.0,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5974797440",
         "adzuna_5988869388",
         "adzuna_5988869391",
         "adzuna_5988869393",
-        "adzuna_5994826359"
+        "adzuna_5989225523",
+        "adzuna_6002220974"
       ]
     },
     {
       "skill": "Data Analytics",
-      "posting_count": 5,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 5.32,
+      "posting_count": 6,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 10.0,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5986177203",
+        "adzuna_5988869388",
         "adzuna_5988869391",
         "adzuna_5988869393",
         "adzuna_5995666742",
@@ -142,52 +159,41 @@
       ]
     },
     {
-      "skill": "SQL",
+      "skill": "ETL",
       "posting_count": 5,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 5.32,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 8.33,
       "confidence": "Low",
       "evidence_ids": [
-        "adzuna_5983333856",
+        "adzuna_5980745145",
+        "adzuna_5981944934",
+        "adzuna_5981945263",
+        "adzuna_5998125029",
+        "adzuna_6000607373"
+      ]
+    },
+    {
+      "skill": "SQL",
+      "posting_count": 5,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 8.33,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5980745145",
         "adzuna_5983734064",
-        "adzuna_5993596793",
         "adzuna_5996767200",
+        "adzuna_5998125029",
         "adzuna_6000805227"
       ]
     },
     {
-      "skill": "Agile",
+      "skill": "AI",
       "posting_count": 3,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 3.19,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5964779501",
-        "adzuna_5982438452",
-        "adzuna_5987436947"
-      ]
-    },
-    {
-      "skill": "Analytics",
-      "posting_count": 3,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 3.19,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5989213908",
-        "adzuna_5994826359",
-        "adzuna_5996767200"
-      ]
-    },
-    {
-      "skill": "Business Intelligence",
-      "posting_count": 3,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 3.19,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 5.0,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5988869388",
@@ -196,255 +202,261 @@
       ]
     },
     {
-      "skill": "Data Engineering",
+      "skill": "Analytics",
       "posting_count": 3,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 3.19,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 5.0,
       "confidence": "Low",
       "evidence_ids": [
-        "adzuna_5966625143",
-        "adzuna_5986479610",
-        "adzuna_5989225523"
-      ]
-    },
-    {
-      "skill": "Python",
-      "posting_count": 3,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 3.19,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5983333856",
-        "adzuna_5993596793",
-        "adzuna_6000805227"
-      ]
-    },
-    {
-      "skill": "Salesforce",
-      "posting_count": 3,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 3.19,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5980304098",
-        "adzuna_5984617862",
-        "adzuna_5996255177"
+        "adzuna_5990729081",
+        "adzuna_5992088765",
+        "adzuna_5996767200"
       ]
     },
     {
       "skill": "Application Development",
-      "posting_count": 2,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 2.13,
+      "posting_count": 3,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 5.0,
       "confidence": "Low",
       "evidence_ids": [
+        "adzuna_5988869388",
         "adzuna_5988869391",
         "adzuna_5988869393"
       ]
     },
     {
-      "skill": "data management",
-      "posting_count": 2,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 2.13,
+      "skill": "Business Analysis",
+      "posting_count": 3,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 5.0,
       "confidence": "Low",
       "evidence_ids": [
-        "adzuna_5983007290",
-        "adzuna_6000805333"
+        "adzuna_5964494066",
+        "adzuna_5989549926",
+        "adzuna_5997830362"
+      ]
+    },
+    {
+      "skill": "ELT",
+      "posting_count": 3,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 5.0,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5980745145",
+        "adzuna_5981945263",
+        "adzuna_6000607373"
+      ]
+    },
+    {
+      "skill": "Power BI",
+      "posting_count": 3,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 5.0,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5983734064",
+        "adzuna_5996767200",
+        "adzuna_5998125029"
+      ]
+    },
+    {
+      "skill": "Automation",
+      "posting_count": 2,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 3.33,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5975254354",
+        "adzuna_6000805227"
+      ]
+    },
+    {
+      "skill": "dashboards",
+      "posting_count": 2,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 3.33,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5983333533",
+        "adzuna_5997996462"
+      ]
+    },
+    {
+      "skill": "Data Analysis",
+      "posting_count": 2,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 3.33,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5964494066",
+        "adzuna_5975254354"
+      ]
+    },
+    {
+      "skill": "Data Modelling",
+      "posting_count": 2,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 3.33,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5981945263",
+        "adzuna_5996767200"
       ]
     },
     {
       "skill": "Data Science",
       "posting_count": 2,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 2.13,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 3.33,
       "confidence": "Low",
       "evidence_ids": [
-        "adzuna_5965395340",
-        "adzuna_5975254354"
+        "adzuna_5975254354",
+        "adzuna_5998843087"
+      ]
+    },
+    {
+      "skill": "Databricks",
+      "posting_count": 2,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 3.33,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5972408749",
+        "adzuna_5996474925"
       ]
     },
     {
       "skill": "Intelligent Automation",
       "posting_count": 2,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 2.13,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 3.33,
       "confidence": "Low",
       "evidence_ids": [
-        "adzuna_5988869391",
+        "adzuna_5988869388",
         "adzuna_5988869393"
       ]
     },
     {
-      "skill": "Power BI",
+      "skill": "PySpark",
       "posting_count": 2,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 2.13,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 3.33,
       "confidence": "Low",
       "evidence_ids": [
-        "adzuna_5983734064",
-        "adzuna_5996767200"
-      ]
-    },
-    {
-      "skill": "Power Query",
-      "posting_count": 2,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 2.13,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5983333856",
-        "adzuna_5983734064"
-      ]
-    },
-    {
-      "skill": "ServiceNow",
-      "posting_count": 2,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 2.13,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5982438452",
-        "adzuna_5993478475"
-      ]
-    },
-    {
-      "skill": "AI-enabled analytics",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5985833675"
-      ]
-    },
-    {
-      "skill": "Automation",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
+        "adzuna_5980745145",
         "adzuna_6000805227"
       ]
     },
     {
-      "skill": "Azure",
+      "skill": "Python",
+      "posting_count": 2,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 3.33,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5996474925",
+        "adzuna_6000805227"
+      ]
+    },
+    {
+      "skill": "advanced analytics",
       "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_6002220974"
+      ]
+    },
+    {
+      "skill": "Apache Spark",
+      "posting_count": 1,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5996474925"
+      ]
+    },
+    {
+      "skill": "AWS data services",
+      "posting_count": 1,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_6000607373"
+      ]
+    },
+    {
+      "skill": "Azure cloud",
+      "posting_count": 1,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5967974292"
       ]
     },
     {
-      "skill": "BI",
+      "skill": "Azure cloud services",
       "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
       "confidence": "Low",
       "evidence_ids": [
-        "adzuna_5989225523"
+        "adzuna_5967974292"
       ]
     },
     {
-      "skill": "BI/reporting tools",
+      "skill": "big data technologies",
       "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
       "confidence": "Low",
       "evidence_ids": [
-        "adzuna_5984919007"
+        "adzuna_6000607373"
       ]
     },
     {
-      "skill": "Blue Yonder",
+      "skill": "blockchain research",
       "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
       "confidence": "Low",
       "evidence_ids": [
-        "adzuna_5964779501"
-      ]
-    },
-    {
-      "skill": "building insightful dashboards",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5997996462"
-      ]
-    },
-    {
-      "skill": "Business Analysis",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5964494066"
-      ]
-    },
-    {
-      "skill": "Business Analyst",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5967713182"
-      ]
-    },
-    {
-      "skill": "business analytics",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5988259882"
-      ]
-    },
-    {
-      "skill": "CICS",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5965393270"
+        "adzuna_5975254354"
       ]
     },
     {
       "skill": "Clinical Data Analysis",
       "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5964494066"
@@ -453,229 +465,218 @@
     {
       "skill": "Clinical/R&D Analytics",
       "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5964494066"
       ]
     },
     {
-      "skill": "Cobol",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5965393270"
-      ]
-    },
-    {
       "skill": "Credit Risk",
       "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_6000805227"
       ]
     },
     {
-      "skill": "CSPO",
+      "skill": "Data Architecture",
       "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
       "confidence": "Low",
       "evidence_ids": [
-        "adzuna_5964779501"
+        "adzuna_5981945263"
       ]
     },
     {
-      "skill": "dashboards",
+      "skill": "Data Automation",
       "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5983333533"
-      ]
-    },
-    {
-      "skill": "Data Analysis",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5964494066"
-      ]
-    },
-    {
-      "skill": "data integration",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5983333533"
-      ]
-    },
-    {
-      "skill": "Data Modeling",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5986479610"
-      ]
-    },
-    {
-      "skill": "data modelling",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5996767200"
-      ]
-    },
-    {
-      "skill": "data warehousing",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5984919007"
-      ]
-    },
-    {
-      "skill": "Databricks",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5972408749"
-      ]
-    },
-    {
-      "skill": "DAX",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5983734064"
-      ]
-    },
-    {
-      "skill": "DB2",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5965393270"
-      ]
-    },
-    {
-      "skill": "developing data pipelines",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5997996462"
-      ]
-    },
-    {
-      "skill": "Digital Solutions",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5988869391"
       ]
     },
     {
-      "skill": "ELT",
+      "skill": "data integration",
       "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5993596793"
-      ]
-    },
-    {
-      "skill": "ERP Cloud",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5990727962"
-      ]
-    },
-    {
-      "skill": "ETL",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5993596793"
-      ]
-    },
-    {
-      "skill": "interactive visualizations",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5983333533"
       ]
     },
     {
-      "skill": "Japanese Language Proficiency",
+      "skill": "data management",
       "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
       "confidence": "Low",
       "evidence_ids": [
-        "adzuna_5975006996"
+        "adzuna_6000805333"
+      ]
+    },
+    {
+      "skill": "Data Modeling",
+      "posting_count": 1,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5980745145"
+      ]
+    },
+    {
+      "skill": "Data Pipeline Testing",
+      "posting_count": 1,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5998125029"
+      ]
+    },
+    {
+      "skill": "data pipelines",
+      "posting_count": 1,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5997996462"
+      ]
+    },
+    {
+      "skill": "Data Validation",
+      "posting_count": 1,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5998125029"
+      ]
+    },
+    {
+      "skill": "DAX",
+      "posting_count": 1,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5983734064"
+      ]
+    },
+    {
+      "skill": "dbt",
+      "posting_count": 1,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5996474925"
+      ]
+    },
+    {
+      "skill": "ERP Cloud",
+      "posting_count": 1,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5990727962"
+      ]
+    },
+    {
+      "skill": "ETL development",
+      "posting_count": 1,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_6000607373"
+      ]
+    },
+    {
+      "skill": "Informatica PowerCenter",
+      "posting_count": 1,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5981944934"
+      ]
+    },
+    {
+      "skill": "interactive visualizations",
+      "posting_count": 1,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5983333533"
+      ]
+    },
+    {
+      "skill": "Kafka",
+      "posting_count": 1,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5980745145"
+      ]
+    },
+    {
+      "skill": "Machine Learning",
+      "posting_count": 1,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5990725273"
+      ]
+    },
+    {
+      "skill": "Master Data Management",
+      "posting_count": 1,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5972593379"
       ]
     },
     {
       "skill": "Master Data Management (MDM)",
       "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5990727962"
@@ -684,185 +685,75 @@
     {
       "skill": "modelling",
       "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5983333533"
       ]
     },
     {
-      "skill": "MuleSoft",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5988869493"
-      ]
-    },
-    {
-      "skill": "Nielsen Discover",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5983333856"
-      ]
-    },
-    {
-      "skill": "Petroleum Engineering",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5983007290"
-      ]
-    },
-    {
       "skill": "PL/SQL",
       "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_6000805227"
       ]
     },
     {
-      "skill": "PMO",
+      "skill": "Power Query",
       "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
       "confidence": "Low",
       "evidence_ids": [
-        "adzuna_5967713182"
-      ]
-    },
-    {
-      "skill": "Process Mapping",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5967713182"
-      ]
-    },
-    {
-      "skill": "product analytics",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5988259882"
+        "adzuna_5983734064"
       ]
     },
     {
       "skill": "Product Lifecycle Management (PLM)",
       "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5990727962"
       ]
     },
     {
-      "skill": "Product Management",
+      "skill": "Regression Testing",
       "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
       "confidence": "Low",
       "evidence_ids": [
-        "adzuna_5964779501"
-      ]
-    },
-    {
-      "skill": "Production Planning",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5979215123"
-      ]
-    },
-    {
-      "skill": "Project Coordination",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5967713182"
-      ]
-    },
-    {
-      "skill": "PySpark",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_6000805227"
-      ]
-    },
-    {
-      "skill": "Raid",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5967713182"
+        "adzuna_5998125029"
       ]
     },
     {
       "skill": "reports",
       "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5983333533"
       ]
     },
     {
-      "skill": "Requirement gathering",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5967713182"
-      ]
-    },
-    {
       "skill": "Risk Analytics",
       "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_6000805227"
@@ -871,9 +762,9 @@
     {
       "skill": "SAP",
       "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5972408749"
@@ -882,53 +773,31 @@
     {
       "skill": "SAS",
       "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_6000805227"
       ]
     },
     {
-      "skill": "simulation",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5983007290"
-      ]
-    },
-    {
       "skill": "Snowflake",
       "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
       "confidence": "Low",
       "evidence_ids": [
-        "adzuna_5983333856"
-      ]
-    },
-    {
-      "skill": "Stakeholder Management",
-      "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5967713182"
+        "adzuna_5996474925"
       ]
     },
     {
       "skill": "UPI",
       "posting_count": 1,
-      "total_postings": 94,
-      "analyzed_postings_count": 94,
-      "percentage": 1.06,
+      "total_postings": 60,
+      "analyzed_postings_count": 60,
+      "percentage": 1.67,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5964774530"
@@ -937,9 +806,9 @@
   ],
   "insights": [
     {
-      "finding": "Collected 94 relevant postings across 76 unique employers (28 posted within the last 7 days). Top hiring employer: Eurofins GSC IT DC (4 postings).",
+      "finding": "Hiring outlook reflects posting-side demand pressure, not candidate supply.",
       "confidence": "High",
-      "supporting_posting_count": 94,
+      "supporting_posting_count": 60,
       "evidence_ids": [
         "adzuna_5983734064",
         "adzuna_5969568911",
@@ -975,64 +844,30 @@
         "adzuna_5964782207",
         "adzuna_5988869388",
         "adzuna_5993508417",
-        "adzuna_6001429083",
         "adzuna_5967974292",
-        "adzuna_5996926719",
-        "adzuna_5993596793",
-        "adzuna_5972595057",
-        "adzuna_5970562569",
-        "adzuna_5987835937",
-        "adzuna_5986479610",
-        "adzuna_5989786317",
-        "adzuna_5993356835",
-        "adzuna_5996255177",
-        "adzuna_5988271203",
-        "adzuna_5984919007",
-        "adzuna_5985833675",
-        "adzuna_5965395340",
-        "adzuna_5999935045",
-        "adzuna_5989549926",
-        "adzuna_6001455052",
-        "adzuna_5983333856",
-        "adzuna_5983007290",
-        "adzuna_5988259882",
-        "adzuna_5965393270",
-        "adzuna_5981754868",
-        "adzuna_5996268818",
-        "adzuna_5990727962",
-        "adzuna_5993478475",
-        "adzuna_5993626762",
-        "adzuna_5982438452",
+        "adzuna_5989807319",
+        "adzuna_5986169743",
         "adzuna_5989225523",
-        "adzuna_5964779501",
-        "adzuna_5980304098",
-        "adzuna_5987452653",
-        "adzuna_5984617862",
-        "adzuna_5987436947",
-        "adzuna_5997996266",
-        "adzuna_5973692224",
-        "adzuna_5989213908",
-        "adzuna_5970550456",
-        "adzuna_5986482253",
-        "adzuna_5992087968",
-        "adzuna_5966625143",
-        "adzuna_5980457177",
-        "adzuna_5986470874",
-        "adzuna_5979852918",
-        "adzuna_5987462770",
-        "adzuna_5997830258",
-        "adzuna_5975006996",
-        "adzuna_5988869493",
-        "adzuna_5979215123",
-        "adzuna_6001462765",
-        "adzuna_5994826359",
-        "adzuna_5967713182",
-        "adzuna_5989213693",
-        "adzuna_6002221261",
-        "adzuna_5978008481",
-        "adzuna_5964755241",
-        "adzuna_5984617191",
-        "adzuna_5991338160",
+        "adzuna_5990725079",
+        "adzuna_5996474932",
+        "adzuna_5985668066",
+        "adzuna_5990727962",
+        "adzuna_5990725336",
+        "adzuna_6000607373",
+        "adzuna_5981944934",
+        "adzuna_5974797440",
+        "adzuna_5981945263",
+        "adzuna_6002221089",
+        "adzuna_5996474925",
+        "adzuna_5992088765",
+        "adzuna_5990729081",
+        "adzuna_5972593379",
+        "adzuna_5998843087",
+        "adzuna_5990725273",
+        "adzuna_5980745145",
+        "adzuna_5989549926",
+        "adzuna_5998125029",
+        "adzuna_5997830362",
         "adzuna_5995666742",
         "adzuna_5988869391"
       ],
@@ -1040,7 +875,7 @@
       "limitations": []
     },
     {
-      "finding": "Insufficient comparable data (< 3 non-predicted observations): 0 comparable observations found (6.4% non-predicted rate); median and middle-50% salary benchmarks are withheld.",
+      "finding": "Insufficient comparable data (< 3 non-predicted observations): 0 comparable observations found (10.0% non-predicted rate); median and middle-50% salary benchmarks are withheld.",
       "confidence": "Low",
       "supporting_posting_count": 0,
       "evidence_ids": [],
@@ -1051,17 +886,17 @@
       ]
     },
     {
-      "finding": "AI appears in 7 of 94 relevant postings (7.5%).",
+      "finding": "Data Engineering appears in 7 of 60 relevant postings (11.7%).",
       "confidence": "Low",
       "supporting_posting_count": 7,
       "evidence_ids": [
-        "adzuna_5965395340",
-        "adzuna_5966625143",
-        "adzuna_5987436947",
-        "adzuna_5988869388",
-        "adzuna_5988869391",
-        "adzuna_5988869393",
-        "adzuna_5994826359"
+        "adzuna_5981945263",
+        "adzuna_5989225523",
+        "adzuna_5990729081",
+        "adzuna_5992088765",
+        "adzuna_5996474925",
+        "adzuna_5996767200",
+        "adzuna_5998125029"
       ],
       "basis": "LLM structured extraction per batch with centralized alias normalization and once-per-posting counting.",
       "limitations": [
@@ -1069,11 +904,29 @@
       ]
     },
     {
-      "finding": "Data Analytics appears in 5 of 94 relevant postings (5.3%).",
+      "finding": "Business Intelligence appears in 6 of 60 relevant postings (10.0%).",
       "confidence": "Low",
-      "supporting_posting_count": 5,
+      "supporting_posting_count": 6,
+      "evidence_ids": [
+        "adzuna_5974797440",
+        "adzuna_5988869388",
+        "adzuna_5988869391",
+        "adzuna_5988869393",
+        "adzuna_5989225523",
+        "adzuna_6002220974"
+      ],
+      "basis": "LLM structured extraction per batch with centralized alias normalization and once-per-posting counting.",
+      "limitations": [
+        "Adzuna job payloads contain description snippets rather than guaranteed full job descriptions."
+      ]
+    },
+    {
+      "finding": "Data Analytics appears in 6 of 60 relevant postings (10.0%).",
+      "confidence": "Low",
+      "supporting_posting_count": 6,
       "evidence_ids": [
         "adzuna_5986177203",
+        "adzuna_5988869388",
         "adzuna_5988869391",
         "adzuna_5988869393",
         "adzuna_5995666742",
@@ -1085,43 +938,31 @@
       ]
     },
     {
-      "finding": "SQL appears in 5 of 94 relevant postings (5.3%).",
+      "finding": "ETL appears in 5 of 60 relevant postings (8.3%).",
       "confidence": "Low",
       "supporting_posting_count": 5,
       "evidence_ids": [
-        "adzuna_5983333856",
+        "adzuna_5980745145",
+        "adzuna_5981944934",
+        "adzuna_5981945263",
+        "adzuna_5998125029",
+        "adzuna_6000607373"
+      ],
+      "basis": "LLM structured extraction per batch with centralized alias normalization and once-per-posting counting.",
+      "limitations": [
+        "Adzuna job payloads contain description snippets rather than guaranteed full job descriptions."
+      ]
+    },
+    {
+      "finding": "SQL appears in 5 of 60 relevant postings (8.3%).",
+      "confidence": "Low",
+      "supporting_posting_count": 5,
+      "evidence_ids": [
+        "adzuna_5980745145",
         "adzuna_5983734064",
-        "adzuna_5993596793",
         "adzuna_5996767200",
+        "adzuna_5998125029",
         "adzuna_6000805227"
-      ],
-      "basis": "LLM structured extraction per batch with centralized alias normalization and once-per-posting counting.",
-      "limitations": [
-        "Adzuna job payloads contain description snippets rather than guaranteed full job descriptions."
-      ]
-    },
-    {
-      "finding": "Agile appears in 3 of 94 relevant postings (3.2%).",
-      "confidence": "Low",
-      "supporting_posting_count": 3,
-      "evidence_ids": [
-        "adzuna_5964779501",
-        "adzuna_5982438452",
-        "adzuna_5987436947"
-      ],
-      "basis": "LLM structured extraction per batch with centralized alias normalization and once-per-posting counting.",
-      "limitations": [
-        "Adzuna job payloads contain description snippets rather than guaranteed full job descriptions."
-      ]
-    },
-    {
-      "finding": "Analytics appears in 3 of 94 relevant postings (3.2%).",
-      "confidence": "Low",
-      "supporting_posting_count": 3,
-      "evidence_ids": [
-        "adzuna_5989213908",
-        "adzuna_5994826359",
-        "adzuna_5996767200"
       ],
       "basis": "LLM structured extraction per batch with centralized alias normalization and once-per-posting counting.",
       "limitations": [
@@ -1130,32 +971,32 @@
     }
   ],
   "recommendations": {
-    "suggested_job_title": "Business Analyst",
+    "suggested_job_title": "Data Analyst",
     "suggested_salary_band": "Unavailable — insufficient comparable non-predicted salary data",
     "recommended_skills": [
-      "AI",
+      "Data Engineering",
+      "Business Intelligence",
       "Data Analytics",
-      "SQL",
-      "Agile",
-      "Analytics"
+      "ETL",
+      "SQL"
     ],
     "salary_band_available": false,
     "salary_band_note": "No comparable non-predicted salary observations with known currency and period were present in the collected postings; salary band cannot be recommended.",
-    "title_rationale": "'Business Analyst' appeared in 44 of 94 relevant postings (46.8%)."
+    "title_rationale": "'Data Analyst' appeared in 35 of 60 relevant postings (58.3%)."
   },
   "hiring_outlook": {
     "classification": "Hard to fill",
-    "reason": "Directional posting-side estimate (heavy competing demand: 94 postings across 76 employers, 0 high-prevalence skills). Job ads reflect employer demand, not candidate supply."
+    "reason": "Directional posting-side estimate (heavy competing demand: 60 postings across 50 employers, 0 high-prevalence skills). Job ads reflect employer demand, not candidate supply."
   },
   "run_notes": {
     "original_request_summary": "Data Analyst — Bangalore",
     "questions_asked": [],
     "answers_received": [],
-    "postings_analysed": 94,
+    "postings_analysed": 60,
     "analysis_coverage_pct": 100.0,
     "search_plan_assumptions": [
       "Approved search plan: primary='Data Analyst', location='Bangalore', window=30 days, target=100 postings.",
-      "Alternative titles searched: Business Analyst, Data Analytics Specialist.",
+      "Alternative titles searched: Business Data Analyst, Data Analytics Specialist.",
       "Preferred reporting currency: INR (specified in request)."
     ],
     "search_limitations": [],
@@ -1174,64 +1015,9 @@
   "title_and_work_mode_breakdown": [
     {
       "dimension": "title_variant",
-      "label": "Business Analyst",
-      "posting_count": 44,
-      "percentage": 46.81,
-      "median_salary": null,
-      "reporting_currency": "INR",
-      "salary_disclosed_count": 0,
-      "evidence_ids": [
-        "adzuna_5967974292",
-        "adzuna_5999935045",
-        "adzuna_5989549926",
-        "adzuna_6001455052",
-        "adzuna_5983333856",
-        "adzuna_5983007290",
-        "adzuna_5988259882",
-        "adzuna_5965393270",
-        "adzuna_5981754868",
-        "adzuna_5996268818",
-        "adzuna_5990727962",
-        "adzuna_5993478475",
-        "adzuna_5993626762",
-        "adzuna_5982438452",
-        "adzuna_5989225523",
-        "adzuna_5964779501",
-        "adzuna_5980304098",
-        "adzuna_5987452653",
-        "adzuna_5984617862",
-        "adzuna_5987436947",
-        "adzuna_5997996266",
-        "adzuna_5973692224",
-        "adzuna_5989213908",
-        "adzuna_5970550456",
-        "adzuna_5986482253",
-        "adzuna_5992087968",
-        "adzuna_5966625143",
-        "adzuna_5980457177",
-        "adzuna_5986470874",
-        "adzuna_5979852918",
-        "adzuna_5987462770",
-        "adzuna_5997830258",
-        "adzuna_5975006996",
-        "adzuna_5988869493",
-        "adzuna_5979215123",
-        "adzuna_6001462765",
-        "adzuna_5994826359",
-        "adzuna_5967713182",
-        "adzuna_5989213693",
-        "adzuna_6002221261",
-        "adzuna_5978008481",
-        "adzuna_5964755241",
-        "adzuna_5984617191",
-        "adzuna_5991338160"
-      ]
-    },
-    {
-      "dimension": "title_variant",
       "label": "Data Analyst",
-      "posting_count": 39,
-      "percentage": 41.49,
+      "posting_count": 35,
+      "percentage": 58.33,
       "median_salary": null,
       "reporting_currency": "INR",
       "salary_disclosed_count": 0,
@@ -1270,31 +1056,41 @@
         "adzuna_5964782207",
         "adzuna_5988869388",
         "adzuna_5993508417",
-        "adzuna_6001429083",
-        "adzuna_5996926719",
-        "adzuna_5972595057",
-        "adzuna_5993356835",
-        "adzuna_5984919007"
+        "adzuna_5967974292"
       ]
     },
     {
       "dimension": "title_variant",
       "label": "Other / Unclassified",
-      "posting_count": 11,
-      "percentage": 11.7,
+      "posting_count": 25,
+      "percentage": 41.67,
       "median_salary": null,
       "reporting_currency": "INR",
       "salary_disclosed_count": 0,
       "evidence_ids": [
-        "adzuna_5993596793",
-        "adzuna_5970562569",
-        "adzuna_5987835937",
-        "adzuna_5986479610",
-        "adzuna_5989786317",
-        "adzuna_5996255177",
-        "adzuna_5988271203",
-        "adzuna_5985833675",
-        "adzuna_5965395340",
+        "adzuna_5989807319",
+        "adzuna_5986169743",
+        "adzuna_5989225523",
+        "adzuna_5990725079",
+        "adzuna_5996474932",
+        "adzuna_5985668066",
+        "adzuna_5990727962",
+        "adzuna_5990725336",
+        "adzuna_6000607373",
+        "adzuna_5981944934",
+        "adzuna_5974797440",
+        "adzuna_5981945263",
+        "adzuna_6002221089",
+        "adzuna_5996474925",
+        "adzuna_5992088765",
+        "adzuna_5990729081",
+        "adzuna_5972593379",
+        "adzuna_5998843087",
+        "adzuna_5990725273",
+        "adzuna_5980745145",
+        "adzuna_5989549926",
+        "adzuna_5998125029",
+        "adzuna_5997830362",
         "adzuna_5995666742",
         "adzuna_5988869391"
       ]
@@ -1302,48 +1098,34 @@
     {
       "dimension": "work_mode",
       "label": "On-site",
-      "posting_count": 5,
-      "percentage": 5.32,
+      "posting_count": 2,
+      "percentage": 3.33,
       "median_salary": null,
       "reporting_currency": "INR",
       "salary_disclosed_count": 0,
       "evidence_ids": [
         "adzuna_5989783492",
-        "adzuna_5972595057",
-        "adzuna_5989549926",
-        "adzuna_5988259882",
-        "adzuna_5993478475"
+        "adzuna_5989549926"
       ]
     },
     {
       "dimension": "work_mode",
       "label": "Hybrid",
-      "posting_count": 1,
-      "percentage": 1.06,
+      "posting_count": 2,
+      "percentage": 3.33,
       "median_salary": null,
       "reporting_currency": "INR",
       "salary_disclosed_count": 0,
       "evidence_ids": [
-        "adzuna_5965393270"
-      ]
-    },
-    {
-      "dimension": "work_mode",
-      "label": "Remote",
-      "posting_count": 1,
-      "percentage": 1.06,
-      "median_salary": null,
-      "reporting_currency": "INR",
-      "salary_disclosed_count": 0,
-      "evidence_ids": [
-        "adzuna_5986470874"
+        "adzuna_5981944934",
+        "adzuna_5998843087"
       ]
     },
     {
       "dimension": "work_mode",
       "label": "Unknown / Not specified",
-      "posting_count": 87,
-      "percentage": 92.55,
+      "posting_count": 56,
+      "percentage": 93.33,
       "median_salary": null,
       "reporting_currency": "INR",
       "salary_disclosed_count": 0,
@@ -1381,58 +1163,27 @@
         "adzuna_5964782207",
         "adzuna_5988869388",
         "adzuna_5993508417",
-        "adzuna_6001429083",
         "adzuna_5967974292",
-        "adzuna_5996926719",
-        "adzuna_5993596793",
-        "adzuna_5970562569",
-        "adzuna_5987835937",
-        "adzuna_5986479610",
-        "adzuna_5989786317",
-        "adzuna_5993356835",
-        "adzuna_5996255177",
-        "adzuna_5988271203",
-        "adzuna_5984919007",
-        "adzuna_5985833675",
-        "adzuna_5965395340",
-        "adzuna_5999935045",
-        "adzuna_6001455052",
-        "adzuna_5983333856",
-        "adzuna_5983007290",
-        "adzuna_5981754868",
-        "adzuna_5996268818",
-        "adzuna_5990727962",
-        "adzuna_5993626762",
-        "adzuna_5982438452",
+        "adzuna_5989807319",
+        "adzuna_5986169743",
         "adzuna_5989225523",
-        "adzuna_5964779501",
-        "adzuna_5980304098",
-        "adzuna_5987452653",
-        "adzuna_5984617862",
-        "adzuna_5987436947",
-        "adzuna_5997996266",
-        "adzuna_5973692224",
-        "adzuna_5989213908",
-        "adzuna_5970550456",
-        "adzuna_5986482253",
-        "adzuna_5992087968",
-        "adzuna_5966625143",
-        "adzuna_5980457177",
-        "adzuna_5979852918",
-        "adzuna_5987462770",
-        "adzuna_5997830258",
-        "adzuna_5975006996",
-        "adzuna_5988869493",
-        "adzuna_5979215123",
-        "adzuna_6001462765",
-        "adzuna_5994826359",
-        "adzuna_5967713182",
-        "adzuna_5989213693",
-        "adzuna_6002221261",
-        "adzuna_5978008481",
-        "adzuna_5964755241",
-        "adzuna_5984617191",
-        "adzuna_5991338160",
+        "adzuna_5990725079",
+        "adzuna_5996474932",
+        "adzuna_5985668066",
+        "adzuna_5990727962",
+        "adzuna_5990725336",
+        "adzuna_6000607373",
+        "adzuna_5974797440",
+        "adzuna_5981945263",
+        "adzuna_6002221089",
+        "adzuna_5996474925",
+        "adzuna_5992088765",
+        "adzuna_5990729081",
+        "adzuna_5972593379",
+        "adzuna_5990725273",
+        "adzuna_5980745145",
+        "adzuna_5998125029",
+        "adzuna_5997830362",
         "adzuna_5995666742",
         "adzuna_5988869391"
       ]
@@ -1441,19 +1192,19 @@
   "job_description": {
     "mode": "generated_lead",
     "job_ad_lead": {
-      "recommended_title": "Business Analyst",
-      "opening_description": "[Company Name] is hiring a Business Analyst in Bangalore. Based on 94 relevant market postings analysed, strong candidates typically bring hands-on experience with AI, Data Analytics, SQL, Agile, Analytics.",
-      "role_positioning": "Market analysis across 94 postings from 76 unique employer(s) indicates a 'Hard to fill' posting-side market.",
+      "recommended_title": "Data Analyst",
+      "opening_description": "[Company Name] is hiring a Data Analyst in Bangalore. Based on 60 relevant market postings analysed, strong candidates typically bring hands-on experience with Data Engineering, Business Intelligence, Data Analytics, ETL, SQL.",
+      "role_positioning": "Market analysis across 60 postings from 50 unique employer(s) indicates a 'Hard to fill' posting-side market.",
       "top_skills": [
-        "AI",
+        "Data Engineering",
+        "Business Intelligence",
         "Data Analytics",
-        "SQL",
-        "Agile",
-        "Analytics"
+        "ETL",
+        "SQL"
       ],
       "suggested_salary_band": "Unavailable — insufficient comparable non-predicted salary data",
       "compensation_statement": "Reliable market salary information was unavailable from the collected sample. [Insert approved compensation band and bonus/equity structure before publishing.]",
-      "work_arrangement_note": "Observed work arrangements in collected postings: On-site (5%), Hybrid (1%), Remote (1%). [Confirm employer's actual work mode: On-site / Hybrid / Remote.]",
+      "work_arrangement_note": "Observed work arrangements in collected postings: On-site (3%), Hybrid (3%). [Confirm employer's actual work mode: On-site / Hybrid / Remote.]",
       "placeholders_requiring_client_input": [
         "[Company Name] and brief organization overview",
         "Role-specific responsibilities and reporting line",
@@ -1772,15 +1523,6 @@
       "context": null
     },
     {
-      "posting_id": "adzuna_6001429083",
-      "title": "Senior Analyst/Associate - Data Analyst",
-      "company": "Future Standard",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/6001429083?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
       "posting_id": "adzuna_5967974292",
       "title": "Business Analyst Data Analyst JobID JC0015828",
       "company": "WLEN WorldJobs LLP",
@@ -1790,236 +1532,20 @@
       "context": null
     },
     {
-      "posting_id": "adzuna_5996926719",
-      "title": "Lead, Digital Governance and IT Data Analyst",
-      "company": "Schneider Electric",
+      "posting_id": "adzuna_5989807319",
+      "title": "Technical Business Analyst – Data & Digital",
+      "company": "Resmed",
       "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5996926719?utm_medium=api&utm_source=3fb7a95f",
+      "original_url": "https://www.adzuna.in/details/5989807319?utm_medium=api&utm_source=3fb7a95f",
       "source": "adzuna",
       "context": null
     },
     {
-      "posting_id": "adzuna_5993596793",
-      "title": "Data Operation Analyst",
-      "company": "Acme Services Private Limited",
-      "location": "Richmond Town, Bangalore",
-      "original_url": "https://www.adzuna.in/details/5993596793?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5972595057",
-      "title": "Data Analyst and Auditor Support - Environment Health and Safety",
-      "company": "3M",
+      "posting_id": "adzuna_5986169743",
+      "title": "Business Analyst, Global Solutions & Risk Compliance (GSRC)",
+      "company": "ADCI - Karnataka",
       "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5972595057?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5970562569",
-      "title": "Data Science Analyst",
-      "company": "eBay",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5970562569?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5987835937",
-      "title": "Data Management Analyst",
-      "company": "Weekday AI",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5987835937?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5986479610",
-      "title": "Data Visualization - Analyst",
-      "company": "JPMorganChase",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5986479610?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5989786317",
-      "title": "Data Management Analyst",
-      "company": "Weekday",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5989786317?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5993356835",
-      "title": "Senior Data Analyst, Ingredients (6 Months Fixed Contract)",
-      "company": "Euromonitor",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5993356835?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5996255177",
-      "title": "Salesforce Data & Reporting Analyst",
-      "company": "Cushman & Wakefield",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5996255177?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5988271203",
-      "title": "Senior Data Governance Analyst",
-      "company": "Finastra Technology",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5988271203?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5984919007",
-      "title": "Product Development Data Analyst and Client Reporting Specialist, Assistant Vice President",
-      "company": "State Street",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5984919007?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5985833675",
-      "title": "Data Science Analyst - Cigna Healthcare",
-      "company": "The Cigna Group",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5985833675?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5965395340",
-      "title": "Sr. Data Research Analyst II",
-      "company": "RELX INC",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5965395340?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5999935045",
-      "title": "Business Analyst",
-      "company": "ZEISS",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5999935045?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5989549926",
-      "title": "Business Analyst",
-      "company": "Lokal App",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5989549926?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_6001455052",
-      "title": "Business Analyst",
-      "company": "Cisco",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/6001455052?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5983333856",
-      "title": "Business Analyst",
-      "company": "Flexing It",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5983333856?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5983007290",
-      "title": "Business Analyst",
-      "company": "Infosys Limited",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5983007290?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5988259882",
-      "title": "Business Analyst",
-      "company": "India’s first online school",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5988259882?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5965393270",
-      "title": "Business Analyst",
-      "company": "Cognizant",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5965393270?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5981754868",
-      "title": "Business Analyst",
-      "company": "AppsForBharat",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5981754868?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5996268818",
-      "title": "Business Analyst",
-      "company": "CoinDCX",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5996268818?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5990727962",
-      "title": "Business Analyst",
-      "company": "NetApp",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5990727962?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5993478475",
-      "title": "ServiceNow Business Analyst",
-      "company": "Datamatics Technologies",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5993478475?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5993626762",
-      "title": "Senior Business Analyst",
-      "company": "Version 1",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5993626762?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5982438452",
-      "title": "ServiceNow Business Analyst",
-      "company": "Fresenius Medical Care",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5982438452?utm_medium=api&utm_source=3fb7a95f",
+      "original_url": "https://www.adzuna.in/details/5986169743?utm_medium=api&utm_source=3fb7a95f",
       "source": "adzuna",
       "context": null
     },
@@ -2033,263 +1559,182 @@
       "context": null
     },
     {
-      "posting_id": "adzuna_5964779501",
-      "title": "Business Analyst - R01573140",
-      "company": "Brillio",
+      "posting_id": "adzuna_5990725079",
+      "title": "Business Analyst, Global Solutions & Risk Compliance (GSRC)",
+      "company": "Amazon",
       "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5964779501?utm_medium=api&utm_source=3fb7a95f",
+      "original_url": "https://www.adzuna.in/details/5990725079?utm_medium=api&utm_source=3fb7a95f",
       "source": "adzuna",
       "context": null
     },
     {
-      "posting_id": "adzuna_5980304098",
-      "title": "Salesforce Business analyst",
-      "company": "Cognizant Technology Solutions India Pvt Ltd",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5980304098?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5987452653",
-      "title": "Lead Business Analyst",
-      "company": "FM India",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5987452653?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5984617862",
-      "title": "Salesforce Business Analyst",
-      "company": "Weekday AI",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5984617862?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5987436947",
-      "title": "Manager - Business Analyst",
-      "company": "Waters",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5987436947?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5997996266",
-      "title": "Associate Business Analyst",
-      "company": "SuperProcure",
+      "posting_id": "adzuna_5996474932",
+      "title": "Data Modeller",
+      "company": "Kadel Labs",
       "location": "Richmond Town, Bangalore",
-      "original_url": "https://www.adzuna.in/details/5997996266?utm_medium=api&utm_source=3fb7a95f",
+      "original_url": "https://www.adzuna.in/details/5996474932?utm_medium=api&utm_source=3fb7a95f",
       "source": "adzuna",
       "context": null
     },
     {
-      "posting_id": "adzuna_5973692224",
-      "title": "IT Business Analyst",
-      "company": "Zimmer Biomet",
+      "posting_id": "adzuna_5985668066",
+      "title": "Supply Chain - Advanced Analytics Advisor",
+      "company": "ExxonMobil",
       "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5973692224?utm_medium=api&utm_source=3fb7a95f",
+      "original_url": "https://www.adzuna.in/details/5985668066?utm_medium=api&utm_source=3fb7a95f",
       "source": "adzuna",
       "context": null
     },
     {
-      "posting_id": "adzuna_5989213908",
-      "title": "Principal Business Analyst",
-      "company": "Kroger Capability Center",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5989213908?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5970550456",
-      "title": "Finance Business Analyst",
-      "company": "eBay",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5970550456?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5986482253",
-      "title": "Senior Business Analyst",
-      "company": "Finastra Technology",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5986482253?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5992087968",
-      "title": "Manager - Business Analyst",
-      "company": "RTX Corporation",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5992087968?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5966625143",
-      "title": "Finance Business Analyst",
+      "posting_id": "adzuna_5990727962",
+      "title": "Business Analyst",
       "company": "NetApp",
       "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5966625143?utm_medium=api&utm_source=3fb7a95f",
+      "original_url": "https://www.adzuna.in/details/5990727962?utm_medium=api&utm_source=3fb7a95f",
       "source": "adzuna",
       "context": null
     },
     {
-      "posting_id": "adzuna_5980457177",
-      "title": "Lead Business Analyst",
-      "company": "Ferguson",
+      "posting_id": "adzuna_5990725336",
+      "title": "Business Analyst II, Account Integrity",
+      "company": "Amazon",
       "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5980457177?utm_medium=api&utm_source=3fb7a95f",
+      "original_url": "https://www.adzuna.in/details/5990725336?utm_medium=api&utm_source=3fb7a95f",
       "source": "adzuna",
       "context": null
     },
     {
-      "posting_id": "adzuna_5986470874",
-      "title": "Sales Business Analyst",
-      "company": "Dozee",
+      "posting_id": "adzuna_6000607373",
+      "title": "AWS Data Engineer",
+      "company": "Infosys Limited",
       "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5986470874?utm_medium=api&utm_source=3fb7a95f",
+      "original_url": "https://www.adzuna.in/details/6000607373?utm_medium=api&utm_source=3fb7a95f",
       "source": "adzuna",
       "context": null
     },
     {
-      "posting_id": "adzuna_5979852918",
-      "title": "Business Analyst Intern",
-      "company": "Us 21K School",
+      "posting_id": "adzuna_5981944934",
+      "title": "Data Engineer – Informatica Developer",
+      "company": "MM Staffing & Career Consultants",
       "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5979852918?utm_medium=api&utm_source=3fb7a95f",
+      "original_url": "https://www.adzuna.in/details/5981944934?utm_medium=api&utm_source=3fb7a95f",
       "source": "adzuna",
       "context": null
     },
     {
-      "posting_id": "adzuna_5987462770",
-      "title": "HR Business Analyst",
+      "posting_id": "adzuna_5974797440",
+      "title": "Sr. Business Intel Engineer, Customer Shopping and Delivery Experience",
+      "company": "Amazon",
+      "location": "Bangalore, Karnataka",
+      "original_url": "https://www.adzuna.in/details/5974797440?utm_medium=api&utm_source=3fb7a95f",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5981945263",
+      "title": "Group Data Engineer II",
+      "company": "DP World",
+      "location": "Bangalore, Karnataka",
+      "original_url": "https://www.adzuna.in/details/5981945263?utm_medium=api&utm_source=3fb7a95f",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_6002221089",
+      "title": "Data Specialist III",
       "company": "ThermoFisher Scientific",
       "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5987462770?utm_medium=api&utm_source=3fb7a95f",
+      "original_url": "https://www.adzuna.in/details/6002221089?utm_medium=api&utm_source=3fb7a95f",
       "source": "adzuna",
       "context": null
     },
     {
-      "posting_id": "adzuna_5997830258",
-      "title": "Analysis-Business Analyst",
-      "company": "Endava",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5997830258?utm_medium=api&utm_source=3fb7a95f",
+      "posting_id": "adzuna_5996474925",
+      "title": "Data Engineer",
+      "company": "Evnek Technologies Pvt Ltd",
+      "location": "Immedihalli, Bangalore",
+      "original_url": "https://www.adzuna.in/details/5996474925?utm_medium=api&utm_source=3fb7a95f",
       "source": "adzuna",
       "context": null
     },
     {
-      "posting_id": "adzuna_5975006996",
-      "title": "SENIOR BUSINESS ANALYST - Business Analysis",
-      "company": "Happiest Minds Technologies",
+      "posting_id": "adzuna_5992088765",
+      "title": "Data Engineer - Analytics",
+      "company": "TE Connectivity",
       "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5975006996?utm_medium=api&utm_source=3fb7a95f",
+      "original_url": "https://www.adzuna.in/details/5992088765?utm_medium=api&utm_source=3fb7a95f",
       "source": "adzuna",
       "context": null
     },
     {
-      "posting_id": "adzuna_5988869493",
-      "title": "Senior MuleSoft Business Analyst",
-      "company": "Smiths Detection",
+      "posting_id": "adzuna_5990729081",
+      "title": "Sr Data Engineer - Analytics",
+      "company": "TE Connectivity",
       "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5988869493?utm_medium=api&utm_source=3fb7a95f",
+      "original_url": "https://www.adzuna.in/details/5990729081?utm_medium=api&utm_source=3fb7a95f",
       "source": "adzuna",
       "context": null
     },
     {
-      "posting_id": "adzuna_5979215123",
-      "title": "Associate Business Analyst / Business Analyst - Production Planning JL5 & JL6",
-      "company": "People First Consultants",
+      "posting_id": "adzuna_5972593379",
+      "title": "Master Data Management Technical Manager",
+      "company": "ADM",
       "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5979215123?utm_medium=api&utm_source=3fb7a95f",
+      "original_url": "https://www.adzuna.in/details/5972593379?utm_medium=api&utm_source=3fb7a95f",
       "source": "adzuna",
       "context": null
     },
     {
-      "posting_id": "adzuna_6001462765",
-      "title": "Technology Business Analyst, VP",
-      "company": "Natwest Group",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/6001462765?utm_medium=api&utm_source=3fb7a95f",
+      "posting_id": "adzuna_5998843087",
+      "title": "Lead Data Scientist",
+      "company": "Tazapay",
+      "location": "Adugodi, Bangalore",
+      "original_url": "https://www.adzuna.in/details/5998843087?utm_medium=api&utm_source=3fb7a95f",
       "source": "adzuna",
       "context": null
     },
     {
-      "posting_id": "adzuna_5994826359",
-      "title": "Advanced Business Analyst I",
-      "company": "Novo Nordisk",
+      "posting_id": "adzuna_5990725273",
+      "title": "Risk Analyst II, Account Integrity",
+      "company": "Amazon",
       "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5994826359?utm_medium=api&utm_source=3fb7a95f",
+      "original_url": "https://www.adzuna.in/details/5990725273?utm_medium=api&utm_source=3fb7a95f",
       "source": "adzuna",
       "context": null
     },
     {
-      "posting_id": "adzuna_5967713182",
-      "title": "Business Analyst PMO_105931",
-      "company": "MyCareernet",
+      "posting_id": "adzuna_5980745145",
+      "title": "Data Engineer",
+      "company": "VY SYSTEMS PRIVATE LIMITED",
       "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5967713182?utm_medium=api&utm_source=3fb7a95f",
+      "original_url": "https://www.adzuna.in/details/5980745145?utm_medium=api&utm_source=3fb7a95f",
       "source": "adzuna",
       "context": null
     },
     {
-      "posting_id": "adzuna_5989213693",
-      "title": "Lead Business Analyst I",
-      "company": "Kroger Capability Center",
+      "posting_id": "adzuna_5989549926",
+      "title": "Business Analyst",
+      "company": "Lokal App",
       "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5989213693?utm_medium=api&utm_source=3fb7a95f",
+      "original_url": "https://www.adzuna.in/details/5989549926?utm_medium=api&utm_source=3fb7a95f",
       "source": "adzuna",
       "context": null
     },
     {
-      "posting_id": "adzuna_6002221261",
-      "title": "Senior IT Business Analyst",
-      "company": "Zimmer Biomet",
+      "posting_id": "adzuna_5998125029",
+      "title": "DE&A - Core - Advanced Data Engineering - Data Testing",
+      "company": "Zensar Technologies",
       "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/6002221261?utm_medium=api&utm_source=3fb7a95f",
+      "original_url": "https://www.adzuna.in/details/5998125029?utm_medium=api&utm_source=3fb7a95f",
       "source": "adzuna",
       "context": null
     },
     {
-      "posting_id": "adzuna_5978008481",
-      "title": "Lead Business Analyst II",
-      "company": "Kroger Capability Center",
+      "posting_id": "adzuna_5997830362",
+      "title": "Business and Growth Analyst",
+      "company": "Apna",
       "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5978008481?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5964755241",
-      "title": "JBPIND - Business Analyst - Manufacturing",
-      "company": "JB Pointdexter",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5964755241?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5984617191",
-      "title": "Manager - Business Analyst Tax",
-      "company": "HSBC",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5984617191?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5991338160",
-      "title": "Business Analyst - Application Support",
-      "company": "Duck Creek Technologies",
-      "location": "Bangalore, Karnataka",
-      "original_url": "https://www.adzuna.in/details/5991338160?utm_medium=api&utm_source=3fb7a95f",
+      "original_url": "https://www.adzuna.in/details/5997830362?utm_medium=api&utm_source=3fb7a95f",
       "source": "adzuna",
       "context": null
     },
