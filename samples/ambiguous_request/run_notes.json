@@ -1,14 +1,14 @@
 {
   "original_request_summary": "Engineer \u2014 Texas",
   "questions_asked": [
-    "What specific type of engineer are you looking to hire (e.g., Software Engineer, Mechanical Engineer)?",
-    "Which city or metropolitan area in Texas are you targeting for this role?"
+    "What specific engineering discipline are you hiring for (e.g., Software Engineer, Mechanical Engineer, Data Engineer)?",
+    "Which city or metropolitan area in Texas should the search focus on?"
   ],
   "answers_received": [
     "Backend Software Engineer (Python / Go)",
     "Austin, Texas"
   ],
-  "postings_analysed": 58,
+  "postings_analysed": 57,
   "analysis_coverage_pct": 100.0,
   "search_plan_assumptions": [
     "Approved search plan: primary='Backend Software Engineer', location='Austin, Texas', window=30 days, target=100 postings.",
@@ -22,7 +22,7 @@
     "Hiring outlook uses a deterministic posting-side pressure score (volume, unique employers, and skills appearing in >= 40% of postings); it does not measure candidate supply."
   ],
   "limitations": [
-    "Excluded 44 Adzuna-predicted salary posting(s) from employer-disclosed compensation statistics.",
+    "Excluded 43 Adzuna-predicted salary posting(s) from employer-disclosed compensation statistics.",
     "Excluded 12 disclosed salary posting(s) because salary period (annual/monthly/weekly/hourly) was unknown."
   ]
 }

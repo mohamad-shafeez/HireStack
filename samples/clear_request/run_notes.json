@@ -2,7 +2,7 @@
   "original_request_summary": "Data Analyst \u2014 Bangalore",
   "questions_asked": [],
   "answers_received": [],
-  "postings_analysed": 77,
+  "postings_analysed": 94,
   "analysis_coverage_pct": 100.0,
   "search_plan_assumptions": [
     "Approved search plan: primary='Data Analyst', location='Bangalore', window=30 days, target=100 postings.",
@@ -13,10 +13,12 @@
   "failed_batches": [],
   "assumptions": [
     "Percentile method: linear interpolation (Type 7) over posting-level annual midpoints (min + max) / 2.",
-    "Monthly salaries annualized via amount * 12.",
     "Hiring outlook uses a deterministic posting-side pressure score (volume, unique employers, and skills appearing in >= 40% of postings); it does not measure candidate supply."
   ],
   "limitations": [
-    "Excluded 5 disclosed salary posting(s) because salary period (annual/monthly/weekly/hourly) was unknown."
+    "Comparable employer-disclosed salary statistics could not be computed due to missing currency, unknown salary period, or predicted-only salary data.",
+    "Excluded 6 disclosed salary posting(s) because salary period (annual/monthly/weekly/hourly) was unknown.",
+    "No comparable employer-disclosed salary observations with known currency, known salary period, and complete min/max range were available; salary statistics were intentionally left empty rather than guessed.",
+    "Skill coverage and counts are limited because Adzuna payloads contain snippet-length descriptions rather than full job descriptions."
   ]
 }

@@ -1,6 +1,6 @@
 {
-  "run_id": "run_4df5099b329d",
-  "generated_at_utc": "2026-12-13T12:14:59.382557+00:00",
+  "run_id": "run_eb997e28b8e9",
+  "generated_at_utc": "2026-12-13T18:49:22.375173+00:00",
   "report_status": "generated",
   "generation_mechanism": "primary_llm",
   "request": {
@@ -13,19 +13,19 @@
     "additional_requirements": null,
     "existing_jd": null
   },
-  "summary": "For the Python Developer role in Texas, HireStack analyzed 58 relevant postings across 48 unique employers with a 24.1% non-predicted salary rate derived from 2 comparable observations. The hiring outlook classifies this role as Hard to fill, reflecting directional posting-side demand pressure and heavy competing demand rather than candidate supply. No major data limitations were noted for this brief.",
+  "summary": "Analysis of 57 postings across 48 employers indicates a Hard to fill hiring outlook, driven by posting-side demand pressure rather than candidate supply. The compensation benchmark status shows insufficient comparable data (< 3 non-predicted observations) with a non-predicted salary rate of 24.6% (2 comparable observations). Top skills identified include Python, C++, Java, 4G LTE, and 5G NR.",
   "demand_and_volume": {
-    "total_relevant_postings": 58,
-    "dated_postings_count": 58,
+    "total_relevant_postings": 57,
+    "dated_postings_count": 57,
     "missing_date_count": 0,
     "date_coverage_pct": 100.0,
     "recent_postings_count": 14,
     "date_range_days": 30,
     "recency_breakdown": {
       "last_7_days": 14,
-      "8_to_14_days": 16,
-      "15_to_30_days": 28,
-      "older_than_30_days": 0,
+      "8_to_14_days": 15,
+      "15_to_30_days": 27,
+      "older_than_30_days": 1,
       "missing_date": 0
     },
     "unique_employers_count": 48,
@@ -37,10 +37,6 @@
       {
         "company": "Insight Global",
         "posting_count": 3
-      },
-      {
-        "company": "Charles Schwab",
-        "posting_count": 2
       },
       {
         "company": "Cisco",
@@ -69,21 +65,25 @@
       {
         "company": "Base Power Company",
         "posting_count": 1
+      },
+      {
+        "company": "Braze",
+        "posting_count": 1
       }
     ],
-    "employer_concentration_top3_pct": 13.79,
-    "reference_date_utc": "2026-12-13T12:14:10.668583+00:00"
+    "employer_concentration_top3_pct": 14.04,
+    "reference_date_utc": "2026-12-13T18:49:15.917259+00:00"
   },
   "compensation": {
     "reporting_currency": "USD",
     "reporting_period": "annual",
     "disclosed_count": 14,
     "employer_disclosed_count": 14,
-    "predicted_salary_count": 44,
+    "predicted_salary_count": 43,
     "unknown_provenance_count": 0,
     "no_salary_count": 0,
-    "total_postings": 58,
-    "disclosure_rate_pct": 24.14,
+    "total_postings": 57,
+    "disclosure_rate_pct": 24.56,
     "valid_comparable_count": 2,
     "incomplete_range_count": 0,
     "min_salary": 115000.0,
@@ -96,17 +96,17 @@
       115000.0
     ],
     "percentile_method": "linear_interpolation",
-    "excluded_incompatible_count": 56,
+    "excluded_incompatible_count": 55,
     "excluded_unknown_currency_count": 0,
     "excluded_incompatible_currency_count": 0,
     "excluded_unknown_period_count": 12,
-    "excluded_predicted_count": 44,
+    "excluded_predicted_count": 43,
     "excluded_unknown_provenance_count": 0,
     "assumptions": [
       "Percentile method: linear interpolation (Type 7) over posting-level annual midpoints (min + max) / 2."
     ],
     "normalization_notes": [
-      "Excluded 44 Adzuna-predicted salary posting(s) from employer-disclosed compensation statistics.",
+      "Excluded 43 Adzuna-predicted salary posting(s) from employer-disclosed compensation statistics.",
       "Excluded 12 disclosed salary posting(s) because salary period (annual/monthly/weekly/hourly) was unknown."
     ],
     "evidence_ids": [
@@ -118,9 +118,9 @@
     {
       "skill": "Python",
       "posting_count": 23,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 39.66,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 40.35,
       "confidence": "Medium",
       "evidence_ids": [
         "adzuna_5964887967",
@@ -149,109 +149,72 @@
       ]
     },
     {
-      "skill": "4G LTE",
+      "skill": "C++",
       "posting_count": 7,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 12.07,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 12.28,
       "confidence": "Low",
       "evidence_ids": [
-        "adzuna_5989968737",
-        "adzuna_5989969975",
+        "adzuna_5970617214",
+        "adzuna_5977499659",
         "adzuna_5989975507",
+        "adzuna_5989978241",
         "adzuna_5989980421",
-        "adzuna_5993735106",
-        "adzuna_5995393640",
-        "adzuna_6000394809"
-      ]
-    },
-    {
-      "skill": "5G NR",
-      "posting_count": 7,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 12.07,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5989968737",
-        "adzuna_5989969975",
-        "adzuna_5989975507",
-        "adzuna_5989980421",
-        "adzuna_5993735106",
         "adzuna_5995393640",
         "adzuna_6000394809"
       ]
     },
     {
       "skill": "Java",
-      "posting_count": 7,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 12.07,
+      "posting_count": 6,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 10.53,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5974342091",
         "adzuna_5974342092",
         "adzuna_5974342096",
-        "adzuna_5989786559",
         "adzuna_5989977512",
         "adzuna_5999247465",
         "adzuna_6001431987"
       ]
     },
     {
-      "skill": "Linux",
-      "posting_count": 7,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 12.07,
+      "skill": "4G LTE",
+      "posting_count": 4,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 7.02,
       "confidence": "Low",
       "evidence_ids": [
-        "adzuna_5970617214",
-        "adzuna_5977499659",
         "adzuna_5989968737",
         "adzuna_5989969975",
-        "adzuna_5989978241",
         "adzuna_5993735106",
         "adzuna_6000394809"
       ]
     },
     {
-      "skill": "C++",
-      "posting_count": 5,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 8.62,
+      "skill": "5G NR",
+      "posting_count": 4,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 7.02,
       "confidence": "Low",
       "evidence_ids": [
-        "adzuna_5989969975",
-        "adzuna_5989980421",
-        "adzuna_5993735106",
-        "adzuna_5995393640",
-        "adzuna_6000394809"
-      ]
-    },
-    {
-      "skill": "C/C++",
-      "posting_count": 5,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 8.62,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5970617214",
-        "adzuna_5977499659",
         "adzuna_5989968737",
-        "adzuna_5989975507",
-        "adzuna_5989978241"
+        "adzuna_5989969975",
+        "adzuna_5993735106",
+        "adzuna_6000394809"
       ]
     },
     {
       "skill": "Angular",
       "posting_count": 4,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 6.9,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 7.02,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5974342091",
@@ -261,37 +224,38 @@
       ]
     },
     {
-      "skill": "5G-Advanced",
-      "posting_count": 3,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 5.17,
+      "skill": "C",
+      "posting_count": 4,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 7.02,
       "confidence": "Low",
       "evidence_ids": [
-        "adzuna_5989969975",
-        "adzuna_5989980421",
-        "adzuna_5995393640"
+        "adzuna_5970617214",
+        "adzuna_5977499659",
+        "adzuna_5989975507",
+        "adzuna_6000394809"
       ]
     },
     {
-      "skill": "C",
+      "skill": "C/C++",
       "posting_count": 3,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 5.17,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 5.26,
       "confidence": "Low",
       "evidence_ids": [
+        "adzuna_5989968737",
         "adzuna_5989969975",
-        "adzuna_5993735106",
-        "adzuna_6000394809"
+        "adzuna_5993735106"
       ]
     },
     {
       "skill": "Kubernetes",
       "posting_count": 3,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 5.17,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 5.26,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5970711974",
@@ -300,50 +264,24 @@
       ]
     },
     {
-      "skill": "Layer 1 (PHY)",
+      "skill": "Linux",
       "posting_count": 3,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 5.17,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 5.26,
       "confidence": "Low",
       "evidence_ids": [
-        "adzuna_5970617214",
-        "adzuna_5977499659",
-        "adzuna_5989978241"
-      ]
-    },
-    {
-      "skill": "Layer 2 (MAC/RLC/PDCP)",
-      "posting_count": 3,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 5.17,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5970617214",
-        "adzuna_5977499659",
-        "adzuna_5989978241"
-      ]
-    },
-    {
-      "skill": "Layer 3 (RRC/NAS)",
-      "posting_count": 3,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 5.17,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5970617214",
-        "adzuna_5977499659",
-        "adzuna_5989978241"
+        "adzuna_5989968737",
+        "adzuna_5989969975",
+        "adzuna_5993735106"
       ]
     },
     {
       "skill": "Agentic AI",
       "posting_count": 2,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 3.45,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 3.51,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5996572596",
@@ -351,11 +289,23 @@
       ]
     },
     {
+      "skill": "AI",
+      "posting_count": 2,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 3.51,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5975852240",
+        "adzuna_5988267217"
+      ]
+    },
+    {
       "skill": "AWS",
       "posting_count": 2,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 3.45,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 3.51,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5970711974",
@@ -363,11 +313,35 @@
       ]
     },
     {
+      "skill": "Cloud Computing",
+      "posting_count": 2,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 3.51,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5986623613",
+        "adzuna_5989270447"
+      ]
+    },
+    {
+      "skill": "Electronic Data Interchange (EDI)",
+      "posting_count": 2,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 3.51,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5986623613",
+        "adzuna_5989270447"
+      ]
+    },
+    {
       "skill": "FastAPI",
       "posting_count": 2,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 3.45,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 3.51,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5964887967",
@@ -377,9 +351,9 @@
     {
       "skill": "GCP",
       "posting_count": 2,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 3.45,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 3.51,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5989794225",
@@ -389,9 +363,9 @@
     {
       "skill": "GitHub",
       "posting_count": 2,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 3.45,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 3.51,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5978635222",
@@ -401,9 +375,9 @@
     {
       "skill": "React",
       "posting_count": 2,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 3.45,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 3.51,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5964887967",
@@ -413,9 +387,9 @@
     {
       "skill": "REST APIs",
       "posting_count": 2,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 3.45,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 3.51,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5998420932",
@@ -425,9 +399,9 @@
     {
       "skill": "SQL",
       "posting_count": 2,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 3.45,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 3.51,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5996877837",
@@ -437,9 +411,9 @@
     {
       "skill": "TypeScript",
       "posting_count": 2,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 3.45,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 3.51,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5964887967",
@@ -447,121 +421,88 @@
       ]
     },
     {
-      "skill": "3GPP",
-      "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5989969975"
-      ]
-    },
-    {
-      "skill": "3GPP protocol stack",
-      "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5989975507"
-      ]
-    },
-    {
       "skill": "3GPP protocols",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5989968737"
       ]
     },
     {
-      "skill": "5G",
-      "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5970900747"
-      ]
-    },
-    {
       "skill": "5G Advanced",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_6000394809"
       ]
     },
     {
-      "skill": "6G",
+      "skill": "5G-Advanced",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
-        "adzuna_5970900747"
+        "adzuna_5989969975"
       ]
     },
     {
-      "skill": "AI",
+      "skill": "AI agents",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
-        "adzuna_5975852240"
+        "adzuna_5974342092"
+      ]
+    },
+    {
+      "skill": "AI development",
+      "posting_count": 1,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5967588181"
       ]
     },
     {
       "skill": "Alibaba Cloud",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5970711974"
       ]
     },
     {
-      "skill": "Anthropic",
+      "skill": "Anthropic AI",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5971850917"
       ]
     },
     {
-      "skill": "Application Design",
-      "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5989977512"
-      ]
-    },
-    {
       "skill": "ASP.NET Core",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_6000450672"
@@ -570,9 +511,9 @@
     {
       "skill": "Azure",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5996877837"
@@ -581,31 +522,53 @@
     {
       "skill": "C#",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_6000450672"
       ]
     },
     {
-      "skill": "Cisco",
+      "skill": "Claude",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
-        "adzuna_5979846977"
+        "adzuna_5971850917"
+      ]
+    },
+    {
+      "skill": "Cursor",
+      "posting_count": 1,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5974342092"
+      ]
+    },
+    {
+      "skill": "Data Management",
+      "posting_count": 1,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5989794225"
       ]
     },
     {
       "skill": "Data Warehousing",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5996877837"
@@ -614,53 +577,53 @@
     {
       "skill": "Databricks",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5974342092"
       ]
     },
     {
-      "skill": "ELT",
-      "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5996877837"
-      ]
-    },
-    {
       "skill": "Entity",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_6000450672"
       ]
     },
     {
-      "skill": "ETL",
+      "skill": "ETL/ELT",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5996877837"
       ]
     },
     {
+      "skill": "Full-Stack Development",
+      "posting_count": 1,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5967588181"
+      ]
+    },
+    {
       "skill": "Gemini",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5996572596"
@@ -669,53 +632,53 @@
     {
       "skill": "GenAI",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5969148398"
       ]
     },
     {
-      "skill": "Generative AI",
+      "skill": "Google Agent Development Kit (ADK)",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5996572596"
       ]
     },
     {
-      "skill": "Google Agent Development Kit (ADK)",
+      "skill": "Hardware Testing",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
-        "adzuna_5996572596"
+        "adzuna_5965659009"
       ]
     },
     {
       "skill": "JVM",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5971749645"
       ]
     },
     {
-      "skill": "Large Language Models",
+      "skill": "Large Language Model (LLM)",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5996572596"
@@ -724,31 +687,20 @@
     {
       "skill": "Machine Learning (ML)",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5989977512"
       ]
     },
     {
-      "skill": "MCP",
-      "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5996572596"
-      ]
-    },
-    {
       "skill": "Model Context Protocol (MCP)",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5996572596"
@@ -757,9 +709,9 @@
     {
       "skill": "NET",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_6000450672"
@@ -768,9 +720,9 @@
     {
       "skill": "NET Core",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_6000450672"
@@ -779,31 +731,20 @@
     {
       "skill": "Node.js",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5991794359"
       ]
     },
     {
-      "skill": "NTN",
-      "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
-      "confidence": "Low",
-      "evidence_ids": [
-        "adzuna_5970900747"
-      ]
-    },
-    {
       "skill": "Oracle",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5974342092"
@@ -812,9 +753,9 @@
     {
       "skill": "RAG",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5969148398"
@@ -823,20 +764,31 @@
     {
       "skill": "Snowflake",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_5996877837"
       ]
     },
     {
+      "skill": "Software Testing",
+      "posting_count": 1,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5965659009"
+      ]
+    },
+    {
       "skill": "SQL Development",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_6000450672"
@@ -845,35 +797,56 @@
     {
       "skill": "SQL Server",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_6000450672"
       ]
     },
     {
+      "skill": "System Design",
+      "posting_count": 1,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5966999618"
+      ]
+    },
+    {
       "skill": "T-SQL",
       "posting_count": 1,
-      "total_postings": 58,
-      "analyzed_postings_count": 58,
-      "percentage": 1.72,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
       "confidence": "Low",
       "evidence_ids": [
         "adzuna_6000450672"
+      ]
+    },
+    {
+      "skill": "Technical Architecture",
+      "posting_count": 1,
+      "total_postings": 57,
+      "analyzed_postings_count": 57,
+      "percentage": 1.75,
+      "confidence": "Low",
+      "evidence_ids": [
+        "adzuna_5966999618"
       ]
     }
   ],
   "insights": [
     {
-      "finding": "Collected 58 relevant postings across 48 unique employers (14 posted within the last 7 days). Top hiring employer: Deloitte (3 postings).",
+      "finding": "Collected 57 relevant postings across 48 unique employers (14 posted within the last 7 days). Top hiring employer: Deloitte (3 postings).",
       "confidence": "High",
-      "supporting_posting_count": 58,
+      "supporting_posting_count": 57,
       "evidence_ids": [
         "adzuna_5997015107",
         "adzuna_5978026926",
-        "adzuna_5989786559",
         "adzuna_5971847751",
         "adzuna_5999247465",
         "adzuna_5999906419",
@@ -934,7 +907,7 @@
       "limitations": []
     },
     {
-      "finding": "Annual employer-disclosed median salary is USD 115,000 (middle 50%: USD 115,000–115,000), based on 2 comparable postings (24.1% employer disclosure rate).",
+      "finding": "Insufficient comparable data (< 3 non-predicted observations): 2 comparable observations found (24.6% non-predicted rate); median and middle-50% salary benchmarks are withheld.",
       "confidence": "Low",
       "supporting_posting_count": 2,
       "evidence_ids": [
@@ -943,12 +916,12 @@
       ],
       "basis": "Employer-disclosed, single-currency, known-period complete salary ranges normalized to annual midpoints.",
       "limitations": [
-        "Excluded 44 Adzuna-predicted salary posting(s) from employer-disclosed compensation statistics.",
+        "Excluded 43 Adzuna-predicted salary posting(s) from employer-disclosed compensation statistics.",
         "Excluded 12 disclosed salary posting(s) because salary period (annual/monthly/weekly/hourly) was unknown."
       ]
     },
     {
-      "finding": "Python appears in 23 of 58 relevant postings (39.7%).",
+      "finding": "Python appears in 23 of 57 relevant postings (40.4%).",
       "confidence": "Medium",
       "supporting_posting_count": 23,
       "evidence_ids": [
@@ -982,15 +955,15 @@
       ]
     },
     {
-      "finding": "4G LTE appears in 7 of 58 relevant postings (12.1%).",
+      "finding": "C++ appears in 7 of 57 relevant postings (12.3%).",
       "confidence": "Low",
       "supporting_posting_count": 7,
       "evidence_ids": [
-        "adzuna_5989968737",
-        "adzuna_5989969975",
+        "adzuna_5970617214",
+        "adzuna_5977499659",
         "adzuna_5989975507",
+        "adzuna_5989978241",
         "adzuna_5989980421",
-        "adzuna_5993735106",
         "adzuna_5995393640",
         "adzuna_6000394809"
       ],
@@ -1000,32 +973,13 @@
       ]
     },
     {
-      "finding": "5G NR appears in 7 of 58 relevant postings (12.1%).",
+      "finding": "Java appears in 6 of 57 relevant postings (10.5%).",
       "confidence": "Low",
-      "supporting_posting_count": 7,
-      "evidence_ids": [
-        "adzuna_5989968737",
-        "adzuna_5989969975",
-        "adzuna_5989975507",
-        "adzuna_5989980421",
-        "adzuna_5993735106",
-        "adzuna_5995393640",
-        "adzuna_6000394809"
-      ],
-      "basis": "LLM structured extraction per batch with centralized alias normalization and once-per-posting counting.",
-      "limitations": [
-        "Adzuna job payloads contain description snippets rather than guaranteed full job descriptions."
-      ]
-    },
-    {
-      "finding": "Java appears in 7 of 58 relevant postings (12.1%).",
-      "confidence": "Low",
-      "supporting_posting_count": 7,
+      "supporting_posting_count": 6,
       "evidence_ids": [
         "adzuna_5974342091",
         "adzuna_5974342092",
         "adzuna_5974342096",
-        "adzuna_5989786559",
         "adzuna_5989977512",
         "adzuna_5999247465",
         "adzuna_6001431987"
@@ -1036,15 +990,27 @@
       ]
     },
     {
-      "finding": "Linux appears in 7 of 58 relevant postings (12.1%).",
+      "finding": "4G LTE appears in 4 of 57 relevant postings (7.0%).",
       "confidence": "Low",
-      "supporting_posting_count": 7,
+      "supporting_posting_count": 4,
       "evidence_ids": [
-        "adzuna_5970617214",
-        "adzuna_5977499659",
         "adzuna_5989968737",
         "adzuna_5989969975",
-        "adzuna_5989978241",
+        "adzuna_5993735106",
+        "adzuna_6000394809"
+      ],
+      "basis": "LLM structured extraction per batch with centralized alias normalization and once-per-posting counting.",
+      "limitations": [
+        "Adzuna job payloads contain description snippets rather than guaranteed full job descriptions."
+      ]
+    },
+    {
+      "finding": "5G NR appears in 4 of 57 relevant postings (7.0%).",
+      "confidence": "Low",
+      "supporting_posting_count": 4,
+      "evidence_ids": [
+        "adzuna_5989968737",
+        "adzuna_5989969975",
         "adzuna_5993735106",
         "adzuna_6000394809"
       ],
@@ -1059,30 +1025,30 @@
     "suggested_salary_band": "Unavailable — insufficient comparable non-predicted salary data",
     "recommended_skills": [
       "Python",
-      "4G LTE",
-      "5G NR",
+      "C++",
       "Java",
-      "Linux"
+      "4G LTE",
+      "5G NR"
     ],
     "salary_band_available": false,
     "salary_band_note": "Only 2 comparable non-predicted salary observation(s) found (minimum 3 required to recommend a market band).",
-    "title_rationale": "'Python Developer' appeared in 4 of 58 relevant postings (6.9%)."
+    "title_rationale": "'Python Developer' appeared in 4 of 57 relevant postings (7.0%)."
   },
   "hiring_outlook": {
     "classification": "Hard to fill",
-    "reason": "Directional posting-side estimate (heavy competing demand: 58 postings across 48 employers, 0 high-prevalence skills). Job ads reflect employer demand, not candidate supply."
+    "reason": "Directional posting-side estimate (heavy competing demand: 57 postings across 48 employers, 1 high-prevalence skills). Job ads reflect employer demand, not candidate supply."
   },
   "run_notes": {
     "original_request_summary": "Engineer — Texas",
     "questions_asked": [
-      "What specific type of engineer are you looking to hire (e.g., Software Engineer, Mechanical Engineer)?",
-      "Which city or metropolitan area in Texas are you targeting for this role?"
+      "What specific engineering discipline are you hiring for (e.g., Software Engineer, Mechanical Engineer, Data Engineer)?",
+      "Which city or metropolitan area in Texas should the search focus on?"
     ],
     "answers_received": [
       "Backend Software Engineer (Python / Go)",
       "Austin, Texas"
     ],
-    "postings_analysed": 58,
+    "postings_analysed": 57,
     "analysis_coverage_pct": 100.0,
     "search_plan_assumptions": [
       "Approved search plan: primary='Backend Software Engineer', location='Austin, Texas', window=30 days, target=100 postings.",
@@ -1096,7 +1062,7 @@
       "Hiring outlook uses a deterministic posting-side pressure score (volume, unique employers, and skills appearing in >= 40% of postings); it does not measure candidate supply."
     ],
     "limitations": [
-      "Excluded 44 Adzuna-predicted salary posting(s) from employer-disclosed compensation statistics.",
+      "Excluded 43 Adzuna-predicted salary posting(s) from employer-disclosed compensation statistics.",
       "Excluded 12 disclosed salary posting(s) because salary period (annual/monthly/weekly/hourly) was unknown."
     ]
   },
@@ -1105,7 +1071,7 @@
       "dimension": "title_variant",
       "label": "Python Developer",
       "posting_count": 4,
-      "percentage": 6.9,
+      "percentage": 7.02,
       "median_salary": null,
       "reporting_currency": "USD",
       "salary_disclosed_count": 0,
@@ -1120,7 +1086,7 @@
       "dimension": "title_variant",
       "label": "Backend Software Engineer",
       "posting_count": 1,
-      "percentage": 1.72,
+      "percentage": 1.75,
       "median_salary": null,
       "reporting_currency": "USD",
       "salary_disclosed_count": 0,
@@ -1131,14 +1097,13 @@
     {
       "dimension": "title_variant",
       "label": "Other / Unclassified",
-      "posting_count": 53,
-      "percentage": 91.38,
+      "posting_count": 52,
+      "percentage": 91.23,
       "median_salary": 115000.0,
       "reporting_currency": "USD",
       "salary_disclosed_count": 2,
       "evidence_ids": [
         "adzuna_5978026926",
-        "adzuna_5989786559",
         "adzuna_5971847751",
         "adzuna_5999247465",
         "adzuna_5999906419",
@@ -1195,13 +1160,12 @@
     {
       "dimension": "work_mode",
       "label": "On-site",
-      "posting_count": 8,
-      "percentage": 13.79,
+      "posting_count": 7,
+      "percentage": 12.28,
       "median_salary": null,
       "reporting_currency": "USD",
       "salary_disclosed_count": 0,
       "evidence_ids": [
-        "adzuna_5989786559",
         "adzuna_5970711974",
         "adzuna_5996877837",
         "adzuna_6001431987",
@@ -1215,7 +1179,7 @@
       "dimension": "work_mode",
       "label": "Hybrid",
       "posting_count": 5,
-      "percentage": 8.62,
+      "percentage": 8.77,
       "median_salary": null,
       "reporting_currency": "USD",
       "salary_disclosed_count": 0,
@@ -1231,7 +1195,7 @@
       "dimension": "work_mode",
       "label": "Remote",
       "posting_count": 5,
-      "percentage": 8.62,
+      "percentage": 8.77,
       "median_salary": 115000.0,
       "reporting_currency": "USD",
       "salary_disclosed_count": 2,
@@ -1247,7 +1211,7 @@
       "dimension": "work_mode",
       "label": "Unknown / Not specified",
       "posting_count": 40,
-      "percentage": 68.97,
+      "percentage": 70.18,
       "median_salary": null,
       "reporting_currency": "USD",
       "salary_disclosed_count": 0,
@@ -1299,18 +1263,18 @@
     "mode": "generated_lead",
     "job_ad_lead": {
       "recommended_title": "Python Developer",
-      "opening_description": "[Company Name] is hiring a Python Developer in Texas. Based on 58 relevant market postings analysed, strong candidates typically bring hands-on experience with Python, 4G LTE, 5G NR, Java, Linux.",
-      "role_positioning": "Market analysis across 58 postings from 48 unique employer(s) indicates a 'Hard to fill' posting-side market.",
+      "opening_description": "[Company Name] is hiring a Python Developer in Texas. Based on 57 relevant market postings analysed, strong candidates typically bring hands-on experience with Python, C++, Java, 4G LTE, 5G NR.",
+      "role_positioning": "Market analysis across 57 postings from 48 unique employer(s) indicates a 'Hard to fill' posting-side market.",
       "top_skills": [
         "Python",
-        "4G LTE",
-        "5G NR",
+        "C++",
         "Java",
-        "Linux"
+        "4G LTE",
+        "5G NR"
       ],
       "suggested_salary_band": "Unavailable — insufficient comparable non-predicted salary data",
       "compensation_statement": "Reliable market salary information was unavailable from the collected sample. [Insert approved compensation band and bonus/equity structure before publishing.]",
-      "work_arrangement_note": "Observed work arrangements in collected postings: On-site (14%), Hybrid (9%), Remote (9%). [Confirm employer's actual work mode: On-site / Hybrid / Remote.]",
+      "work_arrangement_note": "Observed work arrangements in collected postings: On-site (12%), Hybrid (9%), Remote (9%). [Confirm employer's actual work mode: On-site / Hybrid / Remote.]",
       "placeholders_requiring_client_input": [
         "[Company Name] and brief organization overview",
         "Role-specific responsibilities and reporting line",
@@ -1337,15 +1301,6 @@
       "company": "Base Power Company",
       "location": "Austin, Travis County",
       "original_url": "https://www.adzuna.com/details/5978026926?utm_medium=api&utm_source=3fb7a95f",
-      "source": "adzuna",
-      "context": null
-    },
-    {
-      "posting_id": "adzuna_5989786559",
-      "title": "Senior Lead Software Engineer - Java/Backend",
-      "company": "Charles Schwab",
-      "location": "Tarrytown, Travis County",
-      "original_url": "https://www.adzuna.com/details/5989786559?utm_medium=api&utm_source=3fb7a95f",
       "source": "adzuna",
       "context": null
     },
@@ -1462,7 +1417,7 @@
       "title": "Python Developer",
       "company": "Info Way Solutions",
       "location": "Bee Cave, Travis County",
-      "original_url": "https://www.adzuna.com/land/ad/5970711974?se=tkTWr-728RGtX7yeciEipw&utm_medium=api&utm_source=3fb7a95f&v=23FE9F33B113CA589E4CAC160AF1FAF11830DACF",
+      "original_url": "https://www.adzuna.com/land/ad/5970711974?se=Dttx2iX38RGSCe0hnxOY1A&utm_medium=api&utm_source=3fb7a95f&v=23FE9F33B113CA589E4CAC160AF1FAF11830DACF",
       "source": "adzuna",
       "context": null
     },
@@ -1471,7 +1426,7 @@
       "title": "Python Developer – FastAPI / Kubernetes / Agentic AI",
       "company": "ASCII Group LLC",
       "location": "Bee Cave, Travis County",
-      "original_url": "https://www.adzuna.com/land/ad/5998420932?se=tkTWr-728RGtX7yeciEipw&utm_medium=api&utm_source=3fb7a95f&v=D0C7F3DC245B5566070347DE955898882B9D2CB8",
+      "original_url": "https://www.adzuna.com/land/ad/5998420932?se=Dttx2iX38RGSCe0hnxOY1A&utm_medium=api&utm_source=3fb7a95f&v=D0C7F3DC245B5566070347DE955898882B9D2CB8",
       "source": "adzuna",
       "context": null
     },
@@ -1516,7 +1471,7 @@
       "title": "Senior Full Stack Developer (React, TypeScript & Python/FastAPI)",
       "company": "Conquest Consulting",
       "location": "Bee Cave, Travis County",
-      "original_url": "https://www.adzuna.com/land/ad/5964887967?se=tkTWr-728RGtX7yeciEipw&utm_medium=api&utm_source=3fb7a95f&v=DF58C9C02973E1CE2911A43643094FF9ED88021F",
+      "original_url": "https://www.adzuna.com/land/ad/5964887967?se=Dttx2iX38RGSCe0hnxOY1A&utm_medium=api&utm_source=3fb7a95f&v=DF58C9C02973E1CE2911A43643094FF9ED88021F",
       "source": "adzuna",
       "context": null
     },
@@ -1525,7 +1480,7 @@
       "title": "Wireless Support Engineer",
       "company": "Recfront Inc.",
       "location": "Bee Cave, Travis County",
-      "original_url": "https://www.adzuna.com/land/ad/6000394809?se=tkTWr-728RGtX7yeciEipw&utm_medium=api&utm_source=3fb7a95f&v=BB88CE6A20A7906D180B1B771796C1B4406F45BC",
+      "original_url": "https://www.adzuna.com/land/ad/6000394809?se=Dttx2iX38RGSCe0hnxOY1A&utm_medium=api&utm_source=3fb7a95f&v=BB88CE6A20A7906D180B1B771796C1B4406F45BC",
       "source": "adzuna",
       "context": null
     },
@@ -1534,7 +1489,7 @@
       "title": "Senior GenAI Engineer Agentic AI & MCP",
       "company": "HyrUS Inc.",
       "location": "Bee Cave, Travis County",
-      "original_url": "https://www.adzuna.com/land/ad/5996572596?se=tkTWr-728RGtX7yeciEipw&utm_medium=api&utm_source=3fb7a95f&v=CB1B3D33B3F64F4A491F25CA232217B1CF0520DE",
+      "original_url": "https://www.adzuna.com/land/ad/5996572596?se=Dttx2iX38RGSCe0hnxOY1A&utm_medium=api&utm_source=3fb7a95f&v=CB1B3D33B3F64F4A491F25CA232217B1CF0520DE",
       "source": "adzuna",
       "context": null
     },
@@ -1543,7 +1498,7 @@
       "title": "Lead Java Full Stack Developer - W2 Only Austin Texas",
       "company": "K Anand Corporation",
       "location": "Bee Cave, Travis County",
-      "original_url": "https://www.adzuna.com/land/ad/5989977512?se=tkTWr-728RGtX7yeciEipw&utm_medium=api&utm_source=3fb7a95f&v=709245AF3DD5EEBCD550C5D6AFEA174A357DD45D",
+      "original_url": "https://www.adzuna.com/land/ad/5989977512?se=Dttx2iX38RGSCe0hnxOY1A&utm_medium=api&utm_source=3fb7a95f&v=709245AF3DD5EEBCD550C5D6AFEA174A357DD45D",
       "source": "adzuna",
       "context": null
     },
@@ -1552,7 +1507,7 @@
       "title": "Senior Wireless Protocol Stack / 5G Software Engineer (Austin TX, Cupertino CA, San Diego CA, Los Angeles CA, Redmond WA)",
       "company": "Connect Tech+Talent",
       "location": "Bee Cave, Travis County",
-      "original_url": "https://www.adzuna.com/land/ad/5989969975?se=tkTWr-728RGtX7yeciEipw&utm_medium=api&utm_source=3fb7a95f&v=D6EFA196DA497F2114648CA704664D3813D7EBA6",
+      "original_url": "https://www.adzuna.com/land/ad/5989969975?se=Dttx2iX38RGSCe0hnxOY1A&utm_medium=api&utm_source=3fb7a95f&v=D6EFA196DA497F2114648CA704664D3813D7EBA6",
       "source": "adzuna",
       "context": null
     },
@@ -1561,7 +1516,7 @@
       "title": "Deployment Engineer 5G/6G/NTN",
       "company": "Tech Mahindra  Inc.",
       "location": "Bee Cave, Travis County",
-      "original_url": "https://www.adzuna.com/land/ad/5973259318?se=tkTWr-728RGtX7yeciEipw&utm_medium=api&utm_source=3fb7a95f&v=6E7921ACF8441A8CD6ACEFC386C49CF7D644E315",
+      "original_url": "https://www.adzuna.com/land/ad/5973259318?se=Dttx2iX38RGSCe0hnxOY1A&utm_medium=api&utm_source=3fb7a95f&v=6E7921ACF8441A8CD6ACEFC386C49CF7D644E315",
       "source": "adzuna",
       "context": null
     },
@@ -1570,7 +1525,7 @@
       "title": "Wireless Software Engineer",
       "company": "SIGNin Solutions Inc.",
       "location": "Bee Cave, Travis County",
-      "original_url": "https://www.adzuna.com/land/ad/5993735106?se=tkTWr-728RGtX7yeciEipw&utm_medium=api&utm_source=3fb7a95f&v=C32B515D653F5867B22031DD6F359542E21D593B",
+      "original_url": "https://www.adzuna.com/land/ad/5993735106?se=Dttx2iX38RGSCe0hnxOY1A&utm_medium=api&utm_source=3fb7a95f&v=C32B515D653F5867B22031DD6F359542E21D593B",
       "source": "adzuna",
       "context": null
     },
@@ -1579,7 +1534,7 @@
       "title": "Senior AI Engineer",
       "company": "UPLERS INC",
       "location": "Bee Cave, Travis County",
-      "original_url": "https://www.adzuna.com/land/ad/5969148398?se=tkTWr-728RGtX7yeciEipw&utm_medium=api&utm_source=3fb7a95f&v=37AD8277C326EAB9EF7D462CFD595D1A1C6D04F6",
+      "original_url": "https://www.adzuna.com/land/ad/5969148398?se=Dttx2iX38RGSCe0hnxOY1A&utm_medium=api&utm_source=3fb7a95f&v=37AD8277C326EAB9EF7D462CFD595D1A1C6D04F6",
       "source": "adzuna",
       "context": null
     },
@@ -1589,6 +1544,258 @@
       "company": "Halcyon",
       "location": "Austin, Travis County",
       "original_url": "https://www.adzuna.com/details/5975852240?utm_medium=api&utm_source=3fb7a95f",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5989968737",
+      "title": "Wireless Developer",
+      "company": "Microgreen Technologies LLC",
+      "location": "Bee Cave, Travis County",
+      "original_url": "https://www.adzuna.com/land/ad/5989968737?se=Dttx2iX38RGSCe0hnxOY1A&utm_medium=api&utm_source=3fb7a95f&v=6FD0C581255930BA1663063BFDE57143E74A0FDD",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5989980421",
+      "title": "Wireless Support Engineer- Need Visa Independent Candidates",
+      "company": "Incorporan Inc",
+      "location": "Bee Cave, Travis County",
+      "original_url": "https://www.adzuna.com/land/ad/5989980421?se=Dttx2iX38RGSCe0hnxOY1A&utm_medium=api&utm_source=3fb7a95f&v=9B1A3AC74FD5465E3A321B4C31063A695FC67A77",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_6000584463",
+      "title": "Lead Python  DevOps Engineer",
+      "company": "Tek Ninjas",
+      "location": "Austin, Travis County",
+      "original_url": "https://www.adzuna.com/details/6000584463?utm_medium=api&utm_source=3fb7a95f",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5989975507",
+      "title": "Wireless Software Engineer",
+      "company": "Congensys Corp.",
+      "location": "Bee Cave, Travis County",
+      "original_url": "https://www.adzuna.com/land/ad/5989975507?se=Dttx2iX38RGSCe0hnxOY1A&utm_medium=api&utm_source=3fb7a95f&v=91BA12CB8BF56908C76BBE14509DDDABC0A4688E",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5997238997",
+      "title": "Cloud Software Engineering Intern",
+      "company": "Emerson",
+      "location": "Balcones, Travis County",
+      "original_url": "https://www.adzuna.com/details/5997238997?utm_medium=api&utm_source=3fb7a95f",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5970900747",
+      "title": "Technical Architect Deployment Engineer 5G/6G/NTN",
+      "company": "SSV Technologies Inc",
+      "location": "Bee Cave, Travis County",
+      "original_url": "https://www.adzuna.com/land/ad/5970900747?se=Dttx2iX38RGSCe0hnxOY1A&utm_medium=api&utm_source=3fb7a95f&v=F306BD0D4FAD2F2CAD757A9D180BC69D7D5D124D",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5989978241",
+      "title": "Wireless Software Engineer",
+      "company": "Rapsys Technologies",
+      "location": "Bee Cave, Travis County",
+      "original_url": "https://www.adzuna.com/land/ad/5989978241?se=Dttx2iX38RGSCe0hnxOY1A&utm_medium=api&utm_source=3fb7a95f&v=C4BF270DDF0C38184876F591398B439EE3CED0D8",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5979834078",
+      "title": "Build Infrastructure & Pipeline Engineer - Poly",
+      "company": "HP",
+      "location": "Austin, Travis County",
+      "original_url": "https://www.adzuna.com/details/5979834078?utm_medium=api&utm_source=3fb7a95f",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5977499659",
+      "title": "C/C++ Developer || Austin, TX / Cupertino, CA / San Diego, CA / Los Angeles, CA / Redmond, WA || Must have Linkedin and 11 years of exp. ||",
+      "company": "Nestortechnologies Inc",
+      "location": "Bee Cave, Travis County",
+      "original_url": "https://www.adzuna.com/land/ad/5977499659?se=Dttx2iX38RGSCe0hnxOY1A&utm_medium=api&utm_source=3fb7a95f&v=348D0B3C45EFE5C71E8A4355BD09C3B3C2DA3AF7",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5970617214",
+      "title": "Wireless Software Developer",
+      "company": "Cinntra Inc",
+      "location": "Bee Cave, Travis County",
+      "original_url": "https://www.adzuna.com/land/ad/5970617214?se=Dttx2iX38RGSCe0hnxOY1A&utm_medium=api&utm_source=3fb7a95f&v=83D42A3AD8D2E51A35A14F478FB4EE23DFF084A0",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5978635222",
+      "title": "Build Infrastructure & Pipeline Engineer - Poly",
+      "company": "HP Inc.",
+      "location": "Tarrytown, Travis County",
+      "original_url": "https://www.adzuna.com/details/5978635222?utm_medium=api&utm_source=3fb7a95f",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5995393640",
+      "title": "Wireless Support Engineer",
+      "company": "VDart Inc",
+      "location": "Dessau, Travis County",
+      "original_url": "https://www.adzuna.com/details/5995393640?utm_medium=api&utm_source=3fb7a95f",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5970392119",
+      "title": "Senior Staff Security Engineer",
+      "company": "SolarWinds",
+      "location": "Austin, Travis County",
+      "original_url": "https://www.adzuna.com/details/5970392119?utm_medium=api&utm_source=3fb7a95f",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5987664000",
+      "title": "Senior Web Developer",
+      "company": "CesiumAstro",
+      "location": "Austin, Travis County",
+      "original_url": "https://www.adzuna.com/details/5987664000?utm_medium=api&utm_source=3fb7a95f",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5974342091",
+      "title": "Full Stack Developer - Angular & Java",
+      "company": "Insight Global",
+      "location": "Tarrytown, Travis County",
+      "original_url": "https://www.adzuna.com/details/5974342091?utm_medium=api&utm_source=3fb7a95f",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5974342096",
+      "title": "Java Developer",
+      "company": "Insight Global",
+      "location": "Tarrytown, Travis County",
+      "original_url": "https://www.adzuna.com/details/5974342096?utm_medium=api&utm_source=3fb7a95f",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5967588181",
+      "title": "Staff Full-Stack Developer",
+      "company": "Delphic Global",
+      "location": "Austin, Travis County",
+      "original_url": "https://www.adzuna.com/details/5967588181?utm_medium=api&utm_source=3fb7a95f",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5986623613",
+      "title": "Systems Engineer (Angular)",
+      "company": "Syms Strategic Group, LLC",
+      "location": "Austin, Travis County",
+      "original_url": "https://www.adzuna.com/details/5986623613?utm_medium=api&utm_source=3fb7a95f",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5965269316",
+      "title": "Solution Engineer",
+      "company": "Contentful",
+      "location": "Austin, Travis County",
+      "original_url": "https://www.adzuna.com/details/5965269316?utm_medium=api&utm_source=3fb7a95f",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5966999618",
+      "title": "Full Stack Developer Senior Consultant, Functional Transformation",
+      "company": "Deloitte",
+      "location": "Tarrytown, Travis County",
+      "original_url": "https://www.adzuna.com/details/5966999618?utm_medium=api&utm_source=3fb7a95f",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5989270447",
+      "title": "Systems Engineer (Angular)",
+      "company": "SSG",
+      "location": "Travis Heights, Travis County",
+      "original_url": "https://www.adzuna.com/details/5989270447?utm_medium=api&utm_source=3fb7a95f",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5992263036",
+      "title": "Senior Software Engineer",
+      "company": "Partner Engineering and Science",
+      "location": "Sprinkle, Travis County",
+      "original_url": "https://www.adzuna.com/details/5992263036?utm_medium=api&utm_source=3fb7a95f",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5974342092",
+      "title": "Senior Java Developer",
+      "company": "Insight Global",
+      "location": "Tarrytown, Travis County",
+      "original_url": "https://www.adzuna.com/details/5974342092?utm_medium=api&utm_source=3fb7a95f",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5971850917",
+      "title": "Software Engineer II - Full-stack Developer with Anthropic Experience",
+      "company": "Deloitte",
+      "location": "Tarrytown, Travis County",
+      "original_url": "https://www.adzuna.com/details/5971850917?utm_medium=api&utm_source=3fb7a95f",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5989794225",
+      "title": "Practice Customer Engineer, Data Management, Google Cloud",
+      "company": "Google",
+      "location": "Tarrytown, Travis County",
+      "original_url": "https://www.adzuna.com/details/5989794225?utm_medium=api&utm_source=3fb7a95f",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5965659009",
+      "title": "NPI Software / Hardware Test Development Engineer Manager",
+      "company": "Jabil",
+      "location": "Austin, Travis County",
+      "original_url": "https://www.adzuna.com/details/5965659009?utm_medium=api&utm_source=3fb7a95f",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5979846977",
+      "title": "Software Engineering Technical Leader - Cisco IQ",
+      "company": "Cisco",
+      "location": "Tarrytown, Travis County",
+      "original_url": "https://www.adzuna.com/details/5979846977?utm_medium=api&utm_source=3fb7a95f",
+      "source": "adzuna",
+      "context": null
+    },
+    {
+      "posting_id": "adzuna_5974985245",
+      "title": "Staff Software Engineer, Canvas Logic & Execution",
+      "company": "Braze",
+      "location": "Austin, Travis County",
+      "original_url": "https://www.adzuna.com/details/5974985245?utm_medium=api&utm_source=3fb7a95f",
       "source": "adzuna",
       "context": null
     }

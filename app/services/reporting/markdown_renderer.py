@@ -294,6 +294,12 @@ def render_brief_markdown(brief: MarketBrief) -> str:
                 f"- `{ref.posting_id}`: **{ref.title}** ({ref.company or 'Unknown company'}, "
                 f"{ref.location or 'Unknown location'}){url_part}"
             )
+        total_refs = len(brief.evidence_references)
+        if total_refs > 20:
+            lines.append("")
+            lines.append(
+                f"(Showing first 20 of {total_refs} references; all {total_refs} are listed in brief.json)"
+            )
     else:
         lines.append("No posting evidence references available.")
     lines.append("")

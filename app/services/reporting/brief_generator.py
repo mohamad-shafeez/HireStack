@@ -111,7 +111,7 @@ def _build_deterministic_summary(
 def _build_evidence_references(
     postings: list[JobPosting],
     referenced_ids: set[str],
-    max_refs: int = 30,
+    max_refs: int = 500,
 ) -> list[EvidenceReference]:
     """Build traceable EvidenceReference objects strictly from retained postings."""
     by_id = {p.posting_id: p for p in postings}

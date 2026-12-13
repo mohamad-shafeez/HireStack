@@ -1,9 +1,9 @@
 {
   "clarification_skipped": false,
-  "thread_id": "run_4df5099b329d",
+  "thread_id": "run_eb997e28b8e9",
   "questions": [
-    "What specific type of engineer are you looking to hire (e.g., Software Engineer, Mechanical Engineer)?",
-    "Which city or metropolitan area in Texas are you targeting for this role?"
+    "What specific engineering discipline are you hiring for (e.g., Software Engineer, Mechanical Engineer, Data Engineer)?",
+    "Which city or metropolitan area in Texas should the search focus on?"
   ],
   "answers": [
     "Backend Software Engineer (Python / Go)",

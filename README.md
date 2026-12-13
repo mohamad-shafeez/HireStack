@@ -505,7 +505,7 @@ HireStack/
 ├── samples/                # clear_request/ and ambiguous_request/ outputs
 ├── scripts/                # generate_samples.py
 ├── tests/                  # 116 offline unit and integration tests
-├── docs/                   # ARCHITECTURE, DEPLOYMENT, DEMO_WALKTHROUGH, TECHNICAL_WRITEUP
+├── docs/                   # ARCHITECTURE, DEPLOYMENT, TECHNICAL_WRITEUP
 ├── .env.example            # Safe credential template
 ├── Dockerfile · render.yaml · requirements.txt · run.py
 └── README.md

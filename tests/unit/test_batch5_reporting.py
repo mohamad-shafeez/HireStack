@@ -569,3 +569,48 @@ def test_low_sample_salary_display_grammar_and_snippet_limitation() -> None:
     assert "1 supporting postings" not in md_text
     assert any("snippet-length" in lim.lower() for lim in brief.run_notes.limitations)
     assert "snippet-length descriptions" in md_text
+
+
+def test_evidence_references_cap_500_and_markdown_20_note() -> None:
+    """Evidence references retain up to 500 IDs while Markdown displays first 20 with a count note."""
+    many_postings = [
+        JobPosting(
+            posting_id=f"post_{i}",
+            title="Data Analyst",
+            company=f"Company {i}",
+            location="Bangalore",
+            description="Requires Python and SQL.",
+            posted_at=datetime(2026, 12, 10, tzinfo=timezone.utc),
+            source="adzuna",
+        )
+        for i in range(1, 36)
+    ]
+    many_ids = [p.posting_id for p in many_postings]
+    metrics = _sample_metrics(with_salary=True, total_postings=35).model_copy(
+        update={
+            "insight_candidates": [
+                InsightCandidate(
+                    category="demand",
+                    finding="35 relevant postings across 35 unique employers.",
+                    confidence="High",
+                    supporting_posting_count=35,
+                    evidence_ids=many_ids,
+                    basis="35 relevant postings collected.",
+                )
+            ]
+        }
+    )
+
+    brief, _ = generate_validated_market_brief(
+        run_id="run_many_refs",
+        request=HiringRequest(role="Data Analyst", location="Bangalore", currency="INR"),
+        metrics=metrics,
+        postings=many_postings,
+        llm_client=StubScoutLLMClient(),
+    )
+    assert len(brief.evidence_references) == 35
+
+    md_text = render_brief_markdown(brief)
+    assert "`post_20`" in md_text
+    assert "`post_21`" not in md_text
+    assert "(Showing first 20 of 35 references; all 35 are listed in brief.json)" in md_text
