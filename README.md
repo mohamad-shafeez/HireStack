@@ -536,7 +536,7 @@ How HireStack maps to the Talent Market Scout assessment:
 | Long-term memory with a LangGraph Store | ✅ | `services/memory/store.py` |
 | Two sample runs | ✅ | `samples/` |
 | README, `.env.example`, write-up, demo walkthrough | ✅ | this file, `docs/` |
-| Deployed link | ⏳ | see [Deployment](#-deployment) |
+| Deployed link |✅ | see [[Deployed](https://hirestack-izqh.onrender.com/)](#-deployed) |
 
 ---
 
