@@ -540,7 +540,7 @@ How HireStack maps to the Talent Market Scout assessment:
 
 ---
 
-## ⚠️ Known limitations (honest list)
+## ⚠️ Known limitations
 
 - **Process-local checkpoints and Store.** `MemorySaver` and `InMemoryStore` reset when the server restarts. Paused runs and saved preferences do not survive a restart, and multiple workers need sticky routing or a durable backend (such as Postgres). Reports, postings and traces are saved in SQLite.
 - **Adzuna descriptions are short snippets.** Skills mentioned only deeper in a full posting are missed, so skill percentages are often low and many skills end up tagged Low confidence. Full-page descriptions or a second jobs source would help.
